@@ -1,0 +1,33 @@
+# App de gestão financeira
+
+App de finanças pessoais que roda direto no navegador, sem instalação e sem servidor. É um único arquivo, `index.html`.
+
+**Use aqui:** https://josimar-cmachado.github.io/App-gestao-financeira/
+
+## O que ele faz
+
+- **Lançamentos** de receitas e despesas, com etiquetas, despesas divididas com outras pessoas e busca.
+- **Importação de extrato e fatura** em OFX ou CSV, com categoria automática que aprende com as suas correções e ignora lançamentos repetidos.
+- **Várias contas** (corrente, poupança, carteira, investimentos) e transferências entre elas.
+- **Cartões de crédito**, com faturas por fechamento e vencimento, parcelas e limite comprometido.
+- **Contas fixas** que se repetem todo mês, com status de paga, atrasada ou vencendo, e lançamento automático.
+- **Orçamento por envelopes**, com sugestão pela média e sobra que passa para o mês seguinte.
+- **Patrimônio líquido** com histórico mensal, e **plano de quitação de dívidas** (maior juros primeiro ou menor dívida primeiro).
+- **Salário e benefícios**: INSS e IR pelas tabelas de 2026, VR/VA, 13º, férias e FGTS.
+- **Indicadores e dicas**: taxa de poupança, regra 50/30/20, reserva de emergência, alertas de gastos acima da média.
+- **Economizar e investir**: caminho em 4 passos, simulador de juros compostos com inflação e metas.
+- **Relatórios anuais**, com resumo para o Imposto de Renda e exportação em CSV (Excel) e HTML.
+
+## Onde ficam os dados
+
+Os dados ficam **somente no navegador** de quem usa (localStorage). Nada é enviado para o GitHub nem para nenhum servidor.
+
+Por isso, faça **backup** de vez em quando: aba **Relatórios → Backup dos seus dados → Baixar backup**. Com o mesmo arquivo você restaura os dados em outro navegador ou aparelho.
+
+## Publicar no GitHub Pages
+
+Em **Settings → Pages**, escolha **Deploy from a branch**, branch **main** e pasta **/ (root)**.
+
+---
+
+Os cálculos de impostos são estimativas, e as orientações de investimento são conteúdo educativo, não recomendação.
