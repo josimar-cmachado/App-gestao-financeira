@@ -7,7 +7,7 @@ App de finanças pessoais que roda direto no navegador, sem instalação e sem s
 ## O que ele faz
 
 - **Lançamentos** de receitas e despesas, com etiquetas, despesas divididas com outras pessoas e busca.
-- **Importação de extrato e fatura** em OFX ou CSV, com categoria automática que aprende com as suas correções e ignora lançamentos repetidos.
+- **Importação de extrato e fatura** em PDF (testado com o Itaú), OFX ou CSV, com categoria automática que aprende com as suas correções e ignora lançamentos repetidos.
 - **Várias contas** (corrente, poupança, carteira, investimentos) e transferências entre elas.
 - **Cartões de crédito**, com faturas por fechamento e vencimento, parcelas e limite comprometido.
 - **Contas fixas** que se repetem todo mês, com status de paga, atrasada ou vencendo, e lançamento automático.
