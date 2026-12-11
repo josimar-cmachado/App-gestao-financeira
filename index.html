@@ -6,6 +6,14 @@
 <title>Minhas finanças</title>
 <meta name="claude:search" content="App de gestão financeira pessoal: lançamentos com importação de extrato OFX e CSV e categorias automáticas, várias contas e transferências, cartões de crédito com faturas e parcelas, contas fixas com lembretes, orçamento por envelopes, patrimônio líquido, plano para quitar dívidas, salário líquido com INSS e IR, relatórios anuais e dicas para economizar e investir. Visual branco com faixa verde no saldo. Também chamado de controle de gastos, orçamento doméstico ou planilha de finanças.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":["shortcuts","notifications"]}</script>
+<meta name="theme-color" content="#00a862">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Finanças">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -913,6 +921,19 @@ setType('out');$('fdt').value=today();$('tdt').value=today();$('ad').value=today
   d.collection(P.prof()).onSnapshot(s=>{const x=s.docs.find(x=>x.id==='profile'||x.data()?.ben);if(x&&!pt){const v=x.data();S.prof={...PROF0,...v,ben:Array.isArray(v.ben)?v.ben.map(b=>({...b})):[]};render()}if(!s.metadata?.fromCache)ok.prof=true;go()},()=>{ok.prof=true;go()});
 }catch(e){console.error("init",e&&e.stack);goReady()}})();
 }
+</script>
+<script>
+/* PWA: funciona offline e pode ser instalado (fora do Claude) */
+(()=>{if(window.claude||!('serviceWorker' in navigator)||!/^https:|^http:\/\/localhost/.test(location.href))return;
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  const b=document.getElementById('inst'),solo=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  let ev=null;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.textContent='Instalar app';b.hidden=false;
+    b.onclick=async()=>{ev.prompt();await ev.userChoice.catch(()=>{});ev=null;b.hidden=true}});
+  addEventListener('appinstalled',()=>{b.hidden=true});
+  if(!solo&&/iphone|ipad|ipod/i.test(navigator.userAgent)){b.textContent='Instalar app';b.hidden=false;
+    b.onclick=()=>alert('Para instalar no iPhone: toque em Compartilhar (quadrado com seta) e depois em "Adicionar à Tela de Início".')}
+})();
 </script>
 </body>
 </html>

@@ -18,6 +18,14 @@ App de finanças pessoais que roda direto no navegador, sem instalação e sem s
 - **Economizar e investir**: caminho em 4 passos, simulador de juros compostos com inflação e metas.
 - **Relatórios anuais**, com resumo para o Imposto de Renda e exportação em CSV (Excel) e HTML.
 
+## Instalar como app (PWA)
+
+O app pode ser instalado e **abre sem internet**.
+
+- **Android (Chrome):** toque em **Instalar app**, no topo da página, ou no menu **⋮ → Instalar app**.
+- **iPhone (Safari):** toque em **Compartilhar → Adicionar à Tela de Início**.
+- **Computador (Chrome/Edge):** clique no ícone de instalar na barra de endereço.
+
 ## Onde ficam os dados
 
 Os dados ficam **somente no navegador** de quem usa (localStorage). Nada é enviado para o GitHub nem para nenhum servidor.
