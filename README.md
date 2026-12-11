@@ -26,6 +26,10 @@ O app pode ser instalado e **abre sem internet**.
 - **iPhone (Safari):** toque em **Compartilhar → Adicionar à Tela de Início**.
 - **Computador (Chrome/Edge):** clique no ícone de instalar na barra de endereço.
 
+## Backup no Google Drive
+
+Em **Relatórios → Backup dos seus dados**, toque em **Salvar backup no Google Drive** e escolha **Drive** no compartilhamento do celular. Para restaurar, toque em **Restaurar de um backup** e escolha o arquivo no Drive. O app avisa quando o último backup tem mais de 7 dias.
+
 ## Onde ficam os dados
 
 Os dados ficam **somente no navegador** de quem usa (localStorage). Nada é enviado para o GitHub nem para nenhum servidor.
