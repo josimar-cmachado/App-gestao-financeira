@@ -132,14 +132,14 @@ ul{list-style:none;margin:0;padding:0}
 @media(max-width:600px){.imp .panel{grid-template-columns:minmax(0,1fr)!important}}
 .ip li{display:grid;grid-template-columns:28px 6.5em minmax(0,1fr) auto minmax(0,10em);gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 .ip li.dup{opacity:.55}.ip input[type=checkbox]{width:20px;height:20px;min-height:0}.ip select{min-height:36px;font-size:14px;padding:0 6px}
-@media(max-width:640px){.ip li{grid-template-columns:28px minmax(0,1fr) auto}.ip li .dt{display:none}.ip li select{grid-column:2/-1}}
+@media(max-width:640px){.ip li{grid-template-columns:28px minmax(0,1fr) auto}.ip li .dt{display:none}.ip li select,.ip li .catb{grid-column:2/-1}}
 /* painel de lançamento */
 .addbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
 .addbar .pri{min-height:52px;font-size:17px;padding:0 22px}
 .fab{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;padding:0;font-size:32px;line-height:1;background:var(--g);border:0;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.22);z-index:4}
-dialog#sheet{border:0;padding:0;width:min(560px,100%);max-height:min(92vh,900px);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.3)}
-dialog#sheet::backdrop{background:rgba(0,0,0,.45)}
-@media(max-width:600px){dialog#sheet{margin:auto 0 0;max-width:100%;width:100%;border-radius:20px 20px 0 0;max-height:94vh}}
+dialog#sheet,dialog#catdlg{border:0;padding:0;width:min(560px,100%);max-height:min(92vh,900px);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog#sheet::backdrop,dialog#catdlg::backdrop{background:rgba(0,0,0,.45)}
+@media(max-width:600px){dialog#sheet,dialog#catdlg{margin:auto 0 0;max-width:100%;width:100%;border-radius:20px 20px 0 0;max-height:94vh}}
 #f{display:grid;gap:14px;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
 .shh{display:flex;justify-content:space-between;align-items:center}.shh h2{margin:0}.shh .ic{border:0;font-size:26px;color:var(--mut)}
 .tg2 button{min-height:48px;font-weight:600}
@@ -149,6 +149,12 @@ dialog#sheet::backdrop{background:rgba(0,0,0,.45)}
 .money.big2 input{min-height:62px;font:600 30px "Space Grotesk",sans-serif;padding-left:56px}.money.big2::before{font-size:22px;left:16px}
 .err{margin:-8px 0 0;color:var(--red);font-size:14px}
 .chips,.dchips{display:flex;flex-wrap:wrap;gap:8px}
+.cq{position:relative}.cq input{padding-left:40px}.cq::before{content:"🔍";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none}
+.cres{display:grid;gap:6px}.cres button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;min-height:46px;padding:6px 12px}
+.cres button small{color:var(--mut);font-size:13px;white-space:nowrap}.cres .gh{font-size:13px;color:var(--mut);font-weight:600;margin-top:8px}
+#catdlg .pk{display:grid;gap:12px;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}#catdlg .cres{max-height:60vh;overflow:auto}
+.catb{width:100%;min-height:36px;font-size:14px;padding:0 8px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xcw{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px}.xcw button{padding:0}
 .chips.csm button{min-height:36px;font-size:14px;padding:0 10px}.chips .addsub{border-style:dashed;color:var(--gd)}
 .grid tr.sub td{color:var(--mut);font-size:13px}.grid tr.sub td:first-child{padding-left:16px}.grid tr.gi td{font-weight:500}
 .chips button,.dchips button{min-height:40px;padding:0 12px;border-radius:20px;font-size:15px}
@@ -226,7 +232,7 @@ dialog#sheet::backdrop{background:rgba(0,0,0,.45)}
     <label class="l">Tipo<select id="xt"><option value="out">Despesa</option><option value="in">Receita</option></select></label>
     <label class="l d">Descrição<input id="xd" required placeholder="Ex.: Aluguel, internet, academia"></label>
     <label class="l">Valor<span class="money"><input id="xv" inputmode="decimal" required placeholder="0,00"></span></label>
-    <label class="l">Categoria<select id="xc"></select></label>
+    <label class="l">Categoria<span class="xcw"><select id="xc"></select><button type="button" id="xcb" aria-label="Buscar categoria" title="Buscar categoria">🔍</button></span></label>
     <label class="l">Dia do vencimento<input id="xday" type="number" min="1" max="31" required value="10"></label>
     <label class="l">Pagamento<select id="xp"></select></label>
     <label class="l">Começa em<input id="xs" type="month" required></label>
@@ -393,7 +399,7 @@ dialog#sheet::backdrop{background:rgba(0,0,0,.45)}
   <label class="l">Valor<span class="money big2"><input id="fv" inputmode="decimal" placeholder="0,00" aria-describedby="fve" enterkeyhint="next"></span></label>
   <p class="err" id="fve" hidden>Digite o valor. Exemplo: 45,90</p>
   <label class="l">Descrição<input id="fd" list="fdl" placeholder="Ex.: Mercado, Uber, Salário" enterkeyhint="done"></label><datalist id="fdl"></datalist>
-  <div class="l"><span>Categoria</span><div class="chips" id="fchips" role="radiogroup" aria-label="Categoria"></div><select id="fc" hidden aria-hidden="true" tabindex="-1"></select></div>
+  <div class="l"><span>Categoria</span><label class="cq"><input id="fcq" type="search" placeholder="Buscar: luz, uber, farmácia, escola…" aria-label="Buscar categoria" autocomplete="off" enterkeyhint="search"></label><div class="cres" id="fcres" hidden></div><div class="chips" id="fchips" role="radiogroup" aria-label="Categoria"></div><select id="fc" hidden aria-hidden="true" tabindex="-1"></select></div>
   <div class="l" id="fsub"><span id="fsl">Subcategoria (opcional)</span><div class="chips csm" id="fschips" role="radiogroup" aria-label="Subcategoria"></div><input type="hidden" id="fsc"></div>
   <div class="l"><span>Data</span><div class="dchips" id="fdch"><button type="button" data-dd="0">Hoje</button><button type="button" data-dd="1">Ontem</button><input id="fdt" type="date" required aria-label="Data"></div></div>
   <div class="f2c"><label class="l"><span id="fpl">Pago com</span><select id="fp"></select></label>
@@ -408,6 +414,10 @@ dialog#sheet::backdrop{background:rgba(0,0,0,.45)}
   <div class="shb"><button class="pri" id="fs">Adicionar</button><button id="fs2">Salvar e lançar outro</button></div>
 </form>
 </dialog>
+<dialog id="catdlg" aria-labelledby="cdT"><div class="pk">
+  <div class="shh"><h2 id="cdT">Escolher categoria</h2><button type="button" class="ic" id="cdx" aria-label="Fechar">×</button></div>
+  <label class="cq"><input id="cdq" type="search" placeholder="Digite parte do nome: luz, uber, farmácia…" aria-label="Buscar categoria" autocomplete="off"></label>
+  <div class="cres" id="cdl"></div></div></dialog>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo">Desfazer</button></div>
 <script>
 {
@@ -437,6 +447,24 @@ const NEEDG=['Alimentação','Moradia','Educação','Animal de estimação','Sa�
 const WANTS=['Refeição fora de casa','Delivery','Café, lanches e outros','Decoração','Banho / Tosa','Acessórios / Hotel','Academia / Estética'];
 const isNeed=t=>NEEDG.includes(t.c)&&!WANTS.includes(t.s);
 const subsOf=(g,ty)=>[...((CATS[ty]||[]).find(x=>x[0]===g)||[0,[]])[1],...(((S.prof||{}).csub||{})[ty+'|'+g]||[])];
+const ALIAS={'Supermercado':'mercado compras do mes','Feira / Sacolão':'hortifruti fruta verdura acougue','Refeição fora de casa':'restaurante almoco jantar lanche marmita','Delivery':'ifood rappi entrega','Café, lanches e outros':'cafe sorvete doce agua',
+ 'Aluguel / Prestação do imóvel':'aluguel casa apartamento prestacao','Água':'sabesp agua esgoto','Energia elétrica':'luz enel conta de luz eletricidade','Gás':'comgas botijao','Diarista / Limpeza':'faxina empregada limpeza','Manutenção / Reforma':'reforma pedreiro material de construcao conserto','Celular':'telefone vivo claro tim plano chip','Internet / TV':'wifi net tv cabo fibra','IPTU':'imposto casa',
+ 'Mensalidade escolar':'escola faculdade colegio','Cursos':'curso idioma ingles','Ração':'pet cachorro gato petshop','Veterinário / Remédio':'vet pet','Plano de saúde':'convenio unimed','Medicamentos':'farmacia remedio drogaria','Médicos / Exames':'consulta medico exame hospital','Terapia / Psicólogo':'psicologo terapia','Academia / Estética':'academia ginastica estetica',
+ 'Ônibus / Metrô':'transporte publico bilhete trem onibus','Táxi / Aplicativo':'uber 99 corrida taxi','Combustível':'gasolina etanol posto alcool diesel','Estacionamento':'zona azul','Manutenção / Lavagem':'oficina mecanico lava jato oleo pneu','Pedágio':'sem parar tag','Multas':'multa infracao',
+ 'Vestuário / Calçados':'roupa sapato tenis calcado','Cabeleireiro / Higiene':'barbeiro cabelo unha salao perfume','Presentes':'presente aniversario natal','Compras diversas':'mercado livre amazon shopee loja',
+ 'Cinema / Teatro / Shows':'cinema show ingresso','Livros / Revistas':'livro revista','Viagens':'hotel passagem viagem ferias','Bares / Festas':'cerveja bar balada festa','Assinaturas e streaming':'netflix spotify streaming assinatura',
+ 'Empréstimos':'emprestimo consignado','Financiamento':'carro financiamento parcela','Juros / IOF':'cheque especial juros','Tarifas bancárias':'tarifa anuidade banco','Fatura do cartão':'cartao de credito fatura','Imposto de Renda':'ir darf leao',
+ 'Reserva de emergência':'reserva guardar','Tesouro Direto':'tesouro selic ipca','Ações / FII':'acoes bolsa fii fundo imobiliario','Previdência privada':'previdencia aposentadoria pgbl vgbl',
+ 'Pix / Transferência para terceiros':'pix transferencia','Salário / Adiantamento':'salario pagamento holerite vale','Vale-refeição / alimentação':'vr va ticket alelo','Freelance / Serviços':'freela bico servico extra','Rendimentos de aplicações':'juros rendimento','Reembolsos / Estornos':'estorno devolucao'};
+function catSearch(q,ty){const words=norm(q).trim().split(' ').filter(Boolean),out=[];
+  for(const g of (ty==='in'?IN:OUT)){for(const x of ['',...subsOf(g,ty)]){const hay=norm(g+' '+x+' '+(ALIAS[x]||''));if(words.every(w=>hay.includes(w))){const sc=norm(x).includes(' '+words[0])?0:norm(g).includes(' '+words[0])?1:2;out.push({c:g,s:x,sc})}}}
+  const k=q.trim()&&catKW(q,ty);if(k&&k.s&&!out.some(o=>o.c===k.c&&o.s===k.s))out.push({...k,sc:-1});
+  return out.sort((a,b)=>a.sc-b.sc).slice(0,40)}
+const catBtn=(o,ty)=>`<button type="button" data-pc="${esc(o.c)}" data-ps="${esc(o.s)}"><span>${EMO[o.c]||''} <b>${esc(o.s||o.c)}</b></span><small>${o.s?esc(o.c):'grupo inteiro'}</small></button>`;
+function catList(q,ty){if(q.trim()){const r=catSearch(q,ty);return r.length?r.map(o=>catBtn(o,ty)).join(''):'<p class="note">Nenhuma categoria encontrada. Escolha um grupo abaixo e use + Nova para criar.</p>'}
+  return(ty==='in'?IN:OUT).map(g=>`<div class="gh">${EMO[g]||''} ${esc(g)}</div>`+catBtn({c:g,s:''},ty)+subsOf(g,ty).map(x=>catBtn({c:g,s:x},ty)).join('')).join('')}
+let pickCB=null,pickTy='out';
+function pickCat(ty,cb){pickTy=ty;pickCB=cb;$('cdq').value='';$('cdl').innerHTML=catList('',ty);$('catdlg').showModal();setTimeout(()=>$('cdq').focus(),60)}
 const clab=(c,s)=>s?c+' › '+s:c,tlab=t=>clab(t.c,t.s);
 const splitCat=v=>{const i=String(v||'').indexOf('|');return i<0?[v||'','']:[v.slice(0,i),v.slice(i+1)]};
 const catSelect=ty=>(ty==='in'?IN:OUT).map(g=>`<optgroup label="${esc(g)}"><option value="${esc(g)}|">${esc(g)} (geral)</option>${subsOf(g,ty).map(x=>`<option value="${esc(g+'|'+x)}">${esc(x)}</option>`).join('')}</optgroup>`).join('');
@@ -709,7 +737,7 @@ function openSheet(t){edit=t?t.id:null;$('fve').hidden=true;$('fmore').open=fals
     $('ftg').value=(t.tags||[]).join(', ');$('fsn').value=t.split?t.split.n||'':'';$('fsv').value=t.split?fmtIn(t.split.v):'';if(t.tags||t.split)$('fmore').open=true}
   else{for(const x of ['fd','fv','ftg','fsn','fsv','fatt','fsc'])$(x).value='';$('fn').value='1';$('fr').checked=false;$('fdt').value=cur===NOW?today():cur+'-'+pad(Math.min(new Date().getDate(),dim(cur)));fcTouched=false;setType(type)}
   $('shT').textContent=t?'Editar lançamento':'Novo lançamento';$('fs').textContent=t?'Salvar alterações':'Adicionar';$('fs2').hidden=!!t;$('frl').hidden=!!t||$('frl').hidden;$('fv').placeholder='0,00';
-  descList();chips();dateSync();parcOpts();if(!$('sheet').open)$('sheet').showModal();setTimeout(()=>$('fv').focus(),60)}
+  $('fcq').value='';$('fcres').hidden=true;$('fchips').hidden=false;$('fsub').hidden=false;descList();chips();dateSync();parcOpts();if(!$('sheet').open)$('sheet').showModal();setTimeout(()=>$('fv').focus(),60)}
 function sugCat(){if(!fcTouched&&$('fd').value.trim()){const r=catFor($('fd').value,type);$('fc').value=r.c;$('fsc').value=r.s;chips()}}
 function payOpts(){setOpts($('fp'),payOptions(type==='out'));const c=$('fp').value.startsWith('c:');$('fnl').hidden=!c;$('frl').hidden=!!edit||c&&+$('fn').value>1;$('fpl').textContent=type==='in'?'Recebido em':'Pago com';
   if(document.activeElement!==$('xp'))xType();setOpts($('idest'),payOptions(true));setOpts($('cacc'),payOptions(false));
@@ -894,6 +922,14 @@ $('sheet').addEventListener('close',()=>{edit=null});
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').close()});
 $('shx').onclick=()=>$('sheet').close();$('newtx').onclick=()=>openSheet();$('fab').onclick=()=>openSheet();
 $('fchips').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;if($('fc').value!==b.dataset.cat)$('fsc').value='';$('fc').value=b.dataset.cat;fcTouched=true;chips()});
+$('fcq').addEventListener('input',()=>{const q=$('fcq').value;$('fcres').hidden=!q.trim();$('fchips').hidden=!!q.trim();$('fsub').hidden=!!q.trim();$('fcres').innerHTML=q.trim()?catList(q,type):''});
+$('fcq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('fcres').querySelector('[data-pc]')?.click()}});
+$('fcres').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;$('fc').value=b.dataset.pc;$('fsc').value=b.dataset.ps;fcTouched=true;$('fcq').value='';$('fcres').hidden=true;$('fchips').hidden=false;$('fsub').hidden=false;chips()});
+$('cdq').addEventListener('input',()=>{$('cdl').innerHTML=catList($('cdq').value,pickTy)});
+$('cdq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('cdl').querySelector('[data-pc]')?.click()}});
+$('cdl').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;const cb=pickCB;$('catdlg').close();if(cb)cb(b.dataset.pc,b.dataset.ps)});
+$('cdx').onclick=()=>$('catdlg').close();$('catdlg').addEventListener('click',e=>{if(e.target===$('catdlg'))$('catdlg').close()});
+$('xcb').onclick=()=>pickCat($('xt').value,(c,sb)=>{$('xc').value=c+'|'+sb});
 $('fschips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fcTouched=true;
   if(b.dataset.subnew){const g=$('fc').value,n=(prompt('Nome da nova subcategoria em '+g+':')||'').trim();if(!n)return;if(!subsOf(g,type).includes(n)){const cs={...(S.prof.csub||{})},k=type+'|'+g;cs[k]=[...(cs[k]||[]),n];S.prof={...S.prof,csub:cs};saveProf()}$('fsc').value=n;chips();return}
   $('fsc').value=$('fsc').value===b.dataset.sub?'':b.dataset.sub;chips()});
@@ -973,10 +1009,11 @@ $('ifile').onchange=async()=>{const f=$('ifile').files[0];if(!f)return;let rows;
     const ext=r.ext||('h'+s),cf=catFor(r.d,ty),c=r.self?'Outros':cf.c,sb=r.self?'':cf.s,dup=seen.has(ext)||sig.has(s);
     const fat=r.fat&&!isCard&&Object.keys(S.cards).length>0;return{...r,v,type:ty,c,c0:c,s:sb,s0:sb,ext,dup,fat,on:!dup&&!(isCard&&ty==='in')&&!r.self&&!fat}})};renderImp()};
 function renderImp(){if(!IMP){$('iprev').innerHTML='';return}const R=IMP.rows,n=R.filter(r=>r.on).length;
-  $('iprev').innerHTML=`<div class="sum"><span><b>${R.length}</b> no arquivo</span><span><b>${R.filter(r=>r.dup).length}</b> já importados</span><span><b>${n}</b> selecionados</span></div>${R.some(r=>r.self||r.fat)?'<p class="note">Desmarquei as transferências entre contas suas e os pagamentos de fatura de cartão, para o mesmo dinheiro não contar duas vezes. Marque de novo se quiser importar.</p>':''}<ul class="ip">${R.map((r,i)=>`<li class="${r.dup?'dup':''}"><input type="checkbox" data-ii="${i}" ${r.on?'checked':''} aria-label="Importar ${esc(r.d)}"><span class="dt s">${esc(fdate(r.date))}</span><span>${esc(r.d)}${r.dup?' <span class="tag">já existe</span>':r.self?' <span class="tag">transferência sua</span>':r.fat?' <span class="tag">pagamento de fatura</span>':''}</span><span class="v ${r.type==='in'?'in':''}">${r.type==='in'?'+':'−'} ${esc(brl(r.v))}</span><select data-ic="${i}" aria-label="Categoria">${catSelect(r.type).replace(`value="${esc(r.c+'|'+(r.s||''))}"`,`value="${esc(r.c+'|'+(r.s||''))}" selected`)}</select></li>`).join('')}</ul><div class="btns"><button class="pri" id="igo" ${n?'':'disabled'}>Importar ${n} lançamentos</button><button id="ino">Cancelar</button></div>`}
-$('iprev').addEventListener('change',e=>{if(!IMP)return;const i=e.target.dataset.ii,c=e.target.dataset.ic;if(i!=null){IMP.rows[i].on=e.target.checked;renderImp()}if(c!=null){const r=IMP.rows[c];[r.c,r.s]=splitCat(e.target.value);
-  IMP.rows.forEach((x,j)=>{if(j!=c&&x.type===r.type&&x.c===x.c0&&x.s===x.s0&&rkey(x.d)&&rkey(x.d)===rkey(r.d)){x.c=r.c;x.s=r.s}});renderImp()}});
-$('iprev').addEventListener('click',e=>{if(!IMP)return;if(e.target.id==='ino'){IMP=null;$('ifile').value='';renderImp()}
+  $('iprev').innerHTML=`<div class="sum"><span><b>${R.length}</b> no arquivo</span><span><b>${R.filter(r=>r.dup).length}</b> já importados</span><span><b>${n}</b> selecionados</span></div>${R.some(r=>r.self||r.fat)?'<p class="note">Desmarquei as transferências entre contas suas e os pagamentos de fatura de cartão, para o mesmo dinheiro não contar duas vezes. Marque de novo se quiser importar.</p>':''}<ul class="ip">${R.map((r,i)=>`<li class="${r.dup?'dup':''}"><input type="checkbox" data-ii="${i}" ${r.on?'checked':''} aria-label="Importar ${esc(r.d)}"><span class="dt s">${esc(fdate(r.date))}</span><span>${esc(r.d)}${r.dup?' <span class="tag">já existe</span>':r.self?' <span class="tag">transferência sua</span>':r.fat?' <span class="tag">pagamento de fatura</span>':''}</span><span class="v ${r.type==='in'?'in':''}">${r.type==='in'?'+':'−'} ${esc(brl(r.v))}</span><button type="button" class="catb" data-icb="${i}" aria-label="Categoria: ${esc(clab(r.c,r.s))}">${esc(clab(r.c,r.s))} ▾</button></li>`).join('')}</ul><div class="btns"><button class="pri" id="igo" ${n?'':'disabled'}>Importar ${n} lançamentos</button><button id="ino">Cancelar</button></div>`}
+$('iprev').addEventListener('change',e=>{if(!IMP)return;const i=e.target.dataset.ii,c=e.target.dataset.ic;if(i!=null){IMP.rows[i].on=e.target.checked;renderImp()}if(c!=null)setImpCat(c,...splitCat(e.target.value))});
+function setImpCat(c,nc,ns){const r=IMP.rows[c];r.c=nc;r.s=ns;
+  IMP.rows.forEach((x,j)=>{if(j!=c&&x.type===r.type&&x.c===x.c0&&x.s===x.s0&&rkey(x.d)&&rkey(x.d)===rkey(r.d)){x.c=r.c;x.s=r.s}});renderImp()}
+$('iprev').addEventListener('click',e=>{if(!IMP)return;const cb=e.target.closest('[data-icb]');if(cb){const i=+cb.dataset.icb;pickCat(IMP.rows[i].type,(c,sb)=>setImpCat(i,c,sb));return}if(e.target.id==='ino'){IMP=null;$('ifile').value='';renderImp()}
   if(e.target.id==='igo'){const dest=payParse(IMP.dest),L=[],rules={};let i=0;
     for(const r of IMP.rows.filter(r=>r.on)){const t={id:nid('i')+(i++),type:r.type,d:r.d,v:Math.round(r.v*100)/100,c:r.c,s:r.s||'',date:r.date,ts:Date.now()+i,ext:r.ext};
       if(dest.card&&r.type==='out'){t.card=dest.card;t.n=1}else t.acct=dest.acct||(dest.card?cardAcct(dest.card):defAcct());
