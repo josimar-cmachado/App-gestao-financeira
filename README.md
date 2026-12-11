@@ -6,6 +6,7 @@ App de finanças pessoais que roda direto no navegador, sem instalação e sem s
 
 ## O que ele faz
 
+- **Categorias em dois níveis** (grupo › subcategoria), no modelo do orçamento doméstico do Idec: Alimentação, Moradia, Educação, Animal de estimação, Saúde, Transporte, Pessoais, Lazer, Serviços financeiros e Investimentos, com subcategorias e a opção de criar as suas.
 - **Lançamentos** de receitas e despesas, com etiquetas, despesas divididas com outras pessoas e busca.
 - **Importação de extrato e fatura** em PDF (testado com o Itaú), OFX ou CSV, com categoria automática que aprende com as suas correções e ignora lançamentos repetidos.
 - **Várias contas** (corrente, poupança, carteira, investimentos) e transferências entre elas.
