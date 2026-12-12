@@ -34,7 +34,7 @@ Em **Relatórios → Backup dos seus dados**, toque em **Salvar backup no Google
 
 ## Leitura de cupom fiscal
 
-No botão **+**, toque em **Ler foto do cupom ou nota fiscal**. A foto é lida no próprio aparelho (QR Code e OCR com Tesseract.js) e não é enviada a nenhum servidor. Só o CNPJ da loja é consultado na BrasilAPI, para obter o nome, o endereço e o ramo de atividade.
+No botão **+**, toque em **📷 Fotografar cupom**: a câmera abre dentro do app, avisa quando acha o QR Code da nota e tira a foto em alta resolução. Se preferir, use **🖼️ Galeria** para escolher uma foto já tirada. A foto é lida no próprio aparelho (QR Code e OCR com Tesseract.js) e não é enviada a nenhum servidor. Só o CNPJ da loja é consultado na BrasilAPI, para obter o nome, o endereço e o ramo de atividade.
 
 ## Onde ficam os dados
 

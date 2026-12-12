@@ -1,6 +1,6 @@
 // Service worker: o app abre sem internet.
 // A página busca a versão nova na rede e usa a cópia salva quando está offline.
-const CACHE = 'financas-v8';
+const CACHE = 'financas-v9';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
   './icons/apple-touch-icon.png', './icons/favicon-32.png'];

@@ -150,6 +150,14 @@ dialog#sheet::backdrop,dialog#catdlg::backdrop{background:rgba(0,0,0,.45)}
 .err{margin:-8px 0 0;color:var(--red);font-size:14px}
 .chips,.dchips{display:flex;flex-wrap:wrap;gap:8px}
 .rcbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1.5px dashed var(--g);border-radius:12px;color:var(--gd);font-weight:600;cursor:pointer;background:var(--mist)}
+.rcrow{display:grid;grid-template-columns:1fr auto;gap:8px}.rcgal{padding:0 14px;font-weight:500}
+#camdlg{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;border-radius:0}
+.cam{position:relative;width:100%;height:100%;overflow:hidden}.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.camf{position:absolute;inset:9% 7% 20%;border:3px solid rgba(255,255,255,.85);border-radius:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.35);transition:border-color .2s}.cam.qr .camf{border-color:#3ddc84}
+.camt{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 10px);text-align:center;color:#fff;font-weight:600;font-size:15px;text-shadow:0 1px 3px #000;padding:0 16px}
+.camb{position:absolute;left:0;right:0;bottom:0;padding:16px 20px calc(env(safe-area-inset-bottom) + 18px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.camb button{background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:22px;min-height:44px;padding:0 16px;font:inherit;font-weight:600;cursor:pointer}.camb #camx{justify-self:start}.camb #camtorch{justify-self:end;font-size:20px}
+.camb .camshot{width:74px;height:74px;border-radius:50%;background:#fff;border:5px solid rgba(255,255,255,.45);background-clip:padding-box;padding:0}.camb .camshot:active{transform:scale(.94)}.camb .camshot:disabled{opacity:.5}
 .rcbox{border-radius:12px;padding:12px 14px;background:var(--mist);font-size:14px;display:grid;gap:4px}.rcbox b{font-size:15px}.rcbox .warn{color:var(--amb)}.rcbox .bad{color:var(--red)}
 #f.multi>:not(.shh):not(#rcbox):not(#rcl){display:none!important}
 .rcl li{display:grid;grid-template-columns:24px minmax(0,1fr) 8.5em;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.rcl input[type=checkbox]{width:20px;height:20px;min-height:0}.rcl .money input{min-height:40px;text-align:right}.rcl .warn{color:var(--amb)}
@@ -402,7 +410,7 @@ dialog#sheet::backdrop,dialog#catdlg::backdrop{background:rgba(0,0,0,.45)}
 <dialog id="sheet" aria-labelledby="shT">
 <form id="f" autocomplete="off" novalidate>
   <div class="shh"><h2 id="shT">Novo lançamento</h2><button type="button" class="ic" id="shx" aria-label="Fechar">×</button></div>
-  <label class="rcbtn" id="rcl">📷 Ler foto do cupom, nota ou comprovante<input type="file" id="frc" accept="image/*" hidden></label>
+  <div class="rcrow" id="rcl"><button type="button" class="rcbtn" id="rccam" aria-label="Fotografar cupom ou comprovante">📷 Fotografar cupom</button><label class="rcbtn rcgal" title="Escolher foto da galeria">🖼️ Galeria<input type="file" id="frc" accept="image/*" hidden></label></div>
   <div class="rcbox" id="rcbox" role="status" hidden></div>
   <div class="tg tg2" role="group" aria-label="Tipo"><button type="button" id="tOut" aria-pressed="true">− Despesa</button><button type="button" id="tIn" aria-pressed="false">+ Receita</button></div>
   <label class="l">Valor<span class="money big2"><input id="fv" inputmode="decimal" placeholder="0,00" aria-describedby="fve" enterkeyhint="next"></span></label>
@@ -424,6 +432,9 @@ dialog#sheet::backdrop,dialog#catdlg::backdrop{background:rgba(0,0,0,.45)}
   <div class="shb"><button class="pri" id="fs">Adicionar</button><button id="fs2">Salvar e lançar outro</button></div>
 </form>
 </dialog>
+<dialog id="camdlg" aria-label="Câmera"><div class="cam"><video id="camv" playsinline muted autoplay></video><div class="camf" aria-hidden="true"></div>
+  <div class="camt" id="camt" role="status">Enquadre o cupom ou o comprovante inteiro</div>
+  <div class="camb"><button type="button" id="camx">Cancelar</button><button type="button" class="camshot" id="camgo" aria-label="Tirar foto" autofocus></button><button type="button" id="camtorch" aria-label="Lanterna" hidden>🔦</button><span id="camsp"></span></div></div></dialog>
 <dialog id="catdlg" aria-labelledby="cdT"><div class="pk">
   <div class="shh"><h2 id="cdT">Escolher categoria</h2><button type="button" class="ic" id="cdx" aria-label="Fechar">×</button></div>
   <label class="cq"><input id="cdq" type="search" placeholder="Digite parte do nome: luz, uber, farmácia…" aria-label="Buscar categoria" autocomplete="off"></label>
@@ -576,8 +587,26 @@ function rcCat(nm,info,items){let cat=catKW(nm||'','out');if(nm){const k=catFor(
   if(cat.c==='Outros'||cat.s==='Pix / Transferência para terceiros'){const i=itemKW(items)||catKW(items||'','out');if(i.c!=='Outros'&&i.s!=='Pix / Transferência para terceiros')cat=i}
   if(cat.s==='Pix / Transferência para terceiros')cat={c:'Outros',s:''};return cat}
 let RCL=null;
-async function readReceipt(file){RC=null;RCL=null;rcShow('<b>Procurando comprovantes na foto…</b>',0.03);
-  let q=null;try{q=parseQR(await readQR(file))}catch(e){}
+let CAM=null;
+async function camOpen(){const md=navigator.mediaDevices;if(!md||!md.getUserMedia){$('frc').setAttribute('capture','environment');$('frc').click();setTimeout(()=>$('frc').removeAttribute('capture'),1000);return}
+  let st;try{st=await md.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:3840},height:{ideal:2160}}})}
+  catch(e){toast(e&&e.name==='NotAllowedError'?'Sem permissão para a câmera. Libere nas configurações do navegador ou use a Galeria.':'Não consegui abrir a câmera. Use a Galeria.');$('frc').click();return}
+  const v=$('camv');v.srcObject=st;CAM={st,qr:null,t:0,on:true};$('camt').textContent='Enquadre o cupom ou o comprovante inteiro';$('camdlg').firstElementChild.classList.remove('qr');$('camgo').disabled=false;
+  const tr=st.getVideoTracks()[0],cp=tr.getCapabilities?tr.getCapabilities():{};$('camtorch').hidden=!cp.torch;CAM.tr=tr;CAM.torch=false;
+  try{if(cp.focusMode&&cp.focusMode.includes('continuous'))tr.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
+  $('camdlg').showModal();try{await v.play()}catch(e){}camScan()}
+async function camScan(){if(!CAM||!CAM.on)return;const v=$('camv');
+  if(v.videoWidth&&!CAM.qr){try{let r=null;if('BarcodeDetector' in window){const d=CAM.bd||(CAM.bd=new BarcodeDetector({formats:['qr_code']})),x=await d.detect(v);r=x[0]&&x[0].rawValue}
+      else{await loadScript('lib/jsQR.js');CAM.n=(CAM.n||0)+1;const k=Math.min(1,(CAM.n%2?1400:900)/Math.max(v.videoWidth,v.videoHeight)),c=CAM.c||(CAM.c=document.createElement('canvas'));c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(v,0,0,c.width,c.height);const q=window.jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'dontInvert'});r=q&&q.data}
+      if(r&&CAM&&parseQR(r)){CAM.qr=r;$('camdlg').firstElementChild.classList.add('qr');$('camt').textContent='✓ QR Code do cupom encontrado. Agora tire a foto do papel inteiro.';if(navigator.vibrate)navigator.vibrate(60)}}catch(e){}}
+  if(CAM&&CAM.on)CAM.t=setTimeout(camScan,350)}
+function camStop(){if(!CAM)return;CAM.on=false;clearTimeout(CAM.t);CAM.st.getTracks().forEach(t=>t.stop());$('camv').srcObject=null;if($('camdlg').open)$('camdlg').close()}
+async function camShot(){if(!CAM)return;$('camgo').disabled=true;$('camt').textContent='Capturando…';const v=$('camv'),qr=CAM.qr;let blob=null;
+  try{if('ImageCapture' in window){const ic=new ImageCapture(CAM.tr);blob=await Promise.race([ic.takePhoto(),new Promise((_,ko)=>setTimeout(()=>ko(new Error('t')),4000))])}}catch(e){blob=null}
+  if(!blob){const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',0.93))}
+  camStop();if(blob)readReceipt(new File([blob],'cupom.jpg',{type:'image/jpeg'}),qr)}
+async function readReceipt(file,qrHint){RC=null;RCL=null;rcShow('<b>Procurando comprovantes na foto…</b>',0.03);
+  let q=null;try{q=parseQR(await readQR(file))}catch(e){}if(!q&&qrHint)q=parseQR(qrHint);
   let texts=[];const msg=(n)=>`<b>Lendo ${n>1?n+' comprovantes':'o comprovante'}…</b><span class="note">${q?'QR Code encontrado. ':''}Na primeira vez pode levar até 1 minuto.</span>`;
   try{texts=await ocrReceipts(file,(p,i,n)=>rcShow(msg(n)+`<span class="note">${n>1?'Comprovante '+(i+1)+' de '+n:''}</span>`,0.08+((i+p)/n)*.82))}catch(e){console.error(e);if(!q){rcShow('<b class="bad">Não consegui ler essa foto.</b><span>Tente de novo com o comprovante esticado, bem iluminado e enquadrado de perto.</span>');return}}
   let rs=texts.map(parseReceipt).filter(r=>r.total||r.last4||r.auth||r.cnpj||r.name);
@@ -1085,7 +1114,10 @@ $('rcbox').addEventListener('change',e=>{if(!RCL)return;const d=e.target.dataset
 $('rcbox').addEventListener('input',e=>{if(!RCL)return;const i=e.target.dataset.rcv;if(i!=null){RCL.rows[i].vs=e.target.value;const n=RCL.rows.filter(r=>r.on&&rcV(r)>0).length;$('rcgo').disabled=!n;$('rcgo').textContent=`Lançar ${n} ${n===1?'comprovante':'comprovantes'}`}});
 $('rcbox').addEventListener('click',e=>{if(!RCL)return;if(e.target.id==='rcgo')rclGo();if(e.target.id==='rcadd'){RCL.rows.push({pay:'debito',on:true,mineR:true});renderRCL();const a=$('rcbox').querySelectorAll('[data-rcv]');a[a.length-1].focus()}if(e.target.closest('#rccat'))pickCat('out',(c,sb)=>{RCL.cat={c,s:sb};renderRCL()})});
 $('frc').addEventListener('change',()=>{const f=$('frc').files[0];if(f)readReceipt(f)});
-$('newrc').onclick=()=>{openSheet();$('frc').click()};
+$('newrc').onclick=()=>{openSheet();camOpen()};$('rccam').onclick=camOpen;$('camx').onclick=camStop;$('camgo').onclick=camShot;
+$('camdlg').addEventListener('close',()=>{if(CAM&&CAM.on)camStop()});$('camdlg').addEventListener('cancel',e=>{e.preventDefault();camStop()});
+$('camtorch').onclick=async()=>{if(!CAM)return;CAM.torch=!CAM.torch;try{await CAM.tr.applyConstraints({advanced:[{torch:CAM.torch}]})}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&CAM&&CAM.on)camStop()});
 $('fcq').addEventListener('input',()=>{const q=$('fcq').value;$('fcres').hidden=!q.trim();$('fchips').hidden=!!q.trim();$('fsub').hidden=!!q.trim();$('fcres').innerHTML=q.trim()?catList(q,type):''});
 $('fcq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('fcres').querySelector('[data-pc]')?.click()}});
 $('fcres').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;$('fc').value=b.dataset.pc;$('fsc').value=b.dataset.ps;fcTouched=true;$('fcq').value='';$('fcres').hidden=true;$('fchips').hidden=false;$('fsub').hidden=false;chips()});
