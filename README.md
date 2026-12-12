@@ -7,6 +7,7 @@ App de finanças pessoais que roda direto no navegador, sem instalação e sem s
 ## O que ele faz
 
 - **Categorias em dois níveis** (grupo › subcategoria), no modelo do orçamento doméstico do Idec: Alimentação, Moradia, Educação, Animal de estimação, Saúde, Transporte, Pessoais, Lazer, Serviços financeiros e Investimentos, com subcategorias e a opção de criar as suas.
+- **Leitura de cupom e nota fiscal por foto**: lê o QR Code da NFC-e e o texto do cupom no próprio aparelho, e preenche valor, data, loja, endereço, forma de pagamento e categoria.
 - **Lançamentos** de receitas e despesas, com etiquetas, despesas divididas com outras pessoas e busca.
 - **Importação de extrato e fatura** em PDF (testado com o Itaú), OFX ou CSV, com categoria automática que aprende com as suas correções e ignora lançamentos repetidos.
 - **Várias contas** (corrente, poupança, carteira, investimentos) e transferências entre elas.
@@ -30,6 +31,10 @@ O app pode ser instalado e **abre sem internet**.
 ## Backup no Google Drive
 
 Em **Relatórios → Backup dos seus dados**, toque em **Salvar backup no Google Drive** e escolha **Drive** no compartilhamento do celular. Para restaurar, toque em **Restaurar de um backup** e escolha o arquivo no Drive. O app avisa quando o último backup tem mais de 7 dias.
+
+## Leitura de cupom fiscal
+
+No botão **+**, toque em **Ler foto do cupom ou nota fiscal**. A foto é lida no próprio aparelho (QR Code e OCR com Tesseract.js) e não é enviada a nenhum servidor. Só o CNPJ da loja é consultado na BrasilAPI, para obter o nome, o endereço e o ramo de atividade.
 
 ## Onde ficam os dados
 
