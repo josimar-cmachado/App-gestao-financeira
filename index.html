@@ -518,26 +518,45 @@ const CNAE=[[/supermercado|hipermercado|minimercado|mercearia|armazem|produtos a
   [/livros|jornais|revistas/,'Lazer','Livros / Revistas'],[/papelaria/,'Educação','Material escolar'],[/hotel|hospedagem/,'Lazer','Viagens'],[/cinema|espetaculos/,'Lazer','Cinema / Teatro / Shows'],
   [/eletrodomesticos|informatica|telefonia|equipamentos|mercadorias em geral|presentes|brinquedos|esportivos/,'Pessoais','Compras diversas']];
 async function cnpjInfo(cnpj){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),7000);const r=await fetch('https://brasilapi.com.br/api/cnpj/v1/'+cnpj,{signal:ac.signal});clearTimeout(tm);if(!r.ok)return null;return await r.json()}catch(e){return null}}
+const cnpjOK=c=>{if(!/^\d{14}$/.test(c)||/^(\d)\1+$/.test(c))return false;const dv=n=>{let s=0,w=n-7;for(let i=0;i<n;i++){s+=+c[i]*w--;if(w<2)w=9}const r=s%11;return r<2?0:11-r};return dv(12)===+c[12]&&dv(13)===+c[13]};
+function cnpjsIn(text){const t=text.replace(/[Oo]/g,'0'),o=[];for(const m of t.matchAll(/(\d{2})[.,\s]?(\d{3})[.,\s]?(\d{3})\s?[\/|lI1]\s?(\d{4})\s?[-–.]?\s?(\d{2})/g)){const c=m.slice(1).join('');if(cnpjOK(c))o.push(c)}
+  for(const m of t.replace(/[\s.]/g,'').matchAll(/(?<!\d)\d{2}[0-9]{4}(\d{14})\d{24}(?!\d)/g))if(cnpjOK(m[1]))o.push(m[1]);return o}
+const CO=/\b(ltda|epp|eireli|s\/?a|me|mei)\b\.?/gi;
+function nmClean(l){let w=String(l||'').replace(/[^\wÀ-ú&.,'\- ]/g,' ').replace(/\s+/g,' ').trim().split(' ');while(w.length&&(w[0].match(/[A-Za-zÀ-ú]/g)||[]).length<3)w.shift();while(w.length&&(w[w.length-1].match(/[A-Za-zÀ-ú]/g)||[]).length<2)w.pop();
+  const s=w.join(' ').replace(CO,'').replace(/[\s,.\-]+$/,'').replace(/\s+/g,' ').trim(),g=s.split(' ').filter(x=>/^[A-Za-zÀ-ú.&'\-]{3,}$/.test(x)),lt=(s.match(/[A-Za-zÀ-ú]/g)||[]).length;
+  return (g.length>=2||g.some(x=>x.length>=5))&&lt>=s.replace(/\s/g,'').length*0.75&&!/\d{2}\/\d{2}|r\$|cnpj|cpf|consumidor|documento|nota fiscal|nfc|cupom|extrato|via (cliente|estab)/i.test(s)?s:''}
+function rcName(L,kind){const isC=l=>/c\s?n\s?p\s?[j1i]/i.test(l)||/\d{2}[.,]?\d{3}[.,]?\d{3}\s?\/\s?\d{4}/.test(l.replace(/[Oo]/g,'0')),cands=[];
+  const before=i=>{for(let j=i-1;j>=Math.max(0,i-2);j--){const n=nmClean(L[j]);if(n)return n}return''};
+  const ci=L.findIndex(isC),si=L.findIndex(l=>/\b(ltda|epp|eireli|s\/a)\b/i.test(l));
+  if(si>=0){const a=before(si),b=nmClean(L[si]);if(a&&kind!=='pos')cands.push(a);if(b)cands.push(b)}
+  if(ci>0)cands.push(before(ci));const pi=L.map((l,i)=>isC(l)?i:-1).filter(i=>i>0).pop();if(pi>0)cands.push(before(pi));
+  for(let i=0;i<Math.min(8,L.length);i++){const n=nmClean(L[i]);if(n){cands.push(n);break}}
+  return cands.find(Boolean)||''}
+const ITEMKW=[[/tintura|shampoo|xampu|condicionador|pente|escova (de )?cabelo|esc raquete|elastico|esmalte|maquiagem|batom|desodorante|sabonete|creme dental|creme de cabelo|perfume|hidratante/,'Pessoais','Cabeleireiro / Higiene'],
+  [/dipirona|paracetamol|ibuprofeno|comprimido|capsula|\d ?mg\b|xarope|pomada/,'Saúde','Medicamentos'],[/gasolina|etanol|diesel|\bgnv\b/,'Transporte','Combustível'],
+  [/racao|pet\b|areia (de )?gato|petisco/,'Animal de estimação','Ração'],[/cerveja|chopp|drink|caipirinha/,'Lazer','Bares / Festas'],[/\bpao\b|frances|sonho|bolo|salgado/,'Alimentação','Padaria'],
+  [/arroz|feijao|leite|cafe|acucar|oleo|macarrao|detergente|sabao|papel higienico|frango|carne/,'Alimentação','Supermercado']];
+const itemKW=t=>{const n=norm(t||'');let b=null,bn=0;for(const[re,c,s]of ITEMKW){const k=(n.match(new RegExp(re.source,'g'))||[]).length;if(k>bn){bn=k;b={c,s}}}return b};
 function parseReceipt(text){const R0=parseReceipt0(text),T=norm(text),L=text.split(/\n/).map(x=>x.trim()).filter(Boolean);
-  const pos=/via (cliente|estab)|\baut[o0]\b|\baid\b|n ?estab|stone|cielo|getnet|pagseguro|sumup|mercado pago|\bterm\b/.test(T);R0.kind=pos?'pos':'nfce';
+  const pos=/via (cliente|estab)|\baut[o0]\b|\baid\b|n ?estab|stone|cielo|getnet|pagseguro|sumup|mercado pago|\bterm\b/.test(T),nf=/nfc ?-?e|chave de acesso|documento auxiliar|consulta ?publica|cupom fiscal|\bsat\b|extrato n/.test(T);R0.kind=pos&&!nf?'pos':'nfce';R0.both=pos&&nf;
   const cr=/cr[e]d[i1l]t[o0]|credit|a vista|parcelad/.test(T),db=/\bde[bpr8][a-z0-9]{1,3}\b|debit|maestro|electron/.test(T),px=/\bp[i1l]x\b/.test(T);
   if(pos){R0.pay=cr?'credito':db?'debito':px?'pix':/vale|refeic|aliment|alelo|sodexo|ticket|pluxee/.test(T)?'vale':R0.pay;
     const vs=[];for(const l of L){for(const m of l.matchAll(/r\s?[$s5]\s?(\d{1,3}(?:\.\d{3})*,\s?\d{2})(?!\d)/gi)){const v=parseNum(m[1].replace(/\s/g,''));if(v>0)vs.push({v,k:/total|d[eé]b|cr[eé]d|p[i1l]x|vista|pagar/i.test(l)})}}
     const pv=vs.find(x=>x.k)||vs[0];if(pv)R0.total=pv.v}
   {const m=text.match(/[*t#x]{3,}\s?(\d{4})(?!\d)/i);if(m)R0.last4=m[1]}{const m=T.match(/visa|master|\belo\b|amex|hipercard|maestro|electron|diners|cabal/);if(m)R0.brand=m[0]==='master'?'Mastercard':titleBR(m[0])}
-  {const m=text.match(/\baut[o0e]?\s?[:.]?\s?([A-Z0-9]{6})\b/i);if(m)R0.auth=m[1].toUpperCase()}{const m=text.match(/\b([01]\d|2[0-3])\s?[h:]\s?([0-5]\d)\b/i);if(m)R0.time=m[1]+':'+m[2]}
+  {const m=text.match(/\baut[o0e]?\s?[:.=-]?\s?([A-Z0-9]{6})(?![\wÀ-ú])/i);if(m&&/\d/.test(m[1]))R0.auth=m[1].toUpperCase()}{const m=text.match(/\b([01]\d|2[0-3])\s?[h:]\s?([0-5]\d)\b/i);if(m)R0.time=m[1]+':'+m[2]}
   {const m=T.match(/parcelad\w* (?:em )?(\d{1,2}) ?x|(\d{1,2}) ?x (?:de|sem)|(\d{1,2}) parcelas/);if(m)R0.n=+(m[1]||m[2]||m[3])}
-  const ci=L.findIndex(l=>/c\s?n\s?p\s?[j1i]/i.test(l));if(ci>0){const pl=L[ci-1];if((pl.match(/[A-Za-zÀ-ú]/g)||[]).length>=5&&!/aid|auto|\*{2}|via cliente|r\$/i.test(pl))R0.name=pl.replace(/^[^A-Za-zÀ-ú]+/,'').replace(/[^\wÀ-ú&.,'\- ]/g,'').trim()}
+  R0.name=rcName(L,R0.kind);{const cs=cnpjsIn(text);if(cs[0])R0.cnpj=cs[0];else if(R0.cnpj&&new RegExp(R0.cnpj.slice(0,8)).test(text.replace(/[Oo]/g,'0').replace(/[\s.,]/g,'').replace(/\d{20,}/g,'')))R0.cnpj=R0.cnpj;else R0.cnpj=null}
   if(R0.date){const y=+R0.date.slice(0,4),cy=+NOW.slice(0,4);if(y<cy-1||y>cy)R0.date=cy+R0.date.slice(4)}
   return R0}
 function parseReceipt0(text){const L=text.split(/\n/).map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x.length>1),N=L.map(l=>norm(l));
   const MON=/(\d{1,3}(?:[.\s]\d{3})*[,.]\s?\d{2})(?!\d)/g,mv=l=>[...l.matchAll(MON)].map(m=>parseNum(m[1].replace(/\s/g,'').replace(/\.(\d{2})$/,',$1'))).filter(v=>isFinite(v)&&v>0);
-  let total=null;for(const re of [/valor a pagar|total a pagar/,/valor total|vl total|vlr total|total r/,/\btotal\b/]){for(let i=N.length-1;i>=0;i--){if(re.test(N[i])){const v=mv(L[i]).concat(i+1<L.length?mv(L[i+1]):[]);if(v.length){total=v[0];break}}}if(total)break}
+  let total=null;for(const re of [/valor a pagar|total a pagar/,/valor total|vl total|vlr total|[tj]otal r/,/\b[tj]otal\b/,/^(cartao|cartao de (credito|debito)|credito|debito|dinheiro|pix|valor pago)\b/]){for(let i=N.length-1;i>=0;i--){if(re.test(N[i])){const v=mv(L[i]).concat(i+1<L.length?mv(L[i+1]):[]);if(v.length){total=v[0];break}}}if(total)break}
   let date=null;for(const l of L){const m=l.match(/(\d{2})[\/.-](\d{2})[\/.-](\d{4}|\d{2})(?!\d)/);if(m&&+m[1]>=1&&+m[1]<=31&&+m[2]>=1&&+m[2]<=12){const y=m[3].length===2?'20'+m[3]:m[3];if(+y>=2000&&+y<=2100){date=`${y}-${m[2]}-${m[1]}`;break}}}
   let cnpj=null;{const m=text.replace(/[Oo]/g,'0').match(/(\d{2})[.,\s]?(\d{3})[.,\s]?(\d{3})\s?[\/|lI1]\s?(\d{4})\s?[-–.]?\s?(\d{2})/);if(m)cnpj=m.slice(1).join('')}
   const skip=/cnpj|cpf|documento auxiliar|nfc|nota fiscal|consumidor|eletronica|inscri|^ ?ie |extrato|cupom|sat |www|http|danfe|protocolo/;
   let name='';for(let i=0;i<Math.min(8,L.length);i++){if(!skip.test(N[i])&&(L[i].match(/[A-Za-zÀ-ú]/g)||[]).length>=4&&!/\d{2}\/\d{2}/.test(L[i])){name=L[i].replace(/[^\wÀ-ú&.,'\- ]/g,'').trim();break}}
-  let addr='';for(let i=0;i<Math.min(12,L.length);i++){if(/(^| )(rua|r|av|avenida|al|alameda|rod|rodovia|estrada|est|praca|travessa|tv|largo|estr) /.test(N[i])&&!/cnpj/.test(N[i])){addr=L[i];const nx=L[i+1];if(nx&&/[A-Za-z]{3,}.*(\/|-)\s?[A-Z]{2}\b|cep/i.test(nx)&&!/cnpj/i.test(nx))addr+=' · '+nx;break}}
+  let addr='';for(let i=0;i<Math.min(40,L.length);i++){if(/(^| )(rua|r|av|avenida|al|alameda|rod|rodovia|estrada|est|praca|travessa|tv|largo|estr) [a-z]{3,}/.test(N[i])&&!/cnpj/.test(N[i])&&(L[i].match(/[A-Za-zÀ-ú0-9]/g)||[]).length>=L[i].replace(/\s/g,'').length*0.75&&(L[i].match(/[^\wÀ-ú\s.,ºª°\/-]/g)||[]).length<=1){addr=L[i].replace(/^.*?\b((rua|r|av|avenida|al|alameda|rod|rodovia|estrada|est|pra[cç]a|travessa|tv|largo|estr)\.? )/i,'$1');const nx=L[i+1];if(nx&&/[A-Za-z]{3,}.*(\/|-)\s?[A-Z]{2}\b|cep/i.test(nx)&&!/cnpj/i.test(nx))addr+=' · '+nx.replace(/^.*?(?=[A-Za-zÀ-ú]{3,}[^|]*?[-\/]\s?[A-Z]{2}\b)/,'').replace(/\s*[|].*$/,'').trim();break}}
   const fi=N.findIndex(l=>/forma(s)? de pagamento|forma pagamento|meio de pagamento|pagamento/.test(l)),seg=fi>=0?N.slice(fi,fi+6).join(' '):N.join(' ');
   const pay=/credito/.test(seg)?'credito':/debito/.test(seg)?'debito':/\bpix\b/.test(seg)?'pix':/vale (alimentacao|refeicao)|alelo|sodexo|pluxee|ticket|\bvr\b|\bva\b/.test(seg)?'vale':/dinheiro|especie/.test(seg)?'dinheiro':null;
   const ti=N.findIndex(l=>/valor total|total r|qtd|itens/.test(l)),items=N.slice(Math.min(6,L.length),ti>0?ti:Math.min(L.length,30)).join(' ');
@@ -554,7 +573,7 @@ const anyFin=()=>Object.values(S.cards).some(c=>c.fin)||accts().some(a=>a.fin);
 const rcPay=r=>finMatch(r.last4)||(r.pay?payPick(r.pay):'a:'+defAcct());
 function rcCat(nm,info,items){let cat=catKW(nm||'','out');if(nm){const k=catFor(nm,'out');if(k.c!=='Outros')cat=k}
   if((cat.c==='Outros'||cat.s==='Pix / Transferência para terceiros')&&info&&info.cnae_fiscal_descricao){const n=norm(info.cnae_fiscal_descricao),m=CNAE.find(x=>x[0].test(n));cat=m?{c:m[1],s:m[2]}:catKW(info.cnae_fiscal_descricao,'out')}
-  if(cat.c==='Outros'||cat.s==='Pix / Transferência para terceiros'){const i=catKW(items||'','out');if(i.c!=='Outros'&&i.s!=='Pix / Transferência para terceiros')cat=i}
+  if(cat.c==='Outros'||cat.s==='Pix / Transferência para terceiros'){const i=itemKW(items)||catKW(items||'','out');if(i.c!=='Outros'&&i.s!=='Pix / Transferência para terceiros')cat=i}
   if(cat.s==='Pix / Transferência para terceiros')cat={c:'Outros',s:''};return cat}
 let RCL=null;
 async function readReceipt(file){RC=null;RCL=null;rcShow('<b>Procurando comprovantes na foto…</b>',0.03);
@@ -563,6 +582,8 @@ async function readReceipt(file){RC=null;RCL=null;rcShow('<b>Procurando comprova
   try{texts=await ocrReceipts(file,(p,i,n)=>rcShow(msg(n)+`<span class="note">${n>1?'Comprovante '+(i+1)+' de '+n:''}</span>`,0.08+((i+p)/n)*.82))}catch(e){console.error(e);if(!q){rcShow('<b class="bad">Não consegui ler essa foto.</b><span>Tente de novo com o comprovante esticado, bem iluminado e enquadrado de perto.</span>');return}}
   let rs=texts.map(parseReceipt).filter(r=>r.total||r.last4||r.auth||r.cnpj||r.name);
   if(rs.length>1){const seen=new Set();rs=rs.filter(r=>{const k=r.auth||(r.total+'|'+r.time+'|'+r.last4);if(seen.has(k))return false;seen.add(k);return true})}
+  {const nf=rs.filter(r=>r.kind==='nfce');for(const n of nf){const pv=rs.find(r=>r.kind==='pos'&&!r.used&&r.total&&Math.abs(r.total-((q&&q.val)||n.total||0))<0.005);if(pv){pv.used=1;for(const k of ['pay','last4','brand','auth','time','n'])if(pv[k]!=null&&pv[k]!=='')n[k]=pv[k];if(!n.date)n.date=pv.date;if(!n.cnpj)n.cnpj=pv.cnpj;if(!n.name)n.name=pv.name}}rs=rs.filter(r=>!r.used)}
+  if(q&&q.val&&rs.length>1){const m=rs.filter(r=>r.total&&Math.abs(r.total-q.val)<0.005);if(m.length&&m.length===rs.filter(r=>r.total).length)rs=[Object.assign({},...m.slice().reverse())]}
   if(!rs.length)rs=[texts.length?parseReceipt(texts.join('\n')):{}];
   const cnpj=(q&&q.cnpj)||(rs.find(r=>r.cnpj)||{}).cnpj;let info=null;if(cnpj){rcShow('<b>Buscando a loja pelo CNPJ…</b>',0.95);info=await cnpjInfo(cnpj)}
   const UFx=x=>x.replace(/([\s\/-])([A-Z][a-z])$/,(m,a,c)=>a+c.toUpperCase());
@@ -648,12 +669,12 @@ const KW=[
  [/pedagio|sem parar|conectcar|veloe/,'Transporte','Pedágio'],
  [/estacion|estapar|zona azul/,'Transporte','Estacionamento'],
  [/posto|combust|shell|ipiranga|petrobras|br mania|gasolina/,'Transporte','Combustível'],
- [/uber|99 |99app|99pop|taxi|cabify/,'Transporte','Táxi / Aplicativo'],
+ [/uber|^99\b|\b99 ?(app|pop|taxi|tecnologia|corrida)|taxi|cabify/,'Transporte','Táxi / Aplicativo'],
  [/metro|onibus|bilhete unico|sptrans|cptm/,'Transporte','Ônibus / Metrô'],
  [/oficina|mecanic|lava ?rapido|troca de oleo|pneu|autopecas/,'Transporte','Manutenção / Lavagem'],
  [/seguro auto|auto seguro/,'Transporte','Seguro auto'],
  [/renner|riachuelo|c&a |zara|hering|marisa|centauro|netshoes|calcad|roupa|decathlon/,'Pessoais','Vestuário / Calçados'],
- [/cabelei|barbear|salao|manicure|boticario|natura|sephora|perfum/,'Pessoais','Cabeleireiro / Higiene'],
+ [/cabelei|barbear|salao|manicure|boticario|natura|sephora|perfum|\bperf\b|cosmetic/,'Pessoais','Cabeleireiro / Higiene'],
  [/cinema|ingresso|sympla|eventim|show|teatro/,'Lazer','Cinema / Teatro / Shows'],
  [/livro|revista|kindle|livrar/,'Lazer','Livros / Revistas'],
  [/clube|parque|steam|playstation|xbox|nintendo/,'Lazer','Clube / Parques / Jogos'],
