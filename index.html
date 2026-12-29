@@ -186,6 +186,7 @@ body.locked>*:not(#lock){display:none!important}
 .lkc{font:600 24px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-align:center;border:1.5px dashed var(--g);border-radius:12px;padding:14px;user-select:all}
 .its li .in{color:var(--ink)}.pr summary>:nth-child(even):not([style]){text-align:right}.its ul{list-style:none;margin:10px 0;padding:0;display:grid;gap:10px}.its li{display:grid;grid-template-columns:64px 56px minmax(0,1fr) 44px;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}.its li .in{grid-column:1/-1}.its input{width:100%;min-height:44px;font-size:16px}.its li.bad{border-left:3px solid var(--amb);padding-left:8px}.its .u{color:var(--mut);font-size:14px}
 .pr{list-style:none;margin:12px 0 0;padding:0}.pr li{border-bottom:1px solid var(--line)}.pr summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;cursor:pointer;list-style:none}.pr summary::-webkit-details-marker{display:none}.pr .s{color:var(--mut);font-size:14px}.pr .up{color:var(--red)}.pr .dn{color:var(--gd)}.pr table{width:100%;font-size:14px;margin-bottom:12px}.pr td{padding:4px 0}.pr td:last-child{text-align:right}
+#vzb{width:100%}.vz textarea{width:100%;font:inherit;font-size:17px;min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}.vz.on{outline:2px solid var(--g)}.vz .err{margin:0}
 .fcst{margin-bottom:28px}.fcst .big{font-size:clamp(28px,6vw,40px)}.fcst .sum{margin:12px 0 4px;gap:4px 18px}
 .start{border:2px solid var(--g);border-radius:16px;padding:16px 18px;margin-bottom:26px}
 .start .steps a,.start .steps button{font-weight:600}
@@ -237,7 +238,7 @@ body.locked>*:not(#lock){display:none!important}
 
 <!-- LANÇAMENTOS -->
 <div class="view" id="v-lancamentos" hidden>
-  <div class="addbar"><button type="button" class="pri" id="newtx">+ Novo lançamento</button><button type="button" id="newrc">📷 Ler cupom fiscal</button><span class="note">O botão verde + no canto da tela abre o lançamento de qualquer aba.</span></div>
+  <div class="addbar"><button type="button" class="pri" id="newtx">+ Novo lançamento</button><button type="button" id="newrc">📷 Ler cupom fiscal</button><button type="button" id="newvz">🎤 Lançar por voz</button><span class="note">O botão verde + no canto da tela abre o lançamento de qualquer aba.</span></div>
   <details class="imp" id="imp"><summary>Importar extrato ou fatura (PDF, OFX ou CSV)</summary>
     <div class="panel" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0">
       <label class="l">Para qual conta ou cartão<select id="idest"></select></label>
@@ -428,6 +429,8 @@ body.locked>*:not(#lock){display:none!important}
 <form id="f" autocomplete="off" novalidate>
   <div class="shh"><h2 id="shT">Novo lançamento</h2><button type="button" class="ic" id="shx" aria-label="Fechar">×</button></div>
   <div class="rcrow" id="rcl"><button type="button" class="rcbtn" id="rccam" aria-label="Fotografar cupom ou comprovante">📷 Fotografar cupom</button><label class="rcbtn rcgal" title="Escolher foto da galeria">🖼️ Galeria<input type="file" id="frc" accept="image/*" hidden></label></div>
+  <button type="button" class="rcbtn" id="vzb">🎤 Falar ou escrever uma frase</button>
+  <div class="rcbox vz" id="vzbox" hidden><b id="vzh" role="status"></b><label class="l">Frase<textarea id="vzt" rows="2" placeholder="Ex.: gastei 45 reais na farmácia no débito"></textarea></label><p class="err" id="vze" hidden></p><div class="btns" style="margin:0"><button type="button" class="pri" id="vzok">Preencher</button><button type="button" id="vzm" hidden>🎤 Falar de novo</button><button type="button" id="vzx">Fechar</button></div><p class="note" id="vzn" hidden>O reconhecimento de voz é do navegador: no Chrome, o áudio pode ser enviado ao Google para virar texto. O app só recebe a frase e não grava o áudio.</p></div>
   <div class="rcbox" id="rcbox" role="status" hidden></div>
   <div class="tg tg2" role="group" aria-label="Tipo"><button type="button" id="tOut" aria-pressed="true">− Despesa</button><button type="button" id="tIn" aria-pressed="false">+ Receita</button></div>
   <label class="l">Valor<span class="money big2"><input id="fv" inputmode="decimal" placeholder="0,00" aria-describedby="fve" enterkeyhint="next"></span></label>
@@ -777,6 +780,7 @@ const KW=[
  [/comgas|gas natural|ultragaz|liquigas|supergasbras|naturgy/,'Moradia','Gás'],
  [/iptu/,'Moradia','IPTU'],
  [/diarista|faxina/,'Moradia','Diarista / Limpeza'],
+ [/oficina|mecanic|lava ?rapido|troca de oleo|pneu|autopecas|(conserto|manutencao|revisao|lavagem|reparo) (do |da |de )?(carro|moto|veiculo)/,'Transporte','Manutenção / Lavagem'],
  [/leroy|telhanorte|c&c|constru|tintas|ferragens/,'Moradia','Manutenção / Reforma'],
  [/tok ?stok|etna|camicado|decora/,'Moradia','Decoração'],
  [/internet|net servicos|sky |fibra|telefone fixo/,'Moradia','Internet / TV'],
@@ -800,7 +804,6 @@ const KW=[
  [/posto|combust|shell|ipiranga|petrobras|br mania|gasolina/,'Transporte','Combustível'],
  [/uber|^99\b|\b99 ?(app|pop|taxi|tecnologia|corrida)|taxi|cabify/,'Transporte','Táxi / Aplicativo'],
  [/metro|onibus|bilhete unico|sptrans|cptm/,'Transporte','Ônibus / Metrô'],
- [/oficina|mecanic|lava ?rapido|troca de oleo|pneu|autopecas/,'Transporte','Manutenção / Lavagem'],
  [/seguro auto|auto seguro/,'Transporte','Seguro auto'],
  [/renner|riachuelo|c&a |zara|hering|marisa|centauro|netshoes|calcad|roupa|decathlon/,'Pessoais','Vestuário / Calçados'],
  [/cabelei|barbear|salao|manicure|boticario|natura|sephora|perfum|\bperf\b|cosmetic/,'Pessoais','Cabeleireiro / Higiene'],
@@ -1034,7 +1037,7 @@ function openSheet(t){edit=t?t.id:null;$('fve').hidden=true;$('fmore').open=fals
     $('ftg').value=(t.tags||[]).join(', ');$('fsn').value=t.split?t.split.n||'':'';$('fsv').value=t.split?fmtIn(t.split.v):'';if(t.tags||t.split)$('fmore').open=true}
   else{for(const x of ['fd','fv','ftg','fsn','fsv','fatt','fsc'])$(x).value='';$('fn').value='1';$('fr').checked=false;$('fdt').value=cur===NOW?today():cur+'-'+pad(Math.min(new Date().getDate(),dim(cur)));fcTouched=false;setType(type)}
   $('shT').textContent=t?'Editar lançamento':'Novo lançamento';$('fs').textContent=t?'Salvar alterações':'Adicionar';$('fs2').hidden=!!t;$('frl').hidden=!!t||$('frl').hidden;$('fv').placeholder='0,00';
-  $('fcq').value='';$('fcres').hidden=true;$('fchips').hidden=false;$('fsub').hidden=false;RC=null;RCL=null;$('f').classList.remove('multi');$('rcbox').hidden=true;$('rcl').hidden=!!t;$('frc').value='';$('floc').value=t&&t.loc||'';if(t&&t.loc)$('fmore').open=true;setItems(t&&t.items);descList();chips();dateSync();parcOpts();if(!$('sheet').open)$('sheet').showModal();setTimeout(()=>$('fv').focus(),60)}
+  $('fcq').value='';$('fcres').hidden=true;$('fchips').hidden=false;$('fsub').hidden=false;RC=null;RCL=null;$('f').classList.remove('multi');$('rcbox').hidden=true;$('rcl').hidden=!!t;$('frc').value='';$('floc').value=t&&t.loc||'';if(t&&t.loc)$('fmore').open=true;setItems(t&&t.items);vzClose();descList();chips();dateSync();parcOpts();if(!$('sheet').open)$('sheet').showModal();setTimeout(()=>{if($('vzbox').hidden)$('fv').focus()},60)}
 function sugCat(){if(!fcTouched&&$('fd').value.trim()){const r=catFor($('fd').value,type);$('fc').value=r.c;$('fsc').value=r.s;chips()}}
 function payOpts(){setOpts($('fp'),payOptions(type==='out'));const c=$('fp').value.startsWith('c:');$('fnl').hidden=!c;$('frl').hidden=!!edit||c&&+$('fn').value>1;$('fpl').textContent=type==='in'?'Recebido em':'Pago com';
   if(document.activeElement!==$('xp'))xType();setOpts($('idest'),payOptions(true));setOpts($('cacc'),payOptions(false));
@@ -1480,6 +1483,83 @@ function restoreBk(o){const D=o&&o.data;if(!D||typeof D!=='object'||!D.tx)throw 
     if(D.prof)L.push(['prof','profile',{...PROF0,...D.prof,ben:Array.isArray(D.prof.ben)?D.prof.ben:[]}]);putMany(L);S.prof={...S.prof,catv:0};catMigrate();toast(`Backup restaurado: ${Object.keys(D.tx).length} lançamentos`)}
 if(!window.claude){$('rcsv').hidden=false;$('rhtml').hidden=false}
 $('rprint').onclick=()=>desk&&desk.window.print().catch(()=>toast('Clique na janela e tente de novo'));
+
+/* ---------- lançar por voz ou por frase ---------- */
+const NW={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,treze:13,quatorze:14,catorze:14,quinze:15,dezesseis:16,dezessete:17,dezoito:18,dezenove:19,vinte:20,trinta:30,quarenta:40,cinquenta:50,sessenta:60,setenta:70,oitenta:80,noventa:90,cem:100,cento:100,duzentos:200,trezentos:300,quatrocentos:400,quinhentos:500,seiscentos:600,setecentos:700,oitocentos:800,novecentos:900};
+const na=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+/* "mil e duzentos" -> "1200"; "quarenta e cinco e noventa" -> "45 e 90" */
+function wordNums(t){const w=t.split(' '),o=[],fits=(c,v)=>v>=100?c===0:v>=20?c%100===0:v>=10?c%100===0:c%10===0&&(c%100===0||c%100>=20);
+  for(let i=0;i<w.length;){const k=na(w[i]);let v=k==='mil'?1000:NW[k];const dig=/^\d{1,3}$/.test(k)&&w[i+1]==='mil';if(dig)v=+k;
+    if(!v||(v===1&&!/^(mil|real|e)$/.test(w[i+1]||'')&&!/^\d/.test(k))||(v===1&&w[i+1]==='e'&&!dig)){o.push(w[i++]);continue}
+    let tot=0,cur=0,mil=false;if(k==='mil'){tot=1000;mil=true}else cur=v;i++;
+    for(;;){let j=i;if(w[j]==='e')j++;const n=na(w[j]||'');if(n==='mil'&&!mil&&j===i){tot=(cur||1)*1000;cur=0;mil=true;i=j+1;continue}
+      const x=NW[n]||(mil&&cur===0&&/^\d{1,3}$/.test(n)&&(w[j-1]!=='e'||+n>=1)?+n:0);if(x&&(cur||mil)&&fits(cur,x)&&!(x===1&&j===i)&&(j>i||mil&&cur===0)){cur+=x;i=j+1;continue}break}
+    o.push(String(tot+cur))}
+  return o.join(' ')}
+function parseFrase(txt,td=today()){let s=' '+String(txt).toLowerCase().replace(/[!?;:"“”]/g,' ').replace(/([.,])(?=\s|$)/g,' ').replace(/(\d),(\d{3})\b(?!,)/g,'$1.$2').replace(/\s+/g,' ').trim()+' ';s=s.replace(/ (\d+,\d+) mil(?= )/g,(m,a)=>' '+Math.round(parseFloat(a.replace(',','.'))*1000));s=' '+wordNums(s.trim())+' ';
+  const o={type:'out',v:0,date:td,pay:'',n:1,d:'',rep:false,more:false};let m;
+  /* cada trecho reconhecido sai da frase; o que sobra vira a descrição */
+  const ex=re=>{const f=na(s),r=f.match(re);if(!r)return null;s=(s.slice(0,r.index)+' '+s.slice(r.index+r[0].length)).replace(/\s+/g,' ');return r};
+  const f0=na(s);if(/ (recebi|recebemos|ganhei|entrou|entraram|caiu|vendi|depositaram|me (pagaram|pagou|deram|deu|mandou|mandaram|transferiu|devolveu|reembolsaram)|reembolso|receita) /.test(f0)&&!/ (gastei|paguei|comprei) /.test(f0))o.type='in';
+  const inv=/ (investi|apliquei|guardei|poupei) /.test(f0);
+  if(ex(/ (que )?(todo|todos os|cada) mes(es)?(?= )| mensalmente(?= )/))o.rep=true;
+  /* data */
+  const D=n=>addDays(td,n),past=(d,mo,y)=>{const Y=+td.slice(0,4),M=+td.slice(5,7);let yy=y||Y,mm=mo||M;const mk=()=>yy+'-'+pad(mm)+'-'+pad(Math.min(d,dim(yy+'-'+pad(mm))));if(!mo&&mk()>td){mm--;if(!mm){mm=12;yy--}}else if(mo&&!y&&mk()>td)yy--;return mk()};
+  const MES='janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro'.split(' ');
+  if(ex(/ (antes de ontem|anteontem|antes ontem)(?= )/))o.date=D(-2);else if(ex(/ ontem( de manha| a tarde| a noite)?(?= )/))o.date=D(-1);else if(ex(/ hoje( de manha| cedo| a tarde| a noite)?(?= )/))o.date=td;
+  else if(m=ex(new RegExp(' (?:no |em )?(?:dia )?(\\d{1,2}|primeiro) de ('+MES.join('|')+')(?: de (20\\d\\d))?(?= )')))o.date=past(m[1]==='primeiro'?1:+m[1],MES.indexOf(m[2])+1,+m[3]||0);
+  else if(m=ex(/ (?:no |em )?(?:dia )?(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?= )/)){if(+m[2]>=1&&+m[2]<=12&&+m[1]>=1&&+m[1]<=31)o.date=past(+m[1],+m[2],m[3]?+(m[3].length===2?'20'+m[3]:m[3]):0)}
+  else if(m=ex(/ (?:no )?dia (\d{1,2}|primeiro)(?= )/)){const d=m[1]==='primeiro'?1:+m[1];if(d>=1&&d<=31)o.date=past(d)}
+  else if(m=ex(/ (?:na |no |nessa |nesse )?(?:ultim[ao] )?(domingo|segunda|terca|quarta|quinta|sexta|sabado)(?:[ -]feira)?(?: passad[ao])?(?= )/)){const k=['domingo','segunda','terca','quarta','quinta','sexta','sabado'].indexOf(m[1]),w=new Date(td+'T12:00').getDay();o.date=D(-((w-k+7)%7||7))}
+  /* parcelas */
+  if(m=ex(/ (?:parcelad[oa] |dividid[oa] )?(?:em )?(\d{1,2}) ?(?:x|vezes|parcelas)(?: sem juros)?(?: de(?= (?:r\$ ?)?\d))?(?= )/)){o.n=Math.max(1,Math.min(48,+m[1]));o.per=/ de$/.test(m[0])}
+  ex(/ (?:a )?vista(?= )/);
+  /* forma de pagamento: primeiro os nomes dos seus cartões e contas */
+  const PRE='(?:(?:com|no|na|pelo|pela|do|da|em|via|por|usando) )?(?:o |a |um |uma |meu |minha )?',GEN=/^(cartao|conta|banco|corrente|principal|poupanca|carteira|credito|debito|vale|pix|dinheiro|de|do|da|digital|final)$/;
+  const cr=/ credito /.test(f0),db=/ debito /.test(f0),nm=[...Object.values(S.cards).map(c=>({k:'c:'+c.id,n:c.name,c:1})),...accts().map(a=>({k:'a:'+a.id,n:a.name}))];if(db)nm.sort((a,b)=>(a.c||0)-(b.c||0));
+  for(const x of nm){const w=na(x.n.toLowerCase()).replace(/[^a-z0-9 ]/g,' ').split(' ').filter(y=>y.length>=3&&!GEN.test(y))[0];if(!w||db&&x.c)continue;if(ex(new RegExp(' '+PRE+'(?:cartao (?:de credito )?(?:do |da )?|conta (?:do |da )?|credito (?:do |da )?|debito (?:do |da )?|banco )*'+w.replace(/[^a-z0-9]/g,'')+'(?= )'))){o.pay=x.k;break}}
+  if(ex(new RegExp(' '+PRE+'(?:cartao )?(?:de |no )?credito(?= )')))o.pay=o.pay||payPick('credito'),o.cr=1;
+  else if(ex(new RegExp(' '+PRE+'(?:cartao )?(?:de |no )?debito( automatico)?(?= )')))o.pay=o.pay||payPick('debito');
+  else if(ex(new RegExp(' '+PRE+'pix(?= )')))o.pay=o.pay||payPick('pix');
+  else if(ex(/ (?:em |com |no )?(?:dinheiro|especie)(?= )/))o.pay=o.pay||payPick('dinheiro');
+  else if(o.type==='out'&&ex(new RegExp(' '+PRE+'(?:vale (?:refeicao|alimentacao)|v[ra])(?= )')))o.pay=o.pay||payPick('vale');
+  else if(ex(new RegExp(' (?:com|no|pelo) (?:o |meu )?cartao(?= )')))o.pay=o.pay||payPick(Object.keys(S.cards).length?'credito':'debito');
+  if(o.n>1&&!o.pay)o.pay=payPick('credito');
+  /* valor */
+  const N='(\\d{1,3}(?:\\.\\d{3})+(?:,\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)',P='(?:(?:por|de|foi|deu|custou|no valor de|valor de|valor|total de) )?(?:cada )?',cv=(a,c)=>{let v=num(a);if(c&&!/,/.test(a))v+=+c/100;return Math.round(v*100)/100};
+  for(const re of [' '+P+'r\\$ ?'+N+'(?: reais)?(?: e (\\d{1,2})(?: centavos)?(?= ))?(?= )',' '+P+N+' (?:reais|real|contos?|pilas?|mangos)(?: e (\\d{1,2})(?: centavos)?(?= ))?(?= )'])if(m=ex(new RegExp(re))){o.v=cv(m[1],m[2]);break}
+  if(!o.v&&(m=ex(new RegExp(' '+P+'(\\d{1,2}) centavos(?= )'))))o.v=+m[1]/100;
+  if(!o.v&&(m=ex(new RegExp(' '+P+'(\\d+) e (\\d{2})(?= )'))))o.v=cv(m[1],m[2]);
+  if(!o.v&&(m=ex(new RegExp(' (?:por|deu|custou|foi|valor de|valor|total de) '+N+'(?= )'))||ex(new RegExp(' (?:gastei|paguei|recebi|ganhei|investi|guardei|apliquei) '+N+'(?= )'))||ex(new RegExp(' '+P+N+'(?= $)'))||ex(new RegExp(' '+N+'(?= )'))))o.v=num(m[1]);
+  if(o.per&&o.v)o.v=Math.round(o.v*o.n*100)/100;
+  o.more=/ (r\$ ?\d|\d[\d.,]* (reais|real))/.test(na(s));
+  /* descrição */
+  const VB=/ (?:eu |a gente |nos )?(?:gastei|gastamos|paguei|pagamos|comprei|compramos|recebi|recebemos|ganhei|entrou|entraram|caiu|depositaram|investi|apliquei|guardei|poupei|lanca(?:r)?|lance|adiciona(?:r)?|adicione|anota(?:r)?|anote|registra(?:r)?|registre|coloca|despesa|receita|gasto|foi|deu|custou|me (?:pagaram|pagou|deram|deu|mandou|mandaram|transferiu|devolveu|reembolsaram))(?= )/;
+  let g=0;while(g++<4&&ex(VB));let prv;do{prv=s;s=s.replace(/^ (de|do|da|dos|das|no|na|nos|nas|em|com|por|pelo|pela|para|pra|pro|um|uma|uns|umas|o|a|os|as|e|que|ali|lá|la|mais) /,' ').replace(/ (de|do|da|dos|das|no|na|nos|nas|em|com|por|pelo|pela|para|pra|pro|um|uma|o|a|e|que|foi|reais) $/,' ')}while(s!==prv);
+  s=s.trim().replace(/^(de|do|da|no|na|em|com|por|e|o|a|foi)$/,'');o.d=s?s[0].toUpperCase()+s.slice(1):'';
+  /* categoria */
+  let c=catFor(o.d,o.type);if(inv&&(c.c==='Outros'))c={c:INVG,s:''};
+  if(c.c==='Outros'&&!c.s||c.s==='Pix / Transferência para terceiros'){for(const w of norm(o.d).trim().split(' ').filter(w=>w.length>=3)){const h=catSearch(w,o.type).find(x=>x.s&&norm(x.c+' '+x.s+' '+(ALIAS[x.s]||'')).includes(' '+w+' '));if(h){c={c:h.c,s:h.s};break}}}
+  o.c=c.c;o.s=c.s||'';if(o.type==='in')o.n=1;return o}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let vzR=null;
+function vzOpen(listen){$('vzbox').hidden=false;$('vzb').hidden=true;$('vze').hidden=true;$('vzm').hidden=$('vzn').hidden=!SR;$('vzt').value='';if(SR&&listen)vzListen();else{$('vzh').textContent='Escreva a frase ou use o microfone do teclado';setTimeout(()=>$('vzt').focus(),80)}}
+function vzStop(){const r=vzR;vzR=null;if(r)try{r.abort()}catch(e){}$('vzbox').classList.remove('on');$('vzm').textContent='🎤 Falar de novo'}
+function vzClose(){vzStop();$('vzbox').hidden=true;$('vzb').hidden=!!edit}
+function vzListen(){vzStop();$('vze').hidden=true;$('vzt').value='';const r=new SR();vzR=r;r.lang='pt-BR';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;let fin='',err='';
+  r.onstart=()=>{if(vzR!==r)return;$('vzh').textContent='Ouvindo… diga o valor, onde e como pagou';$('vzbox').classList.add('on');$('vzm').textContent='Parar'};
+  r.onresult=e=>{if(vzR!==r)return;let t='';/* no Android cada resultado pode repetir o anterior inteiro */for(let i=0;i<e.results.length;i++){const x=e.results[i][0].transcript.trim();t=!t||x.toLowerCase().startsWith(t.toLowerCase())?x:t+' '+x}fin=t;$('vzt').value=t};
+  r.onerror=e=>{err=e.error};
+  r.onend=()=>{if(vzR!==r)return;vzR=null;$('vzbox').classList.remove('on');$('vzm').textContent='🎤 Falar de novo';if(fin.trim()){vzFill();return}
+    $('vzh').textContent=err==='not-allowed'||err==='service-not-allowed'?'O microfone não foi liberado. Libere nas permissões do site ou escreva a frase.':err==='network'?'O reconhecimento de voz precisa de internet. Escreva a frase.':err==='audio-capture'?'Não encontrei o microfone. Escreva a frase.':'Não ouvi nada. Toque em Falar de novo ou escreva a frase.'};
+  $('vzh').textContent='Abrindo o microfone…';try{r.start()}catch(e){console.error(e);vzR=null;$('vzh').textContent='Não consegui abrir o microfone. Escreva a frase.'}}
+function vzFill(){const o=parseFrase($('vzt').value);if(!$('vzt').value.trim()){$('vzt').focus();return}
+  RC=null;setType(o.type);$('fv').value=o.v?fmtIn(o.v):'';$('fd').value=o.d;$('fdt').value=o.date;$('fr').checked=o.rep;fcTouched=false;
+  $('fc').value=o.c;$('fsc').value=o.s;if(o.c!=='Outros'||o.s)fcTouched=true;if(o.pay)$('fp').value=o.pay;else $('fp').value='a:'+defAcct();payOpts();$('fn').value=String(o.n);parcOpts();chips();dateSync();itCheck();$('fve').hidden=true;
+  $('vzh').textContent='Entendi assim:';const L=[o.type==='in'?'Receita':'Despesa',o.v?brl(o.v):'',o.d,clab(o.c,o.s),fdate(o.date),o.pay?payName(o.pay)||(o.pay==='a:'+ACCT0.id?ACCT0.name:''):'',o.n>1?o.n+'x':'',o.rep?'todo mês':''].filter(Boolean).join(' · ');$('vzh').textContent='Entendi: '+L;
+  const w=[!o.v&&'Não entendi o valor. Digite abaixo.',o.cr&&!Object.keys(S.cards).length&&'Você ainda não tem cartão de crédito cadastrado, então vai sair da conta. Cadastre em Cartões.',o.more&&'A frase tem mais de um valor e usei só o primeiro. Lance um de cada vez.'].filter(Boolean).join(' ');$('vze').hidden=!w;$('vze').textContent=w;if(!o.v)$('fv').focus()}
+$('vzb').onclick=()=>vzOpen(true);$('newvz').onclick=()=>{openSheet();vzOpen(true)};$('vzok').onclick=()=>{vzStop();vzFill()};$('vzx').onclick=vzClose;$('vzm').onclick=()=>{if(vzR){const r=vzR;try{r.stop()}catch(e){vzStop()}}else vzListen()};
+$('vzt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();vzStop();vzFill()}});
+$('sheet').addEventListener('close',vzStop);document.addEventListener('visibilitychange',()=>{if(document.hidden)vzStop()});
 
 /* ---------- bloqueio por senha ou digital ----------
    Guardado só neste aparelho (fora do backup). É um bloqueio de tela: não criptografa os dados. */
