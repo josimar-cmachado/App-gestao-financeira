@@ -178,6 +178,7 @@ dialog#sheet::backdrop,dialog#catdlg::backdrop{background:rgba(0,0,0,.45)}
 .shb .pri{min-height:52px;font-size:17px}
 #fmore .mo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px}#fmore .mo label:first-child{grid-column:1/-1}
 .lserr{position:sticky;top:0;z-index:60;background:var(--red);color:var(--bg)}.lserr .w{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-block:12px;font-weight:600}.lserr span{flex:1 1 260px}.lserr button{background:var(--bg);color:var(--ink);border-color:transparent}
+.gd{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:16px}.gd p{margin:8px 0}
 .fcst{margin-bottom:28px}.fcst .big{font-size:clamp(28px,6vw,40px)}.fcst .sum{margin:12px 0 4px;gap:4px 18px}
 .start{border:2px solid var(--g);border-radius:16px;padding:16px 18px;margin-bottom:26px}
 .start .steps a,.start .steps button{font-weight:600}
@@ -343,7 +344,7 @@ dialog#sheet::backdrop,dialog#catdlg::backdrop{background:rgba(0,0,0,.45)}
   <section><h2>Categorias mês a mês</h2><div class="scroll"><table class="calc grid" id="rtab"></table></div></section>
   <div class="g2e" style="margin-top:30px"><section><h2>Comparado ao ano anterior</h2><ul class="bars" id="ryoy"></ul></section><section style="margin-top:0"><h2>Etiquetas no ano</h2><ul class="bars" id="rtags"></ul></section></div>
   <section><h2>Backup dos seus dados</h2><p class="note">Guarde uma cópia de tudo (lançamentos, contas, cartões, metas e configurações) num arquivo. Use para trocar de navegador ou de aparelho, ou para restaurar se algo se perder.</p>
-    <div class="btns"><button class="pri" id="bkdrv" hidden>Salvar backup no Google Drive</button><button id="bkout">Baixar backup</button><label class="l" style="min-width:16em">Restaurar de um backup<input type="file" id="bkin" accept=".json,application/json"></label></div><p class="note bkst" id="bkst"></p><p class="note" id="bkprot" hidden></p><p class="note" id="bkhelp" hidden>No celular, "Salvar backup no Google Drive" abre o compartilhamento: escolha <b>Drive</b>. Para restaurar, toque em "Restaurar de um backup" e escolha o arquivo no Drive.</p></section>
+    <div class="btns"><button class="pri" id="bkdrv" hidden>Salvar backup no Google Drive</button><button id="bkout">Baixar backup</button><label class="l" style="min-width:16em">Restaurar de um backup<input type="file" id="bkin" accept=".json,application/json"></label></div><div class="gd" id="gdbox" hidden><h3>Backup automático no Google Drive</h3><p id="gdst" role="status"></p><div class="btns"><button type="button" class="pri" id="gdon">Conectar ao Google Drive</button><button type="button" id="gdnow">Fazer backup agora</button><button type="button" id="gdls">Restaurar do Drive</button><button type="button" id="gdoff">Desconectar</button></div><ul class="bill" id="gdlist"></ul><p class="note">O app cria a pasta "Minhas finanças" no seu Drive e guarda uma cópia por dia, até 30 deste aparelho; as mais antigas vão para a lixeira do Drive. A permissão vale só para arquivos criados pelo app: ele não vê o resto do seu Drive.</p></div><p class="note bkst" id="bkst"></p><p class="note" id="bkprot" hidden></p><p class="note" id="bkhelp" hidden>No celular, "Salvar backup no Google Drive" abre o compartilhamento: escolha <b>Drive</b>. Para restaurar, toque em "Restaurar de um backup" e escolha o arquivo no Drive.</p></section>
   <section><h2>Para a declaração do Imposto de Renda</h2><table class="calc" id="rir"></table><p class="note">Números para conferência. Na declaração, use os informes de rendimentos do empregador e dos bancos. Saúde é dedutível sem limite (consultas, exames, plano; farmácia e academia não); educação tem limite de R$ 3.561,50 por pessoa.</p></section>
 </div>
 
@@ -633,7 +634,8 @@ async function readReceipt(file,qrHint){RC=null;RCL=null;rcShow('<b>Procurando c
   if(!rs.length)rs=[texts.length?parseReceipt(texts.join('\n')):{}];
   const cnpj=(q&&q.cnpj)||(rs.find(r=>r.cnpj)||{}).cnpj;let info=null;if(cnpj){rcShow('<b>Buscando a loja pelo CNPJ…</b>',0.95);info=await cnpjInfo(cnpj)}
   const UFx=x=>x.replace(/([\s\/-])([A-Z][a-z])$/,(m,a,c)=>a+c.toUpperCase());
-  const o0=rs.find(r=>r.name)||rs[0],nm=titleBR(info&&(info.nome_fantasia||info.razao_social)||o0.name||'');
+  const o0=rs.find(r=>r.name)||rs[0],rz=info&&info.razao_social||'',pf=/\d{5,}|\*{3}/.test(rz)||/empres[aá]rio/i.test(info&&info.natureza_juridica||''),/* MEI: a razão social é o nome da pessoa com o CPF */
+    nm=titleBR(info&&info.nome_fantasia||(pf?o0.name:'')||rz.replace(/[\d*.\/-]{5,}/g,' ').replace(/\s+/g,' ').trim()||o0.name||'');
   const addr=info&&info.logradouro?`${titleBR([info.descricao_tipo_de_logradouro,info.logradouro].filter(Boolean).join(' '))}${info.numero?', '+info.numero:''}${info.bairro?' · '+titleBR(info.bairro):''} · ${titleBR(info.municipio||'')}/${info.uf||''}`:(rs.find(r=>r.addr)||{}).addr?UFx(titleBR(rs.find(r=>r.addr).addr)):(info?'':'');
   const cat=rcCat(nm,info,rs.map(r=>r.items).join(' '));
   if(rs.length>1){const dc={};rs.forEach(r=>{if(r.date)dc[r.date]=(dc[r.date]||0)+1});const cd=Object.entries(dc).sort((a,b)=>b[1]-a[1])[0];
@@ -786,7 +788,7 @@ let view='visao',ready=false,autoBusy=false,type='out',edit=null,cedit=null,gedi
 function lsLoad(){let raw='';try{raw=localStorage.getItem(LS)||'';const o=JSON.parse(raw||'{}');for(const k of COLS)S[k]=o[k]||{};S.bud=o.bud||{};S.prof={...PROF0,...(o.prof||{})};if(!Array.isArray(S.prof.ben))S.prof.ben=[]}
   catch(e){console.error(e);if(raw){BADRAW=raw;try{localStorage.setItem(LS+'-danificado',raw)}catch(_){}lsAlert()}}}
 let LSERR=false,BADRAW='',kept=false;
-function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S));LSERR=false;keepData()}catch(e){console.error(e);LSERR=true}lsAlert()}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S));LSERR=false;keepData();gdDirty()}catch(e){console.error(e);LSERR=true}lsAlert()}
 function lsAlert(){const el=$('lserr');el.hidden=!LSERR&&!BADRAW;if(el.hidden)return;
   $('lsmsg').textContent=LSERR?'Atenção: suas últimas alterações NÃO foram salvas, porque o navegador recusou a gravação (geralmente falta de espaço). Baixe um backup antes de fechar o app e depois libere espaço no aparelho.':'Os dados salvos neste navegador estão danificados e não puderam ser abertos. Guarde a cópia abaixo e restaure o seu último backup em Relatórios.';
   $('lsbk').textContent=LSERR?'Baixar backup agora':'Baixar cópia dos dados danificados'}
@@ -932,6 +934,7 @@ function insights(m){
     else add('good','Reserva de emergência completa. Direcione o que sobra para metas e investimentos de longo prazo.')}
   if(d.save>0&&!d.inv)add('tip',`Sobraram ${brl(d.save)} e nenhum aporte foi lançado. Dinheiro parado na conta perde para a inflação: mova para a reserva ou para uma meta.`);
   const pm=S.nw[addM(NOW,-1)];if(pm&&m===NOW){const dv=W.net-pm.v;if(Math.abs(dv)>1)add(dv>0?'good':'warn',`Seu patrimônio líquido ${dv>0?'cresceu':'caiu'} ${brl(Math.abs(dv))} desde o mês passado.`)}
+  if(GD.on&&GD.need)add('warn','O backup automático no Google Drive parou: abra Relatórios e toque em Fazer backup agora para conectar de novo.');
   if(!window.claude&&Object.keys(S.tx).length>=5){const lb=localStorage.getItem('fin-bk');const dd=lb?(new Date(today())-new Date(lb))/864e5:999;if(dd>=7)add('warn',lb?`Seu último backup foi há ${Math.round(dd)} dias. Salve um novo no Google Drive em Relatórios → Backup.`:'Seus dados ficam só neste aparelho. Salve um backup no Google Drive em Relatórios → Backup.')}
   if(F.benNM)add('good',`Seus benefícios não monetários valem ${brl(F.benNM)} por mês. Considere isso ao comparar propostas de emprego.`);
   return L.sort((a,b)=>({bad:0,warn:1,tip:2,good:3}[a.lvl]-{bad:0,warn:1,tip:2,good:3}[b.lvl]))}
@@ -1131,7 +1134,7 @@ function autoRun(){if(!ready||autoBusy)return;const td=today(),todo=[];
 function migrate(){const r=+S.prof.reserva||0,i=+S.prof.inv||0;if(!r&&!i)return;const L=[];
   if(r)L.push(['assets','sres',{id:'sres',n:'Reserva de emergência',kind:'reserva',v:r,r:0}]);if(i)L.push(['assets','sinv',{id:'sinv',n:'Investimentos',kind:'invest',v:i,r:0}]);
   S.prof={...S.prof,reserva:0,inv:0};L.push(['prof','profile',JSON.parse(JSON.stringify(S.prof))]);putMany(L)}
-function goReady(){if(ready)return;ready=true;migrate();catMigrate();autoRun();if(!db&&Object.keys(S.tx).length)keepData();openShared()}
+function goReady(){if(ready)return;ready=true;migrate();catMigrate();autoRun();if(!db&&Object.keys(S.tx).length)keepData();if(new URLSearchParams(location.search).has('compartilhado')){gdInfo();openShared()}else gdStart()}
 addEventListener('storage',e=>{if(!db&&e.key===LS&&e.newValue){lsLoad();render()}});
 addEventListener('pagehide',()=>{if(!db&&pt){clearTimeout(pt);pt=null;lsSave()}});
 addEventListener('beforeunload',e=>{if(LSERR)e.preventDefault()});
@@ -1372,11 +1375,79 @@ if(!window.claude){$('bkdrv').hidden=false;$('bkhelp').hidden=false}
 $('bkdrv').onclick=async()=>{const name=`financas-backup-${today()}.json`,f=new File([bkJSON()],name,{type:'application/json'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Backup Minhas finanças'});bkMark();toast('Backup enviado')}catch(e){if(e&&e.name!=='AbortError')toast('Não foi possível compartilhar o backup')}}
   else{await saveFile(name,bkJSON());bkMark();toast('Backup baixado: envie o arquivo para o seu Google Drive')}};
-$('bkin').onchange=async()=>{const f=$('bkin').files[0];if(!f)return;try{const o=JSON.parse(await f.text()),D=o&&o.data;if(!D||typeof D!=='object'||!D.tx)throw 0;const L=[];
+$('bkin').onchange=async()=>{const f=$('bkin').files[0];if(!f)return;try{restoreBk(JSON.parse(await f.text()))}catch(e){toast('Arquivo de backup inválido')}$('bkin').value=''};
+function restoreBk(o){const D=o&&o.data;if(!D||typeof D!=='object'||!D.tx)throw new Error('backup inválido');const L=[];
     for(const k of COLS)for(const[id,v]of Object.entries(D[k]||{}))if(v&&typeof v==='object')L.push([k,id,v]);for(const[c,v]of Object.entries(D.bud||{}))if(+v>0)L.push(['bud',c,{v:+v}]);
-    if(D.prof)L.push(['prof','profile',{...PROF0,...D.prof,ben:Array.isArray(D.prof.ben)?D.prof.ben:[]}]);putMany(L);S.prof={...S.prof,catv:0};catMigrate();toast(`Backup restaurado: ${Object.keys(D.tx).length} lançamentos`)}catch(e){toast('Arquivo de backup inválido')}$('bkin').value=''};
+    if(D.prof)L.push(['prof','profile',{...PROF0,...D.prof,ben:Array.isArray(D.prof.ben)?D.prof.ben:[]}]);putMany(L);S.prof={...S.prof,catv:0};catMigrate();toast(`Backup restaurado: ${Object.keys(D.tx).length} lançamentos`)}
 if(!window.claude){$('rcsv').hidden=false;$('rhtml').hidden=false}
 $('rprint').onclick=()=>desk&&desk.window.print().catch(()=>toast('Clique na janela e tente de novo'));
+
+/* ---------- backup automático no Google Drive ----------
+   Login por redirecionamento (OAuth no navegador, sem servidor). O código do cliente é público por natureza:
+   só funciona no endereço cadastrado no Google Cloud. A chave de acesso dura 1 hora e fica só neste aparelho. */
+const GCLIENT='';
+const GDK='fin-gd',GSCOPE='https://www.googleapis.com/auth/drive.file',GAPI='https://www.googleapis.com/';
+let GD={},gdT=null,gdBusy=null,gdRev=0;
+const gdId=()=>{try{return GCLIENT||localStorage.getItem('fin-gcid')||''}catch(e){return GCLIENT}};
+const gdSave=()=>{try{localStorage.setItem(GDK,JSON.stringify(GD))}catch(e){}};
+const gdLoad=()=>{try{GD=JSON.parse(localStorage.getItem(GDK)||'{}')||{}}catch(e){GD={}}};
+const gdOK=()=>!!GD.tok&&GD.exp>Date.now()+60000;
+const gdURL=()=>location.origin+location.pathname.replace(/index\.html$/,'');
+const gdSolo=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
+function gdLogin(silent){const st=nid('g')+Math.random().toString(36).slice(2);GD.st=st;GD.silent=!!silent;GD.back=silent?(location.hash||'#visao'):'#relatorios';GD.try=Date.now();gdSave();
+  const q=new URLSearchParams({client_id:gdId(),redirect_uri:gdURL(),response_type:'token',scope:GSCOPE,state:st});if(silent)q.set('prompt','none');if(GD.email)q.set('login_hint',GD.email);
+  location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+q)}
+/* volta do Google: o resultado vem depois do # e sai do endereço na hora */
+function gdReturn(){gdLoad();const h=location.hash.slice(1);if(window.claude||!/(^|&)(access_token|error)=/.test(h))return;const q=new URLSearchParams(h),ok=GD.st&&q.get('state')===GD.st,silent=GD.silent;
+  history.replaceState(null,'',location.pathname+location.search+(ok&&GD.back||'#visao'));if(!ok)return;delete GD.st;delete GD.silent;
+  const tk=q.get('access_token');
+  if(tk&&(q.get('scope')||'').split(' ').includes(GSCOPE)){GD.tok=tk;GD.exp=Date.now()+(+q.get('expires_in')||3600)*1000;GD.on=true;GD.need=false;GD.err='';if(!silent)GD.dirty=true}
+  else if(tk)GD.err='Faltou marcar a permissão para o app guardar arquivos no Drive. Conecte de novo e marque essa opção.';
+  else{if(GD.on)GD.need=true;if(!silent)GD.err=q.get('error')==='access_denied'?'Você não autorizou o acesso ao Drive.':'O Google recusou a conexão ('+q.get('error')+').'}
+  gdSave()}
+async function gdFetch(path,opt={}){const r=await fetch(path.startsWith('http')?path:GAPI+path,{...opt,headers:{Authorization:'Bearer '+GD.tok,...(opt.headers||{})}});if(r.ok)return r;
+  let m='';try{const j=await r.json();m=((j.error||{}).errors||[{}])[0].reason||(j.error||{}).status||''}catch(e){}
+  if(r.status===401){GD.tok='';GD.need=true;gdSave()}const e=new Error('drive '+r.status+' '+m);e.status=r.status;e.reason=m;throw e}
+const gdJ=async(p,o)=>(await gdFetch(p,o)).json();
+const gdBody=o=>({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});
+const gdFind=(q,x='')=>gdJ('drive/v3/files?'+new URLSearchParams({q:q+' and trashed=false',pageSize:'200',orderBy:'modifiedTime desc',fields:'files(id,name,modifiedTime,appProperties)'})+x).then(r=>r.files||[]);
+const gdProp=(k,v)=>`appProperties has { key='${k}' and value='${v}' }`;
+async function gdFolder(){const f=(await gdFind(gdProp('fin','pasta')))[0];if(f)return f.id;
+  return(await gdJ('drive/v3/files?fields=id',gdBody({name:'Minhas finanças',mimeType:'application/vnd.google-apps.folder',appProperties:{fin:'pasta'}}))).id}
+function gdBackup(){return gdBusy||(gdBusy=gdBackup0().then(ok=>{gdBusy=null;gdInfo();if(ok&&GD.dirty)gdPlan();return ok}))}
+async function gdBackup0(){const n=Object.keys(S.tx).length;if(!GD.on||!gdOK()||!n||LSERR||BADRAW)return false;const rev=gdRev,day=today();if(!GD.dev)GD.dev=nid('d');gdInfo('Enviando backup…');
+  try{if(!GD.email){try{GD.email=((await gdJ('drive/v3/about?fields=user(emailAddress)')).user||{}).emailAddress||''}catch(e){if(e.status!==404)throw e}}
+    const mineF=await gdFind([gdProp('fin','bk'),gdProp('dev',GD.dev)].join(' and ')),old=mineF.find(f=>(f.appProperties||{}).dia===day),b='fin'+Math.random().toString(36).slice(2)+Date.now();
+    const meta=old?{appProperties:{n:String(n)}}:{name:`financas-backup-${day}.json`,mimeType:'application/json',parents:[await gdFolder()],appProperties:{fin:'bk',dev:GD.dev,dia:day,n:String(n)}};
+    const body=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${bkJSON()}\r\n--${b}--`;
+    await gdFetch(`upload/drive/v3/files${old?'/'+old.id:''}?uploadType=multipart&fields=id`,{method:old?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body});
+    GD.last=Date.now();GD.err='';if(rev===gdRev)GD.dirty=false;gdSave();bkMark();
+    const days=mineF.filter(f=>f!==old).sort((a,b)=>String((b.appProperties||{}).dia).localeCompare(String((a.appProperties||{}).dia)));
+    for(const f of days.slice(29))try{await gdFetch('drive/v3/files/'+f.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:'{"trashed":true}'})}catch(e){console.error(e)}
+    return true}
+  catch(e){console.error(e);GD.err=e.status===401?'':/accessNotConfigured|SERVICE_DISABLED/.test(e.reason)?'A API do Google Drive ainda não está ativada no seu projeto do Google Cloud.':/storageQuota/.test(e.reason)?'Seu Google Drive está sem espaço.':e.status?'O Google Drive recusou o backup ('+(e.reason||e.status)+').':'Sem conexão com o Google Drive. O app tenta de novo depois.';gdSave();return false}}
+function gdPlan(ms=15000){clearTimeout(gdT);gdT=setTimeout(gdBackup,ms)}
+function gdDirty(){gdRev++;if(!GD.on||window.claude)return;if(!GD.dirty){GD.dirty=true;gdSave()}if(gdOK())gdPlan();gdInfo()}
+/* ao abrir: renova o acesso sem mostrar tela, no máximo 1 vez a cada 12 horas */
+async function gdStart(){gdInfo();if(window.claude||!gdId()||!GD.on||!GD.dirty||!navigator.onLine)return;if(gdOK()){gdPlan(1500);return}
+  if(GD.need||gdSolo()||!Object.keys(S.tx).length||Date.now()-(GD.try||0)<432e5)return;
+  try{const ac=new AbortController();setTimeout(()=>ac.abort(),4000);await fetch('https://accounts.google.com/generate_204',{mode:'no-cors',cache:'no-store',signal:ac.signal})}catch(e){return}
+  if(document.querySelector('dialog[open]')||document.hidden)return;gdLogin(true)}
+function gdInfo(msg){const on=!!GD.on,id=gdId();$('gdbox').hidden=!!window.claude||!id;if($('gdbox').hidden)return;const ok=gdOK();
+  $('gdon').hidden=on&&ok;$('gdon').textContent=on?'Fazer backup agora':'Conectar ao Google Drive';$('gdnow').hidden=!(on&&ok);$('gdls').hidden=!on;$('gdoff').hidden=!on;
+  const w=GD.last?new Date(GD.last).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+  $('gdst').innerHTML=msg?esc(msg):!on?(GD.err?`<span class="neg">${esc(GD.err)}</span>`:'Conecte uma vez e o app guarda uma cópia sozinho quando você muda alguma coisa.')
+    :`<b>${GD.need?'Precisa conectar de novo':'Conectado'}</b>${GD.email?' · '+esc(GD.email):''}<br>${w?'Último backup no Drive: '+esc(w):'Nenhum backup enviado ainda'}${GD.dirty?' · há alterações ainda não enviadas':w?' · tudo em dia':''}${GD.err?`<br><span class="neg">${esc(GD.err)}</span>`:''}`}
+$('gdon').onclick=()=>gdLogin(false);
+$('gdnow').onclick=async()=>{if(!Object.keys(S.tx).length){toast('Ainda não há lançamentos para guardar');return}if(!gdOK()){gdLogin(false);return}clearTimeout(gdT);toast(await gdBackup()?'Backup salvo no Google Drive':GD.err||'Conecte de novo ao Google Drive')};
+$('gdoff').onclick=()=>{if(!confirm('Desconectar o backup automático? Os backups que já estão no seu Drive continuam lá.'))return;clearTimeout(gdT);GD={dev:GD.dev};gdSave();$('gdlist').innerHTML='';gdInfo()};
+$('gdls').onclick=async()=>{if(!gdOK()){gdLogin(false);return}const el=$('gdlist');el.innerHTML='<li class="note">Procurando…</li>';
+  try{const dk=f=>((f.appProperties||{}).dia||'')+f.modifiedTime,fs=(await gdFind(gdProp('fin','bk'))).sort((a,b)=>dk(b).localeCompare(dk(a)));el.innerHTML=fs.length?fs.slice(0,30).map(f=>{const a=f.appProperties||{};return`<li><div><div class="t">${esc(fdate(a.dia||f.modifiedTime.slice(0,10)))}</div><div class="s">${esc(a.n||'?')} ${a.n==='1'?'lançamento':'lançamentos'} · ${a.dev===GD.dev?'este aparelho':'outro aparelho'}</div></div><div></div><div><button type="button" data-gdr="${esc(f.id)}">Restaurar</button></div></li>`}).join(''):'<li class="note">Nenhum backup do app neste Drive.</li>'}
+  catch(e){console.error(e);el.innerHTML='<li class="neg">Não consegui consultar o Drive. Tente de novo.</li>';gdInfo()}};
+$('gdlist').onclick=async e=>{const b=e.target.closest('[data-gdr]');if(!b||!confirm('Restaurar este backup? Os itens do backup entram no app e substituem as versões atuais dos mesmos itens. O que só existe aqui continua.'))return;b.disabled=true;
+  try{restoreBk(await gdJ('drive/v3/files/'+encodeURIComponent(b.dataset.gdr)+'?alt=media'));$('gdlist').innerHTML=''}catch(x){console.error(x);b.disabled=false;toast('Não consegui restaurar esse backup')}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&GD.on&&GD.dirty&&gdOK()){clearTimeout(gdT);gdBackup()}});
+addEventListener('online',()=>{if(GD.on&&GD.dirty&&gdOK())gdPlan(2000)});
 
 /* demo */
 function demo(){const L=[],cid='cdemo',st=addM(cur,-2)+'-01';
@@ -1422,7 +1493,7 @@ $('dkon').onclick=async()=>{try{await desk.permissions.request(['shortcuts','not
 function show(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'visao';VIEWS.forEach(x=>$('v-'+x).hidden=x!==view);document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));render()}
 addEventListener('hashchange',show);
 
-setType('out');$('fdt').value=today();$('tdt').value=today();$('ad').value=today();$('gd').value=addM(NOW,12);$('xs').value=NOW;lsLoad();show();$('st').textContent='Salvo neste navegador';
+setType('out');$('fdt').value=today();$('tdt').value=today();$('ad').value=today();$('gd').value=addM(NOW,12);$('xs').value=NOW;gdReturn();lsLoad();show();$('st').textContent='Salvo neste navegador';
 (async()=>{try{
   const C=window.claude;
   C?.use('sample').then(s=>{if(s){sample=s;$('aibox').hidden=false}}).catch(()=>{});

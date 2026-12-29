@@ -33,6 +33,19 @@ O app pode ser instalado e **abre sem internet**.
 
 Em **Relatórios → Backup dos seus dados**, toque em **Salvar backup no Google Drive** e escolha **Drive** no compartilhamento do celular. Para restaurar, toque em **Restaurar de um backup** e escolha o arquivo no Drive. O app avisa quando o último backup tem mais de 7 dias.
 
+### Backup automático
+
+Em **Relatórios → Backup automático no Google Drive**, toque em **Conectar** uma vez. O app envia uma cópia quando os dados mudam e, ao abrir, renova o acesso sem mostrar tela. Ele guarda um arquivo por dia, dos últimos 30 dias de uso, por aparelho, na pasta "Minhas finanças". É uma cópia de segurança, não uma sincronização entre aparelhos.
+
+A função só aparece quando a constante `GCLIENT`, no `index.html`, tem um ID de cliente OAuth do Google Cloud:
+
+1. Crie um projeto em https://console.cloud.google.com e ative a **Google Drive API**.
+2. Em **Google Auth Platform**, configure o app.
+3. Em **Clients**, crie um cliente do tipo **Web application** com a URI de redirecionamento `https://josimar-cmachado.github.io/App-gestao-financeira/` (igual, com a barra no final).
+4. Copie o **Client ID** (termina em `.apps.googleusercontent.com`). Ele é público; a **chave secreta não é usada** e não deve ser colocada no código.
+
+A permissão pedida é `drive.file`, que só alcança arquivos criados pelo próprio app.
+
 ## Leitura de cupom fiscal
 
 No botão **+**, toque em **📷 Fotografar cupom**: a câmera abre dentro do app, avisa quando acha o QR Code da nota e tira a foto em alta resolução. Se preferir, use **🖼️ Galeria** para escolher uma foto já tirada. A foto é lida no próprio aparelho (QR Code e OCR com Tesseract.js) e não é enviada a nenhum servidor. Só o CNPJ da loja é consultado na BrasilAPI, para obter o nome, o endereço e o ramo de atividade.
@@ -43,7 +56,7 @@ Com o app instalado pelo Chrome, abra o extrato em PDF, a foto do cupom ou o com
 
 ## Onde ficam os dados
 
-Os dados ficam **somente no navegador** de quem usa (localStorage). Nada é enviado para o GitHub nem para nenhum servidor.
+Os dados ficam **no navegador** de quem usa (localStorage). Nada é enviado para o GitHub. Se você ligar o backup automático, uma cópia vai para o seu próprio Google Drive.
 
 O app pede ao navegador para não apagar esses dados quando faltar espaço e avisa se uma gravação falhar.
 
