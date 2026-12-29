@@ -634,7 +634,7 @@ async function readReceipt(file,qrHint){RC=null;RCL=null;rcShow('<b>Procurando c
   const cnpj=(q&&q.cnpj)||(rs.find(r=>r.cnpj)||{}).cnpj;let info=null;if(cnpj){rcShow('<b>Buscando a loja pelo CNPJ…</b>',0.95);info=await cnpjInfo(cnpj)}
   const UFx=x=>x.replace(/([\s\/-])([A-Z][a-z])$/,(m,a,c)=>a+c.toUpperCase());
   const o0=rs.find(r=>r.name)||rs[0],nm=titleBR(info&&(info.nome_fantasia||info.razao_social)||o0.name||'');
-  const addr=info&&info.logradouro?`${titleBR(info.logradouro)}${info.numero?', '+info.numero:''}${info.bairro?' · '+titleBR(info.bairro):''} · ${titleBR(info.municipio||'')}/${info.uf||''}`:(rs.find(r=>r.addr)||{}).addr?UFx(titleBR(rs.find(r=>r.addr).addr)):(info?'':'');
+  const addr=info&&info.logradouro?`${titleBR([info.descricao_tipo_de_logradouro,info.logradouro].filter(Boolean).join(' '))}${info.numero?', '+info.numero:''}${info.bairro?' · '+titleBR(info.bairro):''} · ${titleBR(info.municipio||'')}/${info.uf||''}`:(rs.find(r=>r.addr)||{}).addr?UFx(titleBR(rs.find(r=>r.addr).addr)):(info?'':'');
   const cat=rcCat(nm,info,rs.map(r=>r.items).join(' '));
   if(rs.length>1){const dc={};rs.forEach(r=>{if(r.date)dc[r.date]=(dc[r.date]||0)+1});const cd=Object.entries(dc).sort((a,b)=>b[1]-a[1])[0];
     RCL={nm,addr,cat,cnpj,date:cd?cd[0]:today(),rows:rs.map(r=>{const mineR=!anyFin()||!!finMatch(r.last4);return{...r,on:mineR,mineR}})};renderRCL();return}
