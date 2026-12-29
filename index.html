@@ -177,6 +177,8 @@ dialog#sheet::backdrop,dialog#catdlg::backdrop{background:rgba(0,0,0,.45)}
 .shb{display:grid;gap:8px;position:sticky;bottom:0;z-index:2;background:var(--bg);padding-top:6px}
 .shb .pri{min-height:52px;font-size:17px}
 #fmore .mo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px}#fmore .mo label:first-child{grid-column:1/-1}
+.lserr{position:sticky;top:0;z-index:60;background:var(--red);color:var(--bg)}.lserr .w{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-block:12px;font-weight:600}.lserr span{flex:1 1 260px}.lserr button{background:var(--bg);color:var(--ink);border-color:transparent}
+.fcst{margin-bottom:28px}.fcst .big{font-size:clamp(28px,6vw,40px)}.fcst .sum{margin:12px 0 4px;gap:4px 18px}
 .start{border:2px solid var(--g);border-radius:16px;padding:16px 18px;margin-bottom:26px}
 .start .steps a,.start .steps button{font-weight:600}
 .start li.ok .tt{text-decoration:line-through;color:var(--mut)}
@@ -193,6 +195,7 @@ dialog#sheet::backdrop,dialog#catdlg::backdrop{background:rgba(0,0,0,.45)}
   <div class="hr"><button id="inst" hidden>Instalar como app</button><button id="dkon" hidden>Ativar atalho e lembretes</button>
   <div class="mon"><button class="ic" id="prev" aria-label="Mês anterior">‹</button><b id="mlab"></b><button class="ic" id="next" aria-label="Próximo mês">›</button></div></div>
 </div></header>
+<div class="lserr" id="lserr" role="alert" hidden><div class="w"><span id="lsmsg"></span><button type="button" id="lsbk"></button></div></div>
 <nav><div class="w" id="nav">
   <a href="#visao">Visão geral</a><a href="#lancamentos">Lançamentos</a><a href="#fixas">Contas fixas</a><a href="#cartoes">Cartões</a><a href="#orcamento">Orçamento</a><a href="#patrimonio">Patrimônio</a><a href="#relatorios">Relatórios</a><a href="#renda">Salário e benefícios</a><a href="#investir">Economizar e investir</a>
 </div></nav>
@@ -207,6 +210,7 @@ dialog#sheet::backdrop,dialog#catdlg::backdrop{background:rgba(0,0,0,.45)}
 <!-- VISÃO GERAL -->
 <div class="view" id="v-visao">
   <section class="start" id="start" hidden></section>
+  <section class="fcst" id="fcst" hidden></section>
   <div class="kpis" id="kpis"></div>
   <div class="g2">
     <div>
@@ -339,7 +343,7 @@ dialog#sheet::backdrop,dialog#catdlg::backdrop{background:rgba(0,0,0,.45)}
   <section><h2>Categorias mês a mês</h2><div class="scroll"><table class="calc grid" id="rtab"></table></div></section>
   <div class="g2e" style="margin-top:30px"><section><h2>Comparado ao ano anterior</h2><ul class="bars" id="ryoy"></ul></section><section style="margin-top:0"><h2>Etiquetas no ano</h2><ul class="bars" id="rtags"></ul></section></div>
   <section><h2>Backup dos seus dados</h2><p class="note">Guarde uma cópia de tudo (lançamentos, contas, cartões, metas e configurações) num arquivo. Use para trocar de navegador ou de aparelho, ou para restaurar se algo se perder.</p>
-    <div class="btns"><button class="pri" id="bkdrv" hidden>Salvar backup no Google Drive</button><button id="bkout">Baixar backup</button><label class="l" style="min-width:16em">Restaurar de um backup<input type="file" id="bkin" accept=".json,application/json"></label></div><p class="note bkst" id="bkst"></p><p class="note" id="bkhelp" hidden>No celular, "Salvar backup no Google Drive" abre o compartilhamento: escolha <b>Drive</b>. Para restaurar, toque em "Restaurar de um backup" e escolha o arquivo no Drive.</p></section>
+    <div class="btns"><button class="pri" id="bkdrv" hidden>Salvar backup no Google Drive</button><button id="bkout">Baixar backup</button><label class="l" style="min-width:16em">Restaurar de um backup<input type="file" id="bkin" accept=".json,application/json"></label></div><p class="note bkst" id="bkst"></p><p class="note" id="bkprot" hidden></p><p class="note" id="bkhelp" hidden>No celular, "Salvar backup no Google Drive" abre o compartilhamento: escolha <b>Drive</b>. Para restaurar, toque em "Restaurar de um backup" e escolha o arquivo no Drive.</p></section>
   <section><h2>Para a declaração do Imposto de Renda</h2><table class="calc" id="rir"></table><p class="note">Números para conferência. Na declaração, use os informes de rendimentos do empregador e dos bancos. Saúde é dedutível sem limite (consultas, exames, plano; farmácia e academia não); educação tem limite de R$ 3.561,50 por pessoa.</p></section>
 </div>
 
@@ -548,6 +552,17 @@ const ITEMKW=[[/tintura|shampoo|xampu|condicionador|pente|escova (de )?cabelo|es
   [/racao|pet\b|areia (de )?gato|petisco/,'Animal de estimação','Ração'],[/cerveja|chopp|drink|caipirinha/,'Lazer','Bares / Festas'],[/\bpao\b|frances|sonho|bolo|salgado/,'Alimentação','Padaria'],
   [/arroz|feijao|leite|cafe|acucar|oleo|macarrao|detergente|sabao|papel higienico|frango|carne/,'Alimentação','Supermercado']];
 const itemKW=t=>{const n=norm(t||'');let b=null,bn=0;for(const[re,c,s]of ITEMKW){const k=(n.match(new RegExp(re.source,'g'))||[]).length;if(k>bn){bn=k;b={c,s}}}return b};
+/* comprovante de Pix ou transferência emitido pelo app do banco */
+function parsePix(L,R0){const N=L.map(l=>norm(l).trim()),LB=/^(para|destino|quem recebeu|recebedor|favorecido|beneficiario|dados (do|de quem) (recebedor|recebeu|favorecido)|nome do (recebedor|favorecido|destinatario)|destinatario)\b/;
+  let v=null;const val=l=>{const m=l.match(/(?:r\s?[$s5]\s?)?(\d{1,3}(?:\.\d{3})*,\s?\d{2})(?!\d)/i);return m?parseNum(m[1].replace(/\s/g,'')):null};
+  for(let i=0;i<L.length&&!v;i++)if(/^valor\b/.test(N[i])&&!/tarifa|limite|tribut/.test(N[i]))v=val(L[i])||(L[i+1]?val(L[i+1]):null);
+  if(!v){const l=L.find(l=>/r\s?[$s5]\s?\d/i.test(l)&&val(l)>0&&!/tarifa|limite/i.test(l));if(l)v=val(l)}
+  if(v)R0.total=v;R0.name='';R0.cnpj=null;
+  const i=N.findIndex(x=>LB.test(x));
+  if(i>=0){const own=nmClean(L[i].replace(/^[^:]*?:\s*/,x=>LB.test(norm(x).trim())?'':x).replace(/^\s*(para|destino|recebedor|favorecido|benefici[aá]rio|destinat[aá]rio|quem recebeu)\s+(?!(do|da|de)\b)/i,''));
+    const c=[/:/.test(L[i])||N[i].split(' ').length>1&&!/^(dados|nome do|quem recebeu$)/.test(N[i])?own:'',...L.slice(i+1,i+4).filter(l=>!/^\s*(cpf|cnpj|chave|institui|banco|ag[eê]ncia|conta|valor|data|tipo)/i.test(l)).map(l=>nmClean(l.replace(/^\s*nome\s*:?\s*/i,'')))];
+    R0.name=c.find(Boolean)||'';R0.cnpj=cnpjsIn(L.slice(i,i+7).join('\n'))[0]||null}
+  if(N.some(x=>/\bpix\b/.test(x)))R0.pay='pix';else R0.pay=null;R0.items='';R0.addr='';R0.kind='pos';R0.last4=R0.auth=R0.brand=undefined;return R0}
 function parseReceipt(text){const R0=parseReceipt0(text),T=norm(text),L=text.split(/\n/).map(x=>x.trim()).filter(Boolean);
   const pos=/via (cliente|estab)|\baut[o0]\b|\baid\b|n ?estab|stone|cielo|getnet|pagseguro|sumup|mercado pago|\bterm\b/.test(T),nf=/nfc ?-?e|chave de acesso|documento auxiliar|consulta ?publica|cupom fiscal|\bsat\b|extrato n/.test(T);R0.kind=pos&&!nf?'pos':'nfce';R0.both=pos&&nf;
   const cr=/cr[e]d[i1l]t[o0]|credit|a vista|parcelad/.test(T),db=/\bde[bpr8][a-z0-9]{1,3}\b|debit|maestro|electron/.test(T),px=/\bp[i1l]x\b/.test(T);
@@ -558,12 +573,14 @@ function parseReceipt(text){const R0=parseReceipt0(text),T=norm(text),L=text.spl
   {const m=text.match(/\baut[o0e]?\s?[:.=-]?\s?([A-Z0-9]{6})(?![\wÀ-ú])/i);if(m&&/\d/.test(m[1]))R0.auth=m[1].toUpperCase()}{const m=text.match(/\b([01]\d|2[0-3])\s?[h:]\s?([0-5]\d)\b/i);if(m)R0.time=m[1]+':'+m[2]}
   {const m=T.match(/parcelad\w* (?:em )?(\d{1,2}) ?x|(\d{1,2}) ?x (?:de|sem)|(\d{1,2}) parcelas/);if(m)R0.n=+(m[1]||m[2]||m[3])}
   R0.name=rcName(L,R0.kind);{const cs=cnpjsIn(text);if(cs[0])R0.cnpj=cs[0];else if(R0.cnpj&&new RegExp(R0.cnpj.slice(0,8)).test(text.replace(/[Oo]/g,'0').replace(/[\s.,]/g,'').replace(/\d{20,}/g,'')))R0.cnpj=R0.cnpj;else R0.cnpj=null}
+  if(/comprovante/.test(T)&&/\bpix\b|transferencia/.test(T)&&!nf&&!/via (cliente|estab)|\baid\b|\baut\b|n ?estab/.test(T))parsePix(L,R0);
   if(R0.date){const y=+R0.date.slice(0,4),cy=+NOW.slice(0,4);if(y<cy-1||y>cy)R0.date=cy+R0.date.slice(4)}
   return R0}
 function parseReceipt0(text){const L=text.split(/\n/).map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x.length>1),N=L.map(l=>norm(l));
   const MON=/(\d{1,3}(?:[.\s]\d{3})*[,.]\s?\d{2})(?!\d)/g,mv=l=>[...l.matchAll(MON)].map(m=>parseNum(m[1].replace(/\s/g,'').replace(/\.(\d{2})$/,',$1'))).filter(v=>isFinite(v)&&v>0);
-  let total=null;for(const re of [/valor a pagar|total a pagar/,/valor total|vl total|vlr total|[tj]otal r/,/\b[tj]otal\b/,/^(cartao|cartao de (credito|debito)|credito|debito|dinheiro|pix|valor pago)\b/]){for(let i=N.length-1;i>=0;i--){if(re.test(N[i])){const v=mv(L[i]).concat(i+1<L.length?mv(L[i+1]):[]);if(v.length){total=v[0];break}}}if(total)break}
+  let total=null;for(const re of [/valor a pagar|total a pagar/,/valor total|vl total|vlr total|[tj]otal r/,/\b[tj]otal\b/,/^ ?(cartao|credito|debito|dinheiro|pix|valor pago)\b/]){for(let i=N.length-1;i>=0;i--){if(re.test(N[i])){const v=mv(L[i]).concat(i+1<L.length?mv(L[i+1]):[]);if(v.length){total=v[0];break}}}if(total)break}
   let date=null;for(const l of L){const m=l.match(/(\d{2})[\/.-](\d{2})[\/.-](\d{4}|\d{2})(?!\d)/);if(m&&+m[1]>=1&&+m[1]<=31&&+m[2]>=1&&+m[2]<=12){const y=m[3].length===2?'20'+m[3]:m[3];if(+y>=2000&&+y<=2100){date=`${y}-${m[2]}-${m[1]}`;break}}}
+  if(!date)for(const l of N){const m=l.match(/\b(\d{1,2}) (?:de )?(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-z]* (?:de )?(20\d{2})\b/);if(m&&+m[1]>=1&&+m[1]<=31){date=m[3]+'-'+pad('jan fev mar abr mai jun jul ago set out nov dez'.split(' ').indexOf(m[2])+1)+'-'+pad(+m[1]);break}}
   let cnpj=null;{const m=text.replace(/[Oo]/g,'0').match(/(\d{2})[.,\s]?(\d{3})[.,\s]?(\d{3})\s?[\/|lI1]\s?(\d{4})\s?[-–.]?\s?(\d{2})/);if(m)cnpj=m.slice(1).join('')}
   const skip=/cnpj|cpf|documento auxiliar|nfc|nota fiscal|consumidor|eletronica|inscri|^ ?ie |extrato|cupom|sat |www|http|danfe|protocolo/;
   let name='';for(let i=0;i<Math.min(8,L.length);i++){if(!skip.test(N[i])&&(L[i].match(/[A-Za-zÀ-ú]/g)||[]).length>=4&&!/\d{2}\/\d{2}/.test(L[i])){name=L[i].replace(/[^\wÀ-ú&.,'\- ]/g,'').trim();break}}
@@ -766,8 +783,16 @@ let S={tx:{},bud:{},cards:{},goals:{},fixed:{},accts:{},assets:{},debts:{},rules
 let view='visao',ready=false,autoBusy=false,type='out',edit=null,cedit=null,gedit=null,xedit=null,aedit=null,sedit=null,dedit=null,fcTouched=false,cur=NOW,last=null,db=null,uid=null,sample=null,assets=null,downloads=null,desk=null,PARC=[],IMP=null;
 
 /* ---------- armazenamento ---------- */
-function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');for(const k of COLS)S[k]=o[k]||{};S.bud=o.bud||{};S.prof={...PROF0,...(o.prof||{})};if(!Array.isArray(S.prof.ben))S.prof.ben=[]}catch(e){}}
-function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function lsLoad(){let raw='';try{raw=localStorage.getItem(LS)||'';const o=JSON.parse(raw||'{}');for(const k of COLS)S[k]=o[k]||{};S.bud=o.bud||{};S.prof={...PROF0,...(o.prof||{})};if(!Array.isArray(S.prof.ben))S.prof.ben=[]}
+  catch(e){console.error(e);if(raw){BADRAW=raw;try{localStorage.setItem(LS+'-danificado',raw)}catch(_){}lsAlert()}}}
+let LSERR=false,BADRAW='',kept=false;
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S));LSERR=false;keepData()}catch(e){console.error(e);LSERR=true}lsAlert()}
+function lsAlert(){const el=$('lserr');el.hidden=!LSERR&&!BADRAW;if(el.hidden)return;
+  $('lsmsg').textContent=LSERR?'Atenção: suas últimas alterações NÃO foram salvas, porque o navegador recusou a gravação (geralmente falta de espaço). Baixe um backup antes de fechar o app e depois libere espaço no aparelho.':'Os dados salvos neste navegador estão danificados e não puderam ser abertos. Guarde a cópia abaixo e restaure o seu último backup em Relatórios.';
+  $('lsbk').textContent=LSERR?'Baixar backup agora':'Baixar cópia dos dados danificados'}
+/* pede ao navegador para não apagar os dados quando faltar espaço */
+async function keepData(){if(kept||window.claude||!navigator.storage||!navigator.storage.persist)return;kept=true;
+  try{if(!await navigator.storage.persisted())await navigator.storage.persist()}catch(e){}bkInfo()}
 const base=()=>'data/users/'+uid;
 const P={tx:()=>base(),bud:()=>base()+'/lists/budgets',prof:()=>base()+'/lists/prefs'};
 for(const k of ['cards','goals','fixed','accts','assets','debts','rules','nw'])P[k]=()=>base()+'/lists/'+k;
@@ -943,7 +968,27 @@ function render(){
   fillProf();
   if(ready&&!autoBusy)setTimeout(autoRun);
 }
-function rVisao(){const d=md(cur),avg=avgExp(cur),W=worth(),res=RES(W.b);
+/* saldo das contas de uso (corrente e carteira) até o último dia do mês */
+function forecast(){const td=today(),m=td.slice(0,7),n=dim(m),end=m+'-'+pad(n),use=new Set(accts().filter(a=>a.kind==='corrente'||a.kind==='carteira').map(a=>a.id));
+  if(!use.size)return null;
+  const tot=d=>{const b=balances(d);let s=0;for(const k of use)s+=b[k]||0;return s},ev=[];
+  for(const o of occ(m)){if(o.paid)continue;const t=fxTx(o),late=o.date<td;
+    if(t.card){const c=S.cards[t.card];if(c&&use.has(cardAcct(c.id)))for(const p of parcels(t)){const dt=dueDate(c,p.m);if(dt>=td&&dt<=end)ev.push({date:dt,v:-p.v,d:t.d})}}
+    else if(use.has(acctOf(t)))ev.push({date:late?td:o.date,v:t.type==='in'?t.v:-t.v,d:t.d,late})}
+  const now=tot(td);let low={v:Infinity},fut=0;
+  for(let i=+td.slice(8);i<=n;i++){const d=m+'-'+pad(i),v=tot(d)+ev.filter(e=>e.date<=d).reduce((s,e)=>s+e.v,0);if(v<low.v-.005)low={v,date:d};fut=v}
+  const sum=f=>ev.filter(f).reduce((s,e)=>s+Math.abs(e.v),0);
+  const bills=PARC.filter(p=>{const c=S.cards[p.t.card];if(!c||!use.has(cardAcct(c.id)))return false;const dt=dueDate(c,p.m);return dt>td&&dt<=end}).reduce((s,p)=>s+p.v,0);
+  const inn=sum(e=>e.v>0),out=sum(e=>e.v<0),other=fut-now-inn+out+bills;
+  return{now,end:fut,date:end,days:n-+td.slice(8)+1,inn,out,bills,other,low,late:ev.filter(e=>e.late)}}
+function renderFcst(){const el=$('fcst'),F=cur===NOW&&(Object.keys(S.tx).length||Object.keys(S.fixed).length)?forecast():null;el.hidden=!F;if(!F)return;
+  const it=(l,v,c)=>Math.abs(v)>=.005?`<span>${l} <b class="${c||''}">${esc(brl(v))}</b></span>`:'',neg=F.end<0;
+  el.innerHTML=`<h2>Saldo previsto para ${esc(fdate(F.date).slice(0,5))}</h2><div class="big ${neg?'neg':''}">${esc(brl(F.end))}</div>
+  <div class="sum"><span>Hoje <b>${esc(brl(F.now))}</b></span>${it('A receber',F.inn)}${it('Contas a pagar',-F.out)}${it('Faturas a vencer',-F.bills)}${it('Já agendado',F.other)}</div>
+  ${F.low.v<0&&(F.low.date!==F.date||!neg)?`<p class="neg">Atenção: o saldo pode chegar a ${esc(brl(F.low.v))} em ${esc(fdate(F.low.date).slice(0,5))}.</p>`:''}
+  <p>${!neg&&F.low.v<0?'O mês fecha no positivo, mas até lá falta dinheiro para cobrir as contas nas datas. Veja se dá para adiar um pagamento ou transferir da poupança.':neg?`Faltam ${esc(brl(-F.end))} para cobrir o que já está previsto.`:`Dá para gastar até <b>${esc(brl(Math.floor(Math.max(0,Math.min(F.end,F.low.v))/F.days*100)/100))} por dia</b> até o fim do mês sem ficar no vermelho.`}</p>
+  <p class="note">Soma conta corrente e carteira. Considera só o que está cadastrado: contas fixas ainda não marcadas como pagas, faturas e lançamentos com data futura. Compras do dia a dia ainda não entram.${F.late.length?' Contas atrasadas entram como se fossem pagas hoje: se já pagou ('+esc(F.late.map(e=>e.d).join(', '))+'), marque em Contas do mês.':''}</p>`}
+function rVisao(){renderFcst();const d=md(cur),avg=avgExp(cur),W=worth(),res=RES(W.b);
   $('kpis').innerHTML=[[d.inc?pct(d.save/d.inc):'—','Taxa de poupança (meta 20%)'],[d.inc?pct(d.card/d.inc):'—','Renda comprometida com cartão'],[avg?(res/avg).toLocaleString('pt-BR',{maximumFractionDigits:1})+' meses':'—','Reserva de emergência (meta 6)'],[brl0(W.net),'Patrimônio líquido']].map(([b,s])=>`<div class="k"><b>${esc(b)}</b><span>${s}</span></div>`).join('');
   const ms=[5,4,3,2,1,0].map(i=>addM(cur,-i)),mds=ms.map(md),mx=Math.max(1,...mds.flatMap(x=>[x.inc,x.exp]));
   $('trend').innerHTML=ms.map((m,i)=>`<li class="${m===cur?'cur':''}"><span>${esc(cap(mShort(m)))}</span><div class="bb"><i style="width:${mds[i].inc/mx*100}%"></i><i class="o" style="width:${mds[i].exp/mx*100}%"></i></div><span class="v ${mds[i].save<0?'neg':''}">${esc(brl(mds[i].save))}</span></li>`).join('');
@@ -982,7 +1027,7 @@ function billRow(o){const td=today(),late=!o.paid&&o.date<td,dd=Math.round((new 
   const st=o.paid?'<span class="ok">Paga</span>':late?'<span class="late">Atrasada</span>':soon?`<span class="soon">${dd?'Vence em '+dd+(dd>1?' dias':' dia'):'Vence hoje'}</span>`:'Vence '+esc(o.date.slice(8)+'/'+o.date.slice(5,7));
   return`<li><div><div class="t">${esc(o.f.d)}${o.f.auto?'<span class="tag">automática</span>':''}</div><div class="s">${o.f.type==='in'?'Receita · ':''}${esc(clab(o.f.c,o.f.s))}${pn?' · '+esc(pn):''} · ${st}</div></div><div class="v ${o.f.type==='in'?'in':''}">${esc(brl(o.paid?o.t.v:o.f.v))}</div><div>${o.paid?`<button data-bu="${esc(o.id)}">Desfazer</button>`:`<button class="pri" data-bp="${esc(o.id)}">${o.f.type==='in'?'Recebi':'Paguei'}</button>`}</div></li>`}
 function billSum(os){const pend=os.filter(o=>!o.paid&&o.f.type==='out').reduce((s,o)=>s+o.f.v,0),pin=os.filter(o=>!o.paid&&o.f.type==='in').reduce((s,o)=>s+o.f.v,0),paid=os.filter(o=>o.paid&&o.f.type==='out').reduce((s,o)=>s+o.t.v,0),d=md(cur);
-  return`<span>Pago <b>${esc(brl(paid))}</b></span><span>A pagar <b class="${pend?'neg':''}">${esc(brl(pend))}</b></span><span>Saldo previsto <b>${esc(brl(d.bal-pend+pin))}</b></span>`}
+  return`<span>Pago <b>${esc(brl(paid))}</b></span><span>A pagar <b class="${pend?'neg':''}">${esc(brl(pend))}</b></span><span>Resultado previsto <b>${esc(brl(d.bal-pend+pin))}</b></span>`}
 function renderBills(){const os=occ(cur);$('bsum').innerHTML=os.length?billSum(os):'';
   $('bills').innerHTML=os.length?os.map(billRow).join(''):'<li class="note" style="display:block">Nenhuma conta fixa. Cadastre em <a href="#fixas">Contas fixas</a> ou marque "Repete todo mês" ao lançar.</li>'}
 function renderFixed(){const os=occ(cur);$('xmon').textContent=mName(cur);
@@ -1086,7 +1131,11 @@ function autoRun(){if(!ready||autoBusy)return;const td=today(),todo=[];
 function migrate(){const r=+S.prof.reserva||0,i=+S.prof.inv||0;if(!r&&!i)return;const L=[];
   if(r)L.push(['assets','sres',{id:'sres',n:'Reserva de emergência',kind:'reserva',v:r,r:0}]);if(i)L.push(['assets','sinv',{id:'sinv',n:'Investimentos',kind:'invest',v:i,r:0}]);
   S.prof={...S.prof,reserva:0,inv:0};L.push(['prof','profile',JSON.parse(JSON.stringify(S.prof))]);putMany(L)}
-function goReady(){if(ready)return;ready=true;migrate();catMigrate();autoRun()}
+function goReady(){if(ready)return;ready=true;migrate();catMigrate();autoRun();if(!db&&Object.keys(S.tx).length)keepData();openShared()}
+addEventListener('storage',e=>{if(!db&&e.key===LS&&e.newValue){lsLoad();render()}});
+addEventListener('pagehide',()=>{if(!db&&pt){clearTimeout(pt);pt=null;lsSave()}});
+addEventListener('beforeunload',e=>{if(LSERR)e.preventDefault()});
+$('lsbk').onclick=()=>{if(LSERR){saveFile(`financas-backup-${today()}.json`,bkJSON());bkMark()}else saveFile(`financas-dados-danificados-${today()}.json`,BADRAW)};
 
 /* ---------- eventos: lançamentos ---------- */
 $('fd').addEventListener('input',sugCat);$('fc').addEventListener('change',()=>{fcTouched=true});
@@ -1194,7 +1243,21 @@ function parsePDFLines(lines){const VAL=/^-?\d{1,3}(?:\.\d{3})*,\d{2}(?:\s?[-DC]
   const H=holder?norm(holder).trim():'';
   return out.map(r=>{const tipo=r.tipo.trim(),desc=r.desc.trim();
     return{date:r.date,v:r.v,ext:'',d:titleBR([tipo,desc].filter(Boolean).join(' · ')),self:!!H&&norm(desc).trim()===H&&/pix|ted|doc|transf/i.test(tipo+' '+desc),fat:/fatura/i.test(tipo+' '+desc)}})}
-$('ifile').onchange=async()=>{const f=$('ifile').files[0];if(!f)return;let rows;
+let impF=null;
+$('ifile').onchange=()=>{const f=$('ifile').files[0];if(f)impFile(f)};
+$('idest').addEventListener('change',()=>{if(IMP&&impF)impFile(impF)});
+/* arquivos recebidos pelo botão Compartilhar do Android (gravados pelo sw.js) */
+async function pdfImage(f){const pdfjs=await import('./lib/pdf.min.mjs');const doc=await pdfjs.getDocument({data:await f.arrayBuffer()}).promise,pg=await doc.getPage(1),v0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(4,1600/v0.width)}),c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+  await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;return new File([await new Promise(ok=>c.toBlob(ok,'image/png'))],'comprovante.png',{type:'image/png'})}
+async function openShared(){const q=new URLSearchParams(location.search);if(!q.has('compartilhado'))return;history.replaceState(null,'',location.pathname+location.hash);
+  const fs=[];try{const c=await caches.open('financas-share');for(const r of await c.keys()){const x=await c.match(r),b=await x.blob();fs.push(new File([b],decodeURIComponent(x.headers.get('x-name')||'arquivo'),{type:b.type}));await c.delete(r)}}catch(e){console.error(e)}
+  if(!fs.length){toast('Não recebi nenhum arquivo. Tente compartilhar de novo.');return}
+  const f=fs[0];if(fs.length>1)toast(`Recebi ${fs.length} arquivos e abri só o primeiro. Compartilhe um de cada vez.`);
+  if(/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic)$/i.test(f.name)){openSheet();readReceipt(f);return}
+  if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){try{const t=norm((await pdfLines(await f.arrayBuffer())).map(l=>l.map(x=>x.s).join(' ')).join(' '));
+    if(/ (comprovante|recibo|danfe|cupom fiscal) /.test(t)&&!/ (extrato|lancamentos) /.test(t)){openSheet();readReceipt(await pdfImage(f));return}}catch(e){console.error(e)}}
+  location.hash='lancamentos';$('imp').open=true;await impFile(f);$('imp').scrollIntoView({block:'start'})}
+async function impFile(f){impF=f;let rows;
   if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){$('iprev').innerHTML='<p class="note">Lendo o PDF…</p>';
     try{rows=parsePDFLines(await pdfLines(await f.arrayBuffer()))}catch(e){console.error(e);IMP=null;$('iprev').innerHTML='<p class="neg">Não consegui ler esse PDF. Ele precisa ter texto (não pode ser foto ou digitalização). Tente exportar em OFX ou CSV.</p>';return}}
   else{let txt=await f.text();if(txt.includes(String.fromCharCode(65533))){try{txt=new TextDecoder('windows-1252').decode(await f.arrayBuffer())}catch(e){}}
@@ -1302,7 +1365,8 @@ $('rhtml').onclick=()=>saveFile(`relatorio-financeiro-${cur.slice(0,4)}.html`,ht
 $('rcopy').onclick=async()=>{try{await navigator.clipboard.writeText(csvYear());toast('CSV copiado: cole no Excel ou no Planilhas')}catch(e){toast('Não foi possível copiar')}};
 const bkJSON=()=>JSON.stringify({app:'minhas-financas',v:1,at:today(),data:S});
 const bkMark=()=>{try{localStorage.setItem('fin-bk',today())}catch(e){}bkInfo()};
-function bkInfo(){if(window.claude){$('bkst').textContent='';return}const d=localStorage.getItem('fin-bk');$('bkst').textContent=d?'Último backup: '+fdate(d):'Você ainda não fez nenhum backup.'}
+function bkInfo(){if(window.claude){$('bkst').textContent='';return}const d=localStorage.getItem('fin-bk');$('bkst').textContent=d?'Último backup: '+fdate(d):'Você ainda não fez nenhum backup.';
+  if(navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(ok=>{$('bkprot').hidden=false;$('bkprot').textContent=ok?'Proteção ativa: o navegador não apaga seus dados por conta própria quando falta espaço. Eles ainda se perdem se você limpar os dados do navegador ou trocar de aparelho.':'O navegador ainda não garantiu proteção contra limpeza automática. Instalar o app na tela inicial costuma ajudar; mantenha o backup em dia.'}).catch(()=>{})}
 $('bkout').onclick=async()=>{await saveFile(`financas-backup-${today()}.json`,bkJSON());if(!window.claude)bkMark()};
 if(!window.claude){$('bkdrv').hidden=false;$('bkhelp').hidden=false}
 $('bkdrv').onclick=async()=>{const name=`financas-backup-${today()}.json`,f=new File([bkJSON()],name,{type:'application/json'});

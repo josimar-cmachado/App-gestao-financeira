@@ -10,6 +10,7 @@ App de finanças pessoais que roda direto no navegador, sem instalação e sem s
 - **Leitura de cupom e nota fiscal por foto**: lê o QR Code da NFC-e e o texto do cupom no próprio aparelho, e preenche valor, data, loja, endereço, forma de pagamento e categoria.
 - **Lançamentos** de receitas e despesas, com etiquetas, despesas divididas com outras pessoas e busca.
 - **Importação de extrato e fatura** em PDF (testado com o Itaú), OFX ou CSV, com categoria automática que aprende com as suas correções e ignora lançamentos repetidos.
+- **Saldo previsto até o fim do mês**: soma contas a pagar e a receber, faturas e lançamentos futuros, avisa o dia mais apertado e mostra quanto dá para gastar por dia.
 - **Várias contas** (corrente, poupança, carteira, investimentos) e transferências entre elas.
 - **Cartões de crédito**, com faturas por fechamento e vencimento, parcelas e limite comprometido.
 - **Contas fixas** que se repetem todo mês, com status de paga, atrasada ou vencendo, e lançamento automático.
@@ -36,9 +37,15 @@ Em **Relatórios → Backup dos seus dados**, toque em **Salvar backup no Google
 
 No botão **+**, toque em **📷 Fotografar cupom**: a câmera abre dentro do app, avisa quando acha o QR Code da nota e tira a foto em alta resolução. Se preferir, use **🖼️ Galeria** para escolher uma foto já tirada. A foto é lida no próprio aparelho (QR Code e OCR com Tesseract.js) e não é enviada a nenhum servidor. Só o CNPJ da loja é consultado na BrasilAPI, para obter o nome, o endereço e o ramo de atividade.
 
+## Compartilhar com o app (Android)
+
+Com o app instalado pelo Chrome, abra o extrato em PDF, a foto do cupom ou o comprovante de Pix, toque em **Compartilhar** e escolha **Finanças**. O app identifica se é extrato ou comprovante e abre a tela certa para você conferir. Se o app já estava instalado, o Android pode levar um ou dois dias para mostrar a opção; reinstalar acelera, mas **faça um backup antes**. No iPhone esse recurso não existe: use **Galeria** ou **Importar extrato**.
+
 ## Onde ficam os dados
 
 Os dados ficam **somente no navegador** de quem usa (localStorage). Nada é enviado para o GitHub nem para nenhum servidor.
+
+O app pede ao navegador para não apagar esses dados quando faltar espaço e avisa se uma gravação falhar.
 
 Por isso, faça **backup** de vez em quando: aba **Relatórios → Backup dos seus dados → Baixar backup**. Com o mesmo arquivo você restaura os dados em outro navegador ou aparelho.
 

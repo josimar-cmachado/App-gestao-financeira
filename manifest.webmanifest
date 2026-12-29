@@ -20,5 +20,17 @@
     { "name": "Lançamentos", "url": "./#lancamentos", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Contas fixas", "url": "./#fixas", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Cartões", "url": "./#cartoes", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
-  ]
+  ],
+  "launch_handler": { "client_mode": "navigate-existing" },
+  "share_target": {
+    "action": "./compartilhar",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [{
+        "name": "arquivos",
+        "accept": ["image/*", "application/pdf", ".pdf", "text/csv", "text/comma-separated-values", ".csv", "application/x-ofx", ".ofx"]
+      }]
+    }
+  }
 }
