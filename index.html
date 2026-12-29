@@ -186,6 +186,7 @@ body.locked>*:not(#lock){display:none!important}
 .lkc{font:600 24px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-align:center;border:1.5px dashed var(--g);border-radius:12px;padding:14px;user-select:all}
 .its li .in{color:var(--ink)}.pr summary>:nth-child(even):not([style]){text-align:right}.its ul{list-style:none;margin:10px 0;padding:0;display:grid;gap:10px}.its li{display:grid;grid-template-columns:64px 56px minmax(0,1fr) 44px;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}.its li .in{grid-column:1/-1}.its input{width:100%;min-height:44px;font-size:16px}.its li.bad{border-left:3px solid var(--amb);padding-left:8px}.its .u{color:var(--mut);font-size:14px}
 .pr{list-style:none;margin:12px 0 0;padding:0}.pr li{border-bottom:1px solid var(--line)}.pr summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;cursor:pointer;list-style:none}.pr summary::-webkit-details-marker{display:none}.pr .s{color:var(--mut);font-size:14px}.pr .up{color:var(--red)}.pr .dn{color:var(--gd)}.pr table{width:100%;font-size:14px;margin-bottom:12px}.pr td{padding:4px 0}.pr td:last-child{text-align:right}
+#avcal a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;white-space:nowrap}#avbox details,#avcfg{margin-top:14px}#avcfg .chk{margin-top:12px}#avbox summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 #vzb{width:100%}.vz textarea{width:100%;font:inherit;font-size:17px;min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}.vz.on{outline:2px solid var(--g)}.vz .err{margin:0}
 .fcst{margin-bottom:28px}.fcst .big{font-size:clamp(28px,6vw,40px)}.fcst .sum{margin:12px 0 4px;gap:4px 18px}
 .start{border:2px solid var(--g);border-radius:16px;padding:16px 18px;margin-bottom:26px}
@@ -271,6 +272,11 @@ body.locked>*:not(#lock){display:none!important}
     <section><h2>Contas de <span id="xmon"></span></h2><div class="sum" id="xsum"></div><ul class="bill" id="xbills"></ul></section>
     <section style="margin-top:0"><h2>Suas contas fixas</h2><div class="sum" id="xtot"></div><ul class="tx" id="xlist"></ul></section>
   </div>
+  <section id="avbox" hidden><h2>Lembretes de vencimento</h2><p id="avst" role="status"></p>
+    <div class="btns"><button type="button" class="pri" id="avon">Ativar avisos</button><button type="button" id="avtest" hidden>Testar aviso</button><button type="button" id="avoff" hidden>Desativar</button></div>
+    <div id="avcfg" hidden><label class="l" style="max-width:16em">Avisar<select id="avd"><option value="0">só no dia</option><option value="1">1 dia antes e no dia</option><option value="3">3 dias antes e no dia</option><option value="5">5 dias antes e no dia</option></select></label><label class="chk"><input type="checkbox" id="avv"> Mostrar o valor no aviso (aparece na tela bloqueada)</label></div>
+    <details><summary>Colocar na Agenda do Google</summary><p class="note">Mais garantido para não perder o dia: cria um compromisso mensal às 9h. Toque em cada conta e depois em Salvar. O nome da conta vai para a sua agenda; o valor, não. Se mudar o dia ou excluir a conta aqui, ajuste também na agenda.</p><ul class="tx" id="avcal"></ul></details>
+  </section>
 </div>
 
 <!-- CARTÕES -->
@@ -1054,6 +1060,7 @@ function render(){
   ({visao:rVisao,lancamentos:renderTx,fixas:renderFixed,cartoes:renderCards,orcamento:renderBud,patrimonio:renderWorth,relatorios:renderReport,renda:renderRenda,investir:renderInvest})[view]();
   fillProf();
   if(ready&&!autoBusy)setTimeout(autoRun);
+  avSync();
 }
 /* saldo das contas de uso (corrente e carteira) até o último dia do mês */
 function forecast(){const td=today(),m=td.slice(0,7),n=dim(m),end=m+'-'+pad(n),use=new Set(accts().filter(a=>a.kind==='corrente'||a.kind==='carteira').map(a=>a.id));
@@ -1135,7 +1142,7 @@ function billSum(os){const pend=os.filter(o=>!o.paid&&o.f.type==='out').reduce((
   return`<span>Pago <b>${esc(brl(paid))}</b></span><span>A pagar <b class="${pend?'neg':''}">${esc(brl(pend))}</b></span><span>Resultado previsto <b>${esc(brl(d.bal-pend+pin))}</b></span>`}
 function renderBills(){const os=occ(cur);$('bsum').innerHTML=os.length?billSum(os):'';
   $('bills').innerHTML=os.length?os.map(billRow).join(''):'<li class="note" style="display:block">Nenhuma conta fixa. Cadastre em <a href="#fixas">Contas fixas</a> ou marque "Repete todo mês" ao lançar.</li>'}
-function renderFixed(){const os=occ(cur);$('xmon').textContent=mName(cur);
+function renderFixed(){avInfo();avCal();const os=occ(cur);$('xmon').textContent=mName(cur);
   $('xsum').innerHTML=os.length?billSum(os):'';$('xbills').innerHTML=os.length?os.map(billRow).join(''):'<li class="note" style="display:block">Nenhuma conta neste mês.</li>';
   const fs=Object.values(S.fixed).sort((a,b)=>(+a.day)-(+b.day)),act=fs.filter(f=>f.start<=NOW&&(!f.end||NOW<=f.end)),out=act.filter(f=>f.type==='out').reduce((s,f)=>s+f.v,0),F=folha(),ren=md(cur).inc||(F.liq+F.benD);
   $('xtot').innerHTML=fs.length?`<span>Total fixo por mês <b>${esc(brl(out))}</b></span>${ren?`<span>${esc(pct(out/ren))} da sua renda</span>`:''}<span>${esc(brl(out*12))} por ano</span>`:'';
@@ -1236,7 +1243,7 @@ function autoRun(){if(!ready||autoBusy)return;const td=today(),todo=[];
 function migrate(){const r=+S.prof.reserva||0,i=+S.prof.inv||0;if(!r&&!i)return;const L=[];
   if(r)L.push(['assets','sres',{id:'sres',n:'Reserva de emergência',kind:'reserva',v:r,r:0}]);if(i)L.push(['assets','sinv',{id:'sinv',n:'Investimentos',kind:'invest',v:i,r:0}]);
   S.prof={...S.prof,reserva:0,inv:0};L.push(['prof','profile',JSON.parse(JSON.stringify(S.prof))]);putMany(L)}
-function goReady(){if(ready)return;ready=true;migrate();catMigrate();autoRun();if(!db&&Object.keys(S.tx).length)keepData();lkInfo();gdInfo();lkWait().then(()=>new URLSearchParams(location.search).has('compartilhado')?openShared():gdStart())}
+function goReady(){if(ready)return;ready=true;migrate();catMigrate();autoRun();if(!db&&Object.keys(S.tx).length)keepData();lkInfo();gdInfo();avSync();lkWait().then(()=>new URLSearchParams(location.search).has('compartilhado')?openShared():gdStart())}
 addEventListener('storage',e=>{if(!db&&e.key===LS&&e.newValue){lsLoad();render()}});
 addEventListener('pagehide',()=>{if(!db&&pt){clearTimeout(pt);pt=null;lsSave()}});
 addEventListener('beforeunload',e=>{if(LSERR)e.preventDefault()});
@@ -1483,6 +1490,42 @@ function restoreBk(o){const D=o&&o.data;if(!D||typeof D!=='object'||!D.tx)throw 
     if(D.prof)L.push(['prof','profile',{...PROF0,...D.prof,ben:Array.isArray(D.prof.ben)?D.prof.ben:[]}]);putMany(L);S.prof={...S.prof,catv:0};catMigrate();toast(`Backup restaurado: ${Object.keys(D.tx).length} lançamentos`)}
 if(!window.claude){$('rcsv').hidden=false;$('rhtml').hidden=false}
 $('rprint').onclick=()=>desk&&desk.window.print().catch(()=>toast('Clique na janela e tente de novo'));
+
+/* ---------- lembretes de vencimento ----------
+   A lista do que vence fica no Cache Storage, porque o service worker não lê o localStorage. */
+let AV={on:false,days:1,vals:false};try{AV={...AV,...JSON.parse(localStorage.getItem('fin-av')||'{}')}}catch(e){}
+const avCan=()=>!window.claude&&'serviceWorker' in navigator&&'caches' in window&&'Notification' in window,avSave=()=>{try{localStorage.setItem('fin-av',JSON.stringify(AV))}catch(e){console.error(e)}};
+const avManual=f=>f.type==='out'&&!f.auto&&!payParse(f.pay).card;
+function agenda(td=today()){const L=[],a=addDays(td,-7),z=addDays(td,75);
+  for(let m=a.slice(0,7);m<=z.slice(0,7);m=addDays(m+'-28',7).slice(0,7))for(const o of occ(m))if(!o.paid&&avManual(o.f)&&o.date>=a&&o.date<=z)L.push({id:o.id,d:o.f.d,date:o.date,v:o.f.v});
+  const inv={};for(const p of PARC){const c=S.cards[p.t.card];if(!c)continue;const dt=dueDate(c,p.m);if(dt<td||dt>z)continue;const k='ft-'+c.id+'-'+p.m;(inv[k]=inv[k]||{id:k,d:'Fatura '+c.name,date:dt,v:0,fat:1}).v+=p.v}
+  for(const k in inv)if(inv[k].v>.005){inv[k].v=Math.round(inv[k].v*100)/100;L.push(inv[k])}
+  return L.sort((x,y)=>x.date.localeCompare(y.date))}
+let avT,avLast='';
+function avSync(){if(!avCan()||!ready)return;clearTimeout(avT);avT=setTimeout(async()=>{try{
+  if(!AV.on){if(avLast!=='off'&&await caches.has('financas-avisos'))await caches.delete('financas-avisos');avLast='off';return}
+  const j=JSON.stringify({days:AV.days,vals:AV.vals,L:agenda().map(({v,...x})=>AV.vals?{...x,v}:x)});if(j===avLast)return;
+  await(await caches.open('financas-avisos')).put('./agenda.json',new Response(j,{headers:{'Content-Type':'application/json'}}));avLast=j}catch(e){console.error(e)}},300)}
+async function avReg(){try{const r=await navigator.serviceWorker.ready;if(!r.periodicSync)return false;
+  const st=await navigator.permissions.query({name:'periodic-background-sync'});if(st.state!=='granted')return false;
+  await r.periodicSync.register('avisos',{minInterval:12*36e5});return true}catch(e){console.error(e);return false}}
+let avBg=null;
+async function avInfo(){const sup=avCan(),ok=sup&&AV.on&&Notification.permission==='granted';$('avbox').hidden=!!window.claude;
+  $('avon').hidden=!sup||ok;$('avtest').hidden=$('avoff').hidden=$('avcfg').hidden=!ok;$('avd').value=String(AV.days);$('avv').checked=AV.vals;
+  let t=!sup?'Este navegador não mostra avisos. Use a Agenda do Google abaixo.':Notification.permission==='denied'?'Os avisos estão bloqueados. Libere em Configurações do Android → Apps → Finanças → Notificações, ou use a Agenda do Google abaixo.':!AV.on||!ok?'Receba um aviso no celular antes de cada conta fixa e fatura vencer.':'';
+  if(ok){if(avBg===null)avBg=await avReg();t=avBg?'✓ Avisos ligados, mesmo com o app fechado. O Android escolhe a hora e pode atrasar ou pular um dia se você usar pouco o app. Para contas que não podem atrasar, use também a Agenda.':'Avisos permitidos, mas este navegador não os envia com o app fechado. No Android, instale o app pelo Chrome e abra pelo ícone. Enquanto isso, use a Agenda do Google abaixo.'}
+  $('avst').textContent=t}
+function avCal(){const td=today(),R=[];for(const f of Object.values(S.fixed))if(avManual(f)&&(!f.end||f.end>=NOW)){let m=f.start>NOW?f.start:NOW;const day=+f.day||1,D=m=>m+'-'+pad(Math.min(day,dim(m)));if(D(m)<td||S.tx['fx-'+f.id+'-'+m])m=addDays(m+'-28',7).slice(0,7);if(f.end&&m>f.end)continue;R.push({n:f.d,day,date:D(m),end:f.end?f.end+'-'+pad(dim(f.end)):'',t:'Pagar '+f.d})}
+  for(const c of Object.values(S.cards)){const day=+c.due||10;let dt=dueDate(c,NOW);if(dt<td)dt=dueDate(c,addDays(NOW+'-28',7).slice(0,7));R.push({n:'Fatura '+c.name,day,date:dt,end:'',t:'Pagar fatura '+c.name})}
+  R.sort((a,b)=>a.day-b.day);
+  /* dia 29, 30 ou 31: nos meses curtos cai no último dia */
+  const rr=x=>'RRULE:FREQ=MONTHLY;'+(x.day<=28?'BYMONTHDAY='+x.day:'BYMONTHDAY='+Array.from({length:x.day-27},(_,i)=>28+i).join(',')+';BYSETPOS=-1')+(x.end?';UNTIL='+x.end.replace(/-/g,'')+'T235959Z':'');
+  const url=x=>{const d=x.date.replace(/-/g,'');return'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:x.t,dates:d+'T090000/'+d+'T091500',recur:rr(x)})};
+  $('avcal').innerHTML=R.length?R.map(x=>`<li><div><div class="t">${esc(x.n)}</div><div class="s">Todo dia ${x.day} · próximo em ${esc(fdate(x.date))}</div></div><a class="btn" href="${esc(url(x))}" target="_blank" rel="noopener noreferrer" aria-label="Colocar ${esc(x.n)} na agenda">📅 Agendar</a></li>`).join(''):'<li class="note" style="display:block">Cadastre uma conta fixa ou um cartão para agendar.</li>'}
+$('avon').onclick=async()=>{let r;try{r=await Notification.requestPermission()}catch(e){console.error(e);r='denied'}if(r==='granted'){AV.on=true;avSave();avBg=null;avSync();toast('Avisos ligados')}else if(r!=='denied')toast('Para receber avisos, toque em Permitir');avInfo()};
+$('avoff').onclick=async()=>{AV.on=false;avSave();avSync();try{const r=await navigator.serviceWorker.ready;if(r.periodicSync)await r.periodicSync.unregister('avisos')}catch(e){console.error(e)}avBg=null;avInfo();toast('Avisos desligados')};
+$('avd').onchange=()=>{AV.days=+$('avd').value;avSave();avSync()};$('avv').onchange=()=>{AV.vals=$('avv').checked;avSave();avSync()};
+$('avtest').onclick=async()=>{try{const r=await navigator.serviceWorker.ready,n=agenda().find(x=>x.date>=today());await r.showNotification('Teste: '+(n?n.d+' vence em '+fdate(n.date):'os avisos vão aparecer assim'),{body:n&&AV.vals?brl(n.v):'Toque para abrir as contas do mês.',icon:'icons/icon-192.png',lang:'pt-BR',tag:'teste',data:{url:'./#fixas'}})}catch(e){console.error(e);toast('Não consegui mostrar o aviso')}};
 
 /* ---------- lançar por voz ou por frase ---------- */
 const NW={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,treze:13,quatorze:14,catorze:14,quinze:15,dezesseis:16,dezessete:17,dezoito:18,dezenove:19,vinte:20,trinta:30,quarenta:40,cinquenta:50,sessenta:60,setenta:70,oitenta:80,noventa:90,cem:100,cento:100,duzentos:200,trezentos:300,quatrocentos:400,quinhentos:500,seiscentos:600,setecentos:700,oitocentos:800,novecentos:900};

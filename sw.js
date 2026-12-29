@@ -1,7 +1,8 @@
 // Service worker: o app abre sem internet.
 // A página busca a versão nova na rede e usa a cópia salva quando está offline.
-const CACHE = 'financas-v16';
+const CACHE = 'financas-v17';
 const SHARE = 'financas-share'; // arquivos recebidos pelo botão Compartilhar, até o app abrir
+const AVISOS = 'financas-avisos'; // o que vence nos próximos dias, gravado pelo app
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
   './icons/apple-touch-icon.png', './icons/favicon-32.png'];
@@ -12,7 +13,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== SHARE).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== SHARE && k !== AVISOS).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -62,4 +63,58 @@ self.addEventListener('fetch', e => {
       return hit || net;
     })));
   }
+});
+
+/* ---------- lembretes de vencimento ----------
+   O Android chama de tempos em tempos (periodicsync), mesmo com o app fechado. */
+const dias = (a, b) => Math.round((Date.parse(a + 'T12:00Z') - Date.parse(b + 'T12:00Z')) / 864e5);
+
+function avisosDe(ag, env, hoje) {
+  const out = [];
+  for (const x of ag.L) {
+    const n = dias(x.date, hoje);
+    const fase = n === 0 ? 'dia' : n > 0 && n <= ag.days ? 'antes' : n < 0 && n >= -7 && !x.fat ? 'atraso' : '';
+    const k = x.id + '|' + x.date + '|' + fase;
+    if (!fase || env[k]) continue;
+    const q = n === 0 ? 'vence hoje' : n === 1 ? 'vence amanhã' : n > 1 ? 'vence em ' + n + ' dias' : 'está atrasada';
+    const v = x.v ? ' · ' + x.v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : '';
+    out.push({ k, t: x.d + ' ' + q, v });
+  }
+  return out;
+}
+
+async function avisar() {
+  if (!(await caches.has(AVISOS)) || Notification.permission !== 'granted') return;
+  const c = await caches.open(AVISOS);
+  const ler = async (u, d) => { const r = await c.match(u); return r ? r.json() : d; };
+  const ag = await ler('./agenda.json', null);
+  if (!ag) return;
+  const env = await ler('./enviados.json', {});
+  const now = new Date(), p = n => String(n).padStart(2, '0');
+  const hoje = now.getFullYear() + '-' + p(now.getMonth() + 1) + '-' + p(now.getDate());
+  const A = avisosDe(ag, env, hoje);
+  if (!A.length) return;
+  const noite = now.getHours() < 8 || now.getHours() >= 22;
+  await self.registration.showNotification(A.length === 1 ? A[0].t : A.length + ' contas para pagar', {
+    body: A.length === 1 ? (A[0].v ? A[0].v.slice(3) + '. ' : '') + 'Toque para ver as contas do mês.' : A.map(a => a.t + a.v).join('\n'),
+    icon: 'icons/icon-192.png', lang: 'pt-BR', tag: 'contas-' + hoje,
+    renotify: !noite, silent: noite, // de madrugada o aviso chega sem som
+    data: { url: './#fixas' }
+  });
+  for (const a of A) env[a.k] = hoje;
+  for (const k in env) if (dias(hoje, env[k]) > 60) delete env[k];
+  // o app pode ter desligado os avisos enquanto isso
+  if (await caches.has(AVISOS)) await c.put('./enviados.json', new Response(JSON.stringify(env)));
+}
+
+self.addEventListener('periodicsync', e => { if (e.tag === 'avisos') e.waitUntil(avisar()); });
+
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL((e.notification.data || {}).url || './', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async L => {
+    const w = L.find(x => x.url.startsWith(self.registration.scope));
+    if (w) { try { await w.focus(); return await w.navigate(url); } catch (err) { /* abre outra janela */ } }
+    return self.clients.openWindow(url);
+  }));
 });

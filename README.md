@@ -58,6 +58,10 @@ Do cupom fiscal o app também lê os produtos, com quantidade e valor, e confere
 
 No **+**, toque em **🎤 Falar ou escrever uma frase** e diga, por exemplo, "gastei 45 reais na farmácia no débito ontem". O app preenche valor, descrição, data, categoria, pagamento e parcelas para você conferir; nada é salvo sozinho. Um lançamento por frase. O reconhecimento de voz é do navegador e, no Chrome, pode enviar o áudio ao Google. Sem suporte ou sem internet, dá para escrever a frase.
 
+## Lembretes de vencimento
+
+Em **Contas fixas → Lembretes de vencimento**, toque em **Ativar avisos** para ser avisado antes de cada conta fixa e fatura vencer. Com o app instalado pelo Chrome no Android, os avisos chegam com o app fechado, sem servidor. É o Android que decide a hora, então pode haver atraso. Contas com lançamento automático ou pagas no cartão não geram aviso (a fatura gera). Para mais garantia, **Colocar na Agenda do Google** cria um compromisso mensal para cada conta.
+
 ## Compartilhar com o app (Android)
 
 Com o app instalado pelo Chrome, abra o extrato em PDF, a foto do cupom ou o comprovante de Pix, toque em **Compartilhar** e escolha **Finanças**. O app identifica se é extrato ou comprovante e abre a tela certa para você conferir. Se o app já estava instalado, o Android pode levar um ou dois dias para mostrar a opção; reinstalar acelera, mas **faça um backup antes**. No iPhone esse recurso não existe: use **Galeria** ou **Importar extrato**.
