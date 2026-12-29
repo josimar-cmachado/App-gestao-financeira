@@ -1385,7 +1385,7 @@ $('rprint').onclick=()=>desk&&desk.window.print().catch(()=>toast('Clique na jan
 /* ---------- backup automático no Google Drive ----------
    Login por redirecionamento (OAuth no navegador, sem servidor). O código do cliente é público por natureza:
    só funciona no endereço cadastrado no Google Cloud. A chave de acesso dura 1 hora e fica só neste aparelho. */
-const GCLIENT='';
+const GCLIENT='736785928007-jj5erha67d3ld1e5fl3joga67qgd9adg.apps.googleusercontent.com';
 const GDK='fin-gd',GSCOPE='https://www.googleapis.com/auth/drive.file',GAPI='https://www.googleapis.com/';
 let GD={},gdT=null,gdBusy=null,gdRev=0;
 const gdId=()=>{try{return GCLIENT||localStorage.getItem('fin-gcid')||''}catch(e){return GCLIENT}};
