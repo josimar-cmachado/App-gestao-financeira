@@ -62,6 +62,10 @@ O app pede ao navegador para não apagar esses dados quando faltar espaço e avi
 
 Por isso, faça **backup** de vez em quando: aba **Relatórios → Backup dos seus dados → Baixar backup**. Com o mesmo arquivo você restaura os dados em outro navegador ou aparelho.
 
+## Bloqueio por senha ou digital
+
+Em **Relatórios → Bloqueio do app**, crie uma senha de 4 a 8 números e, se quiser, ative a digital ou o rosto. O app mostra um código de recuperação uma única vez: guarde-o fora do celular. O bloqueio vale só no aparelho em que foi criado, não vai para o backup e **não criptografa os dados**.
+
 ## Publicar no GitHub Pages
 
 Em **Settings → Pages**, escolha **Deploy from a branch**, branch **main** e pasta **/ (root)**.

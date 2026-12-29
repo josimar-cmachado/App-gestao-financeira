@@ -179,6 +179,11 @@ dialog#sheet::backdrop,dialog#catdlg::backdrop{background:rgba(0,0,0,.45)}
 #fmore .mo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px}#fmore .mo label:first-child{grid-column:1/-1}
 .lserr{position:sticky;top:0;z-index:60;background:var(--red);color:var(--bg)}.lserr .w{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-block:12px;font-weight:600}.lserr span{flex:1 1 260px}.lserr button{background:var(--bg);color:var(--ink);border-color:transparent}
 .gd{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:16px}.gd p{margin:8px 0}
+body.locked>*:not(#lock){display:none!important}
+#lock{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink)}#lock[open]{display:grid;place-items:center}#lock::backdrop{background:var(--bg)}
+#lkcfg{border:0;border-radius:20px;padding:0;background:var(--bg);color:var(--ink);width:min(94vw,400px)}#lkcfg::backdrop{background:rgba(0,0,0,.55)}
+.lk,#lks1,#lks2{display:grid;gap:12px}.lk{padding:24px;width:min(100vw,380px)}#lock .lk{text-align:center}.lk p{margin:0}.lk p:empty{display:none}.lk input{font-size:24px;text-align:center;letter-spacing:.3em}.lk button{min-height:48px}.lki{font-size:40px;line-height:1}.lk .lkf{border:0;background:none;color:var(--gd);text-decoration:underline}
+.lkc{font:600 24px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-align:center;border:1.5px dashed var(--g);border-radius:12px;padding:14px;user-select:all}
 .fcst{margin-bottom:28px}.fcst .big{font-size:clamp(28px,6vw,40px)}.fcst .sum{margin:12px 0 4px;gap:4px 18px}
 .start{border:2px solid var(--g);border-radius:16px;padding:16px 18px;margin-bottom:26px}
 .start .steps a,.start .steps button{font-weight:600}
@@ -345,6 +350,10 @@ dialog#sheet::backdrop,dialog#catdlg::backdrop{background:rgba(0,0,0,.45)}
   <div class="g2e" style="margin-top:30px"><section><h2>Comparado ao ano anterior</h2><ul class="bars" id="ryoy"></ul></section><section style="margin-top:0"><h2>Etiquetas no ano</h2><ul class="bars" id="rtags"></ul></section></div>
   <section><h2>Backup dos seus dados</h2><p class="note">Guarde uma cópia de tudo (lançamentos, contas, cartões, metas e configurações) num arquivo. Use para trocar de navegador ou de aparelho, ou para restaurar se algo se perder.</p>
     <div class="btns"><button class="pri" id="bkdrv" hidden>Salvar backup no Google Drive</button><button id="bkout">Baixar backup</button><label class="l" style="min-width:16em">Restaurar de um backup<input type="file" id="bkin" accept=".json,application/json"></label></div><div class="gd" id="gdbox" hidden><h3>Backup automático no Google Drive</h3><p id="gdst" role="status"></p><div class="btns"><button type="button" class="pri" id="gdon">Conectar ao Google Drive</button><button type="button" id="gdnow">Fazer backup agora</button><button type="button" id="gdls">Restaurar do Drive</button><button type="button" id="gdoff">Desconectar</button></div><ul class="bill" id="gdlist"></ul><p class="note">O app cria a pasta "Minhas finanças" no seu Drive e guarda uma cópia por dia, até 30 deste aparelho; as mais antigas vão para a lixeira do Drive. A permissão vale só para arquivos criados pelo app: ele não vê o resto do seu Drive. <a href="privacidade.html">Política de privacidade</a></p></div><p class="note bkst" id="bkst"></p><p class="note" id="bkprot" hidden></p><p class="note" id="bkhelp" hidden>No celular, "Salvar backup no Google Drive" abre o compartilhamento: escolha <b>Drive</b>. Para restaurar, toque em "Restaurar de um backup" e escolha o arquivo no Drive.</p></section>
+  <section id="lkbox" hidden><h2>Bloqueio do app</h2><p id="lkst" role="status"></p>
+    <div class="btns"><button type="button" class="pri" id="lkon">Criar senha</button><button type="button" id="lkbio" hidden></button><button type="button" id="lkchg" hidden>Trocar senha</button><button type="button" id="lkoff" hidden>Desativar bloqueio</button></div>
+    <label class="l" id="lktl" style="max-width:22em;margin-top:12px" hidden>Pedir a senha de novo<select id="lkt"><option value="0">Sempre que sair do app</option><option value="1">Após 1 minuto fora do app</option><option value="5">Após 5 minutos fora do app</option></select></label>
+    <p class="note">O bloqueio vale só neste aparelho e impede que alguém com o celular na mão abra o app. Ele não criptografa os dados: mantenha também o bloqueio de tela do celular.</p></section>
   <section><h2>Para a declaração do Imposto de Renda</h2><table class="calc" id="rir"></table><p class="note">Números para conferência. Na declaração, use os informes de rendimentos do empregador e dos bancos. Saúde é dedutível sem limite (consultas, exames, plano; farmácia e academia não); educação tem limite de R$ 3.561,50 por pessoa.</p></section>
 </div>
 
@@ -437,6 +446,13 @@ dialog#sheet::backdrop,dialog#catdlg::backdrop{background:rgba(0,0,0,.45)}
   <div class="shb"><button class="pri" id="fs">Adicionar</button><button id="fs2">Salvar e lançar outro</button></div>
 </form>
 </dialog>
+<dialog id="lock" aria-labelledby="lkh" closedby="none"><form class="lk" id="lkf" autocomplete="off" novalidate><div class="lki" aria-hidden="true">🔒</div><h2 id="lkh">Minhas finanças</h2><p id="lkp"></p>
+  <label class="l" id="lkl"><span id="lkll">Senha</span><input id="lkpin" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label><p class="neg" id="lkm" role="alert"></p>
+  <button type="submit" class="pri" id="lkgo">Entrar</button><button type="button" id="lkuse" hidden>Usar digital ou rosto</button><button type="button" id="lkx" hidden>Cancelar</button><button type="button" class="lkf" id="lkforg">Esqueci a senha</button></form></dialog>
+<dialog id="lkcfg" aria-labelledby="lkch"><form class="lk" id="lkcf" autocomplete="off" novalidate><h2 id="lkch">Criar senha</h2><div id="lks1"><p>Escolha de 4 a 8 números. Evite datas e sequências.</p>
+  <label class="l">Nova senha<input id="lkn1" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label><label class="l">Repita a senha<input id="lkn2" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label><p class="neg" id="lkcm" role="alert"></p>
+  <button type="submit" class="pri" id="lkcs">Continuar</button><button type="button" id="lkcx">Cancelar</button></div>
+  <div id="lks2" hidden><p>Guarde este código fora do celular, em papel ou com alguém de confiança. Ele abre o app se você esquecer a senha e <b>não será mostrado de novo</b>.</p><div class="lkc" id="lkcode"></div><button type="button" id="lkcp">Copiar código</button><button type="button" class="pri" id="lkok">Já guardei, ativar bloqueio</button></div></form></dialog>
 <dialog id="camdlg" aria-label="Câmera"><div class="cam"><video id="camv" playsinline muted autoplay></video><div class="camf" aria-hidden="true"></div>
   <div class="camt" id="camt" role="status">Enquadre o cupom ou o comprovante inteiro</div>
   <div class="camb"><button type="button" id="camx">Cancelar</button><button type="button" class="camshot" id="camgo" aria-label="Tirar foto" autofocus></button><button type="button" id="camtorch" aria-label="Lanterna" hidden>🔦</button><span id="camsp"></span></div></div></dialog>
@@ -1134,7 +1150,7 @@ function autoRun(){if(!ready||autoBusy)return;const td=today(),todo=[];
 function migrate(){const r=+S.prof.reserva||0,i=+S.prof.inv||0;if(!r&&!i)return;const L=[];
   if(r)L.push(['assets','sres',{id:'sres',n:'Reserva de emergência',kind:'reserva',v:r,r:0}]);if(i)L.push(['assets','sinv',{id:'sinv',n:'Investimentos',kind:'invest',v:i,r:0}]);
   S.prof={...S.prof,reserva:0,inv:0};L.push(['prof','profile',JSON.parse(JSON.stringify(S.prof))]);putMany(L)}
-function goReady(){if(ready)return;ready=true;migrate();catMigrate();autoRun();if(!db&&Object.keys(S.tx).length)keepData();if(new URLSearchParams(location.search).has('compartilhado')){gdInfo();openShared()}else gdStart()}
+function goReady(){if(ready)return;ready=true;migrate();catMigrate();autoRun();if(!db&&Object.keys(S.tx).length)keepData();lkInfo();gdInfo();lkWait().then(()=>new URLSearchParams(location.search).has('compartilhado')?openShared():gdStart())}
 addEventListener('storage',e=>{if(!db&&e.key===LS&&e.newValue){lsLoad();render()}});
 addEventListener('pagehide',()=>{if(!db&&pt){clearTimeout(pt);pt=null;lsSave()}});
 addEventListener('beforeunload',e=>{if(LSERR)e.preventDefault()});
@@ -1382,6 +1398,58 @@ function restoreBk(o){const D=o&&o.data;if(!D||typeof D!=='object'||!D.tx)throw 
 if(!window.claude){$('rcsv').hidden=false;$('rhtml').hidden=false}
 $('rprint').onclick=()=>desk&&desk.window.print().catch(()=>toast('Clique na janela e tente de novo'));
 
+/* ---------- bloqueio por senha ou digital ----------
+   Guardado só neste aparelho (fora do backup). É um bloqueio de tela: não criptografa os dados. */
+const LKK='fin-lock';let LK=null,locked=false,lkAsk=null,lkRec=false,lkAC=null,lkAway=0,lkSkip=false,lkBusy=false,lkNew=null,lkWaiters=[];
+const lkCan=()=>!window.claude&&!!(window.crypto&&crypto.subtle);
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),ub64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+function lkSave(){try{LK?localStorage.setItem(LKK,JSON.stringify(LK)):localStorage.removeItem(LKK);return true}catch(e){return false}}
+async function lkHash(txt,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(txt),'PBKDF2',false,['deriveBits']);return b64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:ub64(salt),iterations:300000},k,256))}
+const lkRand=n=>crypto.getRandomValues(new Uint8Array(n)),lkClean=t=>t.toUpperCase().replace(/[^A-Z0-9]/g,'');
+const lkWait=()=>locked?new Promise(ok=>lkWaiters.push(ok)):Promise.resolve();
+function lkInit(){try{LK=JSON.parse(localStorage.getItem(LKK)||'null')}catch(e){LK=null}if(!lkCan()||!LK||!LK.h){LK=lkCan()?null:LK;return}
+  let at=0;try{at=+sessionStorage.getItem('fin-un')||0}catch(e){}const ago=Date.now()-at;if(lkSkip||(at&&ago>=0&&ago<LK.t*6e4))return;lkLock()}
+function lkShow(ask){lkRec=false;$('lkp').textContent=ask||'Digite a senha para abrir.';$('lkx').hidden=!lkAsk;$('lkuse').hidden=!LK.cred;$('lkm').textContent='';lkMode();if(!$('lock').open)$('lock').showModal();if(LK.cred)lkBio();else setTimeout(()=>$('lkpin').focus(),60)}
+function lkMode(){const i=$('lkpin');i.value='';$('lkll').textContent=lkRec?'Código de recuperação':'Senha';i.type=lkRec?'text':'password';i.inputMode=lkRec?'text':'numeric';i.maxLength=lkRec?20:8;$('lkforg').textContent=lkRec?'Voltar para a senha':'Esqueci a senha';
+  $('lkp').textContent=lkRec?'Digite o código que você guardou ao criar a senha. Sem ele, a saída é limpar os dados deste site no navegador e restaurar o último backup do Drive.':lkAsk?'Confirme que é você.':'Digite a senha para abrir.'}
+function lkLock(){if(locked||!LK)return;if(lkAsk){const f=lkAsk;lkAsk=null;f(false)}if($('lkcfg').open)$('lkcfg').close();locked=true;document.body.classList.add('locked');lkShow()}
+function lkOpen(){if(lkAC){lkAC.abort();lkAC=null}const f=lkAsk;lkAsk=null;locked=false;lkAway=0;LK&&(LK.fail=0,LK.until=0);if(LK)lkSave();document.body.classList.remove('locked');if($('lock').open)$('lock').close();if(f)f(true);const w=lkWaiters;lkWaiters=[];w.forEach(x=>x())}
+/* pede a senha de novo antes de mexer no bloqueio */
+const lkConfirm=()=>new Promise(ok=>{lkAsk=ok;lkShow('Confirme que é você.')});
+async function lkTry(){const v=$('lkpin').value,left=Math.ceil(((LK.until||0)-Date.now())/1000);if(lkBusy)return;if(left>0){$('lkm').textContent=`Muitas tentativas. Espere ${left} segundos.`;return}if(!v){$('lkm').textContent=lkRec?'Digite o código.':'Digite a senha.';return}
+  lkBusy=true;$('lkgo').disabled=true;let ok=false;try{ok=lkRec?await lkHash(lkClean(v),LK.salt)===LK.r:await lkHash(v,LK.salt)===LK.h}catch(e){console.error(e)}lkBusy=false;$('lkgo').disabled=false;
+  if(!LK||!$('lock').open)return;if(ok){const rec=lkRec;if(rec){const ask=lkAsk;lkAsk=null;if(ask)ask(false);LK=null;lkSave()}lkOpen();if(rec){lkInfo();toast('Bloqueio desativado. Crie uma senha nova em Relatórios.')}return}
+  LK.fail=(LK.fail||0)+1;if(LK.fail>=5)LK.until=Date.now()+Math.min(3600,30*2**(LK.fail-5))*1000;lkSave();$('lkpin').value='';$('lkpin').focus();
+  $('lkm').textContent=LK.until>Date.now()?`Muitas tentativas. Espere ${Math.ceil((LK.until-Date.now())/1000)} segundos.`:lkRec?'Código incorreto.':'Senha incorreta.'}
+async function lkBio(){if(!LK||!LK.cred||document.hidden)return;if(lkAC)lkAC.abort();const ac=lkAC=new AbortController();
+  try{const c=await navigator.credentials.get({signal:ac.signal,publicKey:{challenge:lkRand(32),allowCredentials:[{type:'public-key',id:ub64(LK.cred),transports:['internal']}],userVerification:'required',timeout:60000}});
+    if(ac!==lkAC)return;lkAC=null;if(c&&LK&&b64(c.rawId)===LK.cred&&new Uint8Array(c.response.authenticatorData)[32]&4)lkOpen()}
+  catch(e){if(ac!==lkAC)return;lkAC=null;if($('lock').open){$('lkm').textContent='';$('lkpin').focus()}}}
+async function lkBioOn(){lkBusy=true;try{const c=await navigator.credentials.create({publicKey:{challenge:lkRand(32),rp:{name:'Minhas finanças'},user:{id:lkRand(16),name:'Bloqueio do app',displayName:'Minhas finanças'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},attestation:'none',timeout:60000}});
+    if(c&&LK){LK.cred=b64(c.rawId);lkSave();toast('Digital ativada')}}catch(e){console.warn(e);toast('A digital não foi ativada. A senha continua valendo.')}finally{lkBusy=false;lkAway=0;lkInfo()}}
+async function lkInfo(){const on=!!LK;$('lkbox').hidden=!lkCan();if(!lkCan())return;$('lkon').hidden=on;$('lkchg').hidden=$('lkoff').hidden=$('lktl').hidden=!on;
+  $('lkst').innerHTML=on?`<b>Ativado</b> · ${LK.cred?'digital ou senha':'senha'}`:'Peça uma senha ou a sua digital para abrir o app.';if(on)$('lkt').value=String(LK.t);
+  let bio=false;try{bio=!!window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()}catch(e){}
+  $('lkbio').hidden=!LK||!(bio||LK.cred);$('lkbio').textContent=LK&&LK.cred?'Parar de usar a digital':'Usar digital ou rosto';$('lkbio').classList.toggle('pri',!!LK&&!LK.cred)}
+function lkSetup(){lkNew=null;$('lkch').textContent=LK?'Trocar senha':'Criar senha';$('lkn1').value=$('lkn2').value=$('lkcm').textContent='';$('lks1').hidden=false;$('lks2').hidden=true;$('lkcfg').showModal();$('lkn1').focus()}
+$('lkf').onsubmit=e=>{e.preventDefault();lkTry()};$('lkuse').onclick=lkBio;$('lkforg').onclick=()=>{lkRec=!lkRec;$('lkm').textContent='';lkMode();$('lkpin').focus()};
+$('lkx').onclick=()=>{const f=lkAsk;if(!f)return;lkAsk=null;if(lkAC){lkAC.abort();lkAC=null}$('lock').close();f(false)};
+$('lock').addEventListener('cancel',e=>{e.preventDefault();if(lkAsk)$('lkx').click()});$('lock').addEventListener('close',()=>{if(locked)$('lock').showModal();else if(lkAsk)$('lkx').click()});
+$('lkcf').onsubmit=async e=>{e.preventDefault();if(!$('lks2').hidden||lkBusy)return;const a=$('lkn1').value,m=!/^\d{4,8}$/.test(a)?'Use de 4 a 8 números.':/^(\d)\1+$/.test(a)||'01234567890'.includes(a)||'09876543210'.includes(a)?'Essa senha é fácil demais de adivinhar.':a!==$('lkn2').value?'As duas senhas não são iguais.':'';$('lkcm').textContent=m;if(m)return;
+  lkBusy=true;$('lkcs').disabled=true;try{const salt=b64(lkRand(16)),AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789',code=[...lkRand(12)].map(x=>AB[x%AB.length]).join('');lkNew={salt,h:await lkHash(a,salt),r:await lkHash(code,salt),t:LK?LK.t:1,cred:LK&&LK.cred||'',fail:0,until:0};
+    $('lkcode').textContent=code.match(/.{4}/g).join('-');$('lks1').hidden=true;$('lks2').hidden=false}catch(x){console.error(x);$('lkcm').textContent='Não foi possível criar a senha neste navegador.'}lkBusy=false;$('lkcs').disabled=false};
+$('lkcx').onclick=()=>$('lkcfg').close();$('lkcfg').addEventListener('close',()=>{$('lkcode').textContent='';lkNew=null});
+$('lkcp').onclick=async()=>{try{await navigator.clipboard.writeText($('lkcode').textContent);$('lkcp').textContent='Copiado'}catch(e){$('lkcp').textContent='Selecione e copie o código'}setTimeout(()=>$('lkcp').textContent='Copiar código',2500)};
+$('lkok').onclick=()=>{if(!lkNew)return;const old=LK;LK=lkNew;if(!lkSave()){LK=old;toast('Não foi possível gravar a senha neste aparelho');return}$('lkcfg').close();lkInfo();toast('Bloqueio ativado')};
+$('lkon').onclick=lkSetup;$('lkchg').onclick=async()=>{if(await lkConfirm())lkSetup()};
+$('lkoff').onclick=async()=>{if(await lkConfirm()){LK=null;lkSave();lkInfo();toast('Bloqueio desativado')}};
+$('lkbio').onclick=async()=>{if(!LK.cred){lkBioOn();return}if(await lkConfirm()){LK.cred='';lkSave();lkInfo()}};
+$('lkt').onchange=()=>{if(LK){LK.t=+$('lkt').value;lkSave()}};
+function lkLeave(){if(!LK||locked)return;lkAway=Date.now();try{sessionStorage.setItem('fin-un',String(lkAway))}catch(e){}}
+addEventListener('pagehide',lkLeave);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){lkLeave();return}if(locked){if(LK.cred&&!lkAC)lkBio();return}if(LK&&lkAway&&!lkBusy&&Date.now()-lkAway>=LK.t*6e4)lkLock();lkAway=0});
+addEventListener('storage',e=>{if(e.key===LKK&&!locked){try{LK=JSON.parse(e.newValue||'null')}catch(x){}lkInfo()}});
+
 /* ---------- backup automático no Google Drive ----------
    Login por redirecionamento (OAuth no navegador, sem servidor). O código do cliente é público por natureza:
    só funciona no endereço cadastrado no Google Cloud. A chave de acesso dura 1 hora e fica só neste aparelho. */
@@ -1394,12 +1462,12 @@ const gdLoad=()=>{try{GD=JSON.parse(localStorage.getItem(GDK)||'{}')||{}}catch(e
 const gdOK=()=>!!GD.tok&&GD.exp>Date.now()+60000;
 const gdURL=()=>location.origin+location.pathname.replace(/index\.html$/,'');
 const gdSolo=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
-function gdLogin(silent){const st=nid('g')+Math.random().toString(36).slice(2);GD.st=st;GD.silent=!!silent;GD.back=silent?(location.hash||'#visao'):'#relatorios';GD.try=Date.now();gdSave();
+function gdLogin(silent){const st=nid('g')+Math.random().toString(36).slice(2);GD.st=st;GD.silent=!!silent;GD.ulk=LK&&!locked?Date.now():0;GD.back=silent?(location.hash||'#visao'):'#relatorios';GD.try=Date.now();gdSave();
   const q=new URLSearchParams({client_id:gdId(),redirect_uri:gdURL(),response_type:'token',scope:GSCOPE,state:st});if(silent)q.set('prompt','none');if(GD.email)q.set('login_hint',GD.email);
   location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+q)}
 /* volta do Google: o resultado vem depois do # e sai do endereço na hora */
 function gdReturn(){gdLoad();const h=location.hash.slice(1);if(window.claude||!/(^|&)(access_token|error)=/.test(h))return;const q=new URLSearchParams(h),ok=GD.st&&q.get('state')===GD.st,silent=GD.silent;
-  history.replaceState(null,'',location.pathname+location.search+(ok&&GD.back||'#visao'));if(!ok)return;delete GD.st;delete GD.silent;
+  history.replaceState(null,'',location.pathname+location.search+(ok&&GD.back||'#visao'));if(!ok)return;lkSkip=!!GD.ulk&&Date.now()-GD.ulk<6e5;delete GD.st;delete GD.silent;delete GD.ulk;
   const tk=q.get('access_token');
   if(tk&&(q.get('scope')||'').split(' ').includes(GSCOPE)){GD.tok=tk;GD.exp=Date.now()+(+q.get('expires_in')||3600)*1000;GD.on=true;GD.need=false;GD.err='';if(!silent)GD.dirty=true}
   else if(tk)GD.err='Faltou marcar a permissão para o app guardar arquivos no Drive. Conecte de novo e marque essa opção.';
@@ -1493,7 +1561,7 @@ $('dkon').onclick=async()=>{try{await desk.permissions.request(['shortcuts','not
 function show(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'visao';VIEWS.forEach(x=>$('v-'+x).hidden=x!==view);document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));render()}
 addEventListener('hashchange',show);
 
-setType('out');$('fdt').value=today();$('tdt').value=today();$('ad').value=today();$('gd').value=addM(NOW,12);$('xs').value=NOW;gdReturn();lsLoad();show();$('st').textContent='Salvo neste navegador';
+setType('out');$('fdt').value=today();$('tdt').value=today();$('ad').value=today();$('gd').value=addM(NOW,12);$('xs').value=NOW;gdReturn();lkInit();lsLoad();show();$('st').textContent='Salvo neste navegador';
 (async()=>{try{
   const C=window.claude;
   C?.use('sample').then(s=>{if(s){sample=s;$('aibox').hidden=false}}).catch(()=>{});
