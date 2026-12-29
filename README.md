@@ -50,6 +50,10 @@ A permissão pedida é `drive.file`, que só alcança arquivos criados pelo pró
 
 No botão **+**, toque em **📷 Fotografar cupom**: a câmera abre dentro do app, avisa quando acha o QR Code da nota e tira a foto em alta resolução. Se preferir, use **🖼️ Galeria** para escolher uma foto já tirada. A foto é lida no próprio aparelho (QR Code e OCR com Tesseract.js) e não é enviada a nenhum servidor. Só o CNPJ da loja é consultado na BrasilAPI, para obter o nome, o endereço e o ramo de atividade.
 
+### Itens da compra e preços
+
+Do cupom fiscal o app também lê os produtos, com quantidade e valor, e confere se a soma bate com o total. Os itens podem ser corrigidos, removidos ou digitados em **Itens da compra**. Em **Relatórios → Preços dos produtos** dá para ver o último preço, a variação e onde foi mais barato. Produtos com código de barras lido são reconhecidos entre lojas diferentes; os demais dependem de o nome ser igual.
+
 ## Compartilhar com o app (Android)
 
 Com o app instalado pelo Chrome, abra o extrato em PDF, a foto do cupom ou o comprovante de Pix, toque em **Compartilhar** e escolha **Finanças**. O app identifica se é extrato ou comprovante e abre a tela certa para você conferir. Se o app já estava instalado, o Android pode levar um ou dois dias para mostrar a opção; reinstalar acelera, mas **faça um backup antes**. No iPhone esse recurso não existe: use **Galeria** ou **Importar extrato**.
