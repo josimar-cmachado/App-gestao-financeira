@@ -1,6 +1,6 @@
 // Service worker: o app abre sem internet.
 // A página busca a versão nova na rede e usa a cópia salva quando está offline.
-const CACHE = 'financas-v12';
+const CACHE = 'financas-v13';
 const SHARE = 'financas-share'; // arquivos recebidos pelo botão Compartilhar, até o app abrir
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
@@ -42,7 +42,7 @@ self.addEventListener('fetch', e => {
   // Página: rede primeiro, cópia salva se estiver offline
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(res => {
-      if (res.ok) {
+      if (res.ok && /\/(index\.html)?$/.test(url.pathname)) { // só a página do app, não a de privacidade
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put('./index.html', copy));
       }
