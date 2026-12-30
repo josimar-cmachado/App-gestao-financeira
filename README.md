@@ -66,6 +66,10 @@ As cotações vêm da lista pública da [brapi.dev](https://brapi.dev), com atra
 
 Informe valor, data e taxa (% do CDI, CDI +, Selic +, prefixado ou IPCA +). O rendimento é estimado dia a dia com os índices do Banco Central, e o app mostra o valor líquido se você resgatar hoje, com IOF e IR regressivo. LCI e LCA emitidas até 31/12/2026 são isentas; as de 2027 em diante pagam 5% (Lei 15.588/2026). Use **Corrigir valor** para ajustar pelo app do banco, principalmente no Tesouro Prefixado e no IPCA+, que variam de preço antes do vencimento. A taxa de custódia da B3 e os juros semestrais não são calculados.
 
+### Proventos
+
+Registre dividendos, JCP, rendimentos de FIIs e juros com o valor que caiu na conta. Se informar o valor por cota, o app sugere o total pela quantidade que você tinha. Proventos com data futura ficam em **A receber**. O app mostra o total e a média mensal, o retorno de cada investimento com proventos e os totais do ano no relatório para o Imposto de Renda.
+
 ## Lançar rápido
 
 No **+**, a faixa **Repetir um recente** preenche tudo com um toque: mude o valor se precisar e salve. As categorias que você mais usa aparecem primeiro; as demais ficam em **Outras…**, com busca. Itens, etiquetas, divisão e **Repete todo mês** ficam em **Mais opções**.
