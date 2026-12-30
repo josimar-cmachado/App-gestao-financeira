@@ -23,7 +23,7 @@ App de finanças pessoais que roda direto no navegador, sem instalação e sem s
 
 ## Navegação
 
-No celular, o menu fica embaixo: **Início**, **Lançamentos**, **+** (novo lançamento), **Cartões** e **Mais**. Em **Mais** estão Resumo do mês, Contas fixas, Orçamento, Economizar e investir, Patrimônio, Salário e benefícios, Relatórios e **Ajustes** (avisos, backup e senha). No computador, as seções aparecem em abas no topo.
+No celular, o menu fica embaixo: **Início**, **Lançamentos**, **+** (novo lançamento), **Cartões** e **Mais**. Em **Mais** estão Resumo do mês, Contas fixas, Orçamento, Economizar e investir, Patrimônio, Salário e benefícios, Carteira, Relatórios e **Ajustes** (avisos, backup e senha). No computador, as seções aparecem em abas no topo.
 
 O **Início** mostra primeiro as contas atrasadas ou que vencem em 7 dias, com o botão **Paguei**, e depois o saldo previsto, os maiores gastos e as dicas mais importantes. O botão de olho esconde os valores em todas as telas; exportações e formulários de lançamento continuam com os números.
 
@@ -55,6 +55,12 @@ A permissão pedida é `drive.file`, que só alcança arquivos criados pelo pró
 ## Resumo do mês
 
 Em **Mais → Resumo do mês** (ou pelo Início), veja quanto sobrou, o que subiu e caiu em relação ao mês anterior, onde dá para economizar, os maiores gastos e o que já está comprometido no mês seguinte. A economia estimada soma só gastos por escolha acima da sua própria média e custos evitáveis, como juros, multas e tarifas. Nos últimos 3 dias do mês e na primeira semana do seguinte, o Início mostra um atalho.
+
+## Carteira de investimentos
+
+Em **Mais → Carteira**, registre compras e vendas de ações, FIIs, ETFs e BDRs. Busque pelo código ou nome e informe quantidade, preço e taxas. O app calcula o preço médio, o lucro ou prejuízo pela última cotação e o resultado das vendas. Também aceita desdobramentos e grupamentos. A bonificação entra como compra, pelo valor informado pela empresa.
+
+As cotações vêm da lista pública da [brapi.dev](https://brapi.dev), com atraso e sem precisar de chave. O lucro não inclui dividendos nem imposto. O valor da carteira entra no patrimônio e, no relatório para o Imposto de Renda, aparece pelo valor de compra.
 
 ## Lançar rápido
 
