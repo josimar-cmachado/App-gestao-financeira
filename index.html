@@ -601,7 +601,7 @@ html{scroll-padding:76px 0 96px}
     <div class="btns"><button type="button" class="pri" id="lkon">Criar senha</button><button type="button" id="lkbio" hidden></button><button type="button" id="lkchg" hidden>Trocar senha</button><button type="button" id="lkoff" hidden>Desativar bloqueio</button></div>
     <label class="l" id="lktl" style="max-width:22em;margin-top:12px" hidden>Pedir a senha de novo<select id="lkt"><option value="0">Sempre que sair do app</option><option value="1">Após 1 minuto fora do app</option><option value="5">Após 5 minutos fora do app</option></select></label>
     <p class="note hp">O bloqueio vale só neste aparelho e impede que alguém com o celular na mão abra o app. Ele não criptografa os dados: mantenha também o bloqueio de tela do celular.</p></section>
-  <p class="note" id="appv" style="margin-top:24px">Versão 33</p>
+  <p class="note" id="appv" style="margin-top:24px">Versão 34</p>
 </div>
 
 </main>
@@ -848,7 +848,7 @@ async function colRead(w,bmp,WB){{const d=deskew(bmp,WB);if(d){bmp=d.bmp;WB=d.WB
   return{...r,foot:F.join('\n')}}
 async function ocrReceipts(file,prog){OCRALL='';OCRDT=null;await loadScript('lib/ocr/tesseract.min.js');let bmp=await createImageBitmap(file),regs,full,whole,goodW=0;
   {const b=textBox(bmp);if(b){const c=document.createElement('canvas');c.width=60;c.height=90;const x=c.getContext('2d');x.drawImage(bmp,b.x,b.y,b.w,b.h,0,0,60,90);const d=x.getImageData(0,0,60,90).data,L=[];for(let i=0;i<d.length;i+=4)L.push(.299*d[i]+.587*d[i+1]+.114*d[i+2]);const v=L.sort((a,b)=>a-b)[Math.floor(L.length*.75)];if(v>25&&v<135){const e=document.createElement('canvas');e.width=bmp.width;e.height=bmp.height;const y=e.getContext('2d');y.filter='brightness('+(175/v).toFixed(2)+')';y.drawImage(bmp,0,0);bmp=e}}}
-  const seg=()=>{regs=segPaper(bmp);full={x:0,y:0,w:bmp.width,h:bmp.height};whole=!regs.length||(regs.length===1&&regs[0].w*regs[0].h>bmp.width*bmp.height*0.85);if(whole)regs=[full]};seg();
+  const seg=()=>{regs=segPaper(bmp);{const m=Math.max(0,...regs.map(r=>r.w*r.h));regs=regs.filter(r=>r.w*r.h>m*.08)}full={x:0,y:0,w:bmp.width,h:bmp.height};whole=!regs.length||(regs.length===1&&regs[0].w*regs[0].h>bmp.width*bmp.height*0.85);if(whole)regs=[full]};seg();
   let cur0=0,nreg=regs.length;const w=await Tesseract.createWorker('por',1,{workerPath:absU('lib/ocr/worker.min.js'),corePath:absU('lib/ocr/'),langPath:absU('lib/ocr/'),gzip:true,logger:m=>{if(m.status==='recognizing text')prog(m.progress,cur0,nreg)}});
   const read=async(r,psm,fl)=>{await w.setParameters({tessedit_pageseg_mode:psm});
       const k=Math.min(3,Math.max(1,1100/r.w),1800/Math.max(r.w,r.h)*(r.h>r.w*2.5?2:1)),kk=fl?Math.min(2.5,Math.max(1,1300/r.w),4200/r.h):k,c=document.createElement('canvas');c.width=Math.round(r.w*kk);c.height=Math.round(r.h*kk);const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(bmp,r.x,r.y,r.w,r.h,0,0,c.width,c.height);
@@ -1029,14 +1029,19 @@ async function camOpen(){const md=navigator.mediaDevices;if(!md||!md.getUserMedi
   const tr=st.getVideoTracks()[0],cp=tr.getCapabilities?tr.getCapabilities():{};$('camtorch').hidden=!cp.torch;CAM.tr=tr;CAM.torch=false;
   try{if(cp.focusMode&&cp.focusMode.includes('continuous'))tr.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
   $('camdlg').showModal();try{await v.play()}catch(e){}camScan()}
-const CAMTX={vazio:'Coloque a nota dentro da moldura',longe:'Chegue mais perto',perto:'Afaste um pouco: a nota precisa caber inteira',centro:'Centralize a nota na moldura',ok:'✓ Boa! Pode tirar a foto'};
+const CAMTX={vazio:'Coloque a nota dentro da moldura',longe:'Chegue mais perto',perto:'Afaste um pouco: a nota precisa caber inteira',centro:'A nota está cortada: afaste ou centralize',ok:'✓ Boa! Pode tirar a foto',livre:'Se a nota aparece inteira, pode tirar a foto'};
 function camSay(f){$('camt').textContent=CAMTX[f];$('camdlg').firstElementChild.classList.toggle('ok',f==='ok');if(f==='ok'&&navigator.vibrate)navigator.vibrate(40)}
 /* parte do vídeo que aparece na tela (o resto fica cortado nas bordas) */
 function camVis(v){const b=v.getBoundingClientRect(),k=Math.max(b.width/v.videoWidth,b.height/v.videoHeight),w=b.width/k,h=b.height/k;return{x:(v.videoWidth-w)/2,y:(v.videoHeight-h)/2,w,h,k,b}}
-/* compara o bloco de texto com a moldura: diz se falta chegar perto, afastar ou centralizar */
-function camFit(v){const r=camVis(v),c=CAM.fc||(CAM.fc=document.createElement('canvas'));c.width=720;c.height=Math.round(720*r.h/r.w);c.getContext('2d').drawImage(v,r.x,r.y,r.w,r.h,0,0,c.width,c.height);const t=textBox(c);if(!t)return'vazio';
-  const q=document.querySelector('.camf').getBoundingClientRect(),z=c.width/r.b.width,fx=(q.left-r.b.left)*z,fy=(q.top-r.b.top)*z,fw=q.width*z,fh=q.height*z,m=c.width*.03,cut=t.y<=m&&t.y+t.h>=c.height-m||t.x<=m&&t.x+t.w>=c.width-m;
-  if(cut||t.w>fw*1.05||t.h>fh*1.08)return'perto';const s=Math.max(t.w/fw,t.h/fh);if(s<.72)return'longe';if(t.x<fx-m||t.y<fy-m*2||t.x+t.w>fx+fw+m||t.y+t.h>fy+fh+m*2)return'centro';return'ok'}
+/* acha a nota na tela: primeiro o papel claro; se ele se confunde com o fundo, o bloco de letras. Devolve a caixa de 0 a 1 */
+function camBox(c){const W=c.width,H=c.height,d=c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,W,H).data,L=[];for(let i=0;i<d.length;i+=388)L.push((d[i]+d[i+1]+d[i+2])/3);const top=L.sort((a,b)=>a-b)[Math.floor(L.length*.93)];let e=c;
+  if(top>40&&top<195){e=document.createElement('canvas');e.width=W;e.height=H;const y=e.getContext('2d');y.filter='brightness('+(215/top).toFixed(2)+')';y.drawImage(c,0,0)}
+  const N=t=>({x:t.x/W,y:t.y/H,w:t.w/W,h:t.h/H}),all=t=>t.w>.93&&t.h>.9,P=segPaper(e).map(N).sort((a,b)=>b.w*b.h-a.w*a.h)[0];if(P&&P.w*P.h>.04&&!all(P))return P;
+  const t=textBox(c),T=t&&N(t);return T?all(T)?{...T,vago:1}:T:null}
+/* compara a nota com a moldura: diz se falta chegar perto ou afastar, ou se ela está cortada */
+function camFit(v){const r=camVis(v),c=CAM.fc||(CAM.fc=document.createElement('canvas'));c.width=720;c.height=Math.round(720*r.h/r.w);c.getContext('2d',{willReadFrequently:true}).drawImage(v,r.x,r.y,r.w,r.h,0,0,c.width,c.height);const t=camBox(c);if(!t)return'vazio';if(t.vago)return'livre';
+  const q=document.querySelector('.camf').getBoundingClientRect(),fw=q.width/r.b.width,fh=q.height/r.b.height,s=Math.max(t.w/fw,t.h/fh),L=t.x<.012,R=t.x+t.w>.988,U=t.y<.008,D=t.y+t.h>.992;
+  if(L&&R||U&&D||s>1.2)return'perto';if(L||R||U||D)return'centro';return s<.62?'longe':'ok'}
 /* a foto pega mais do que a tela mostra: fica só com a parte que a pessoa viu, com folga */
 async function camCrop(blob,v){try{const r=camVis(v),b=await createImageBitmap(blob),W=b.width,H=b.height;if((W>H)!==(v.videoWidth>v.videoHeight))return blob;const s=Math.min(W/v.videoWidth,H/v.videoHeight),w=Math.min(W,r.w*s+W*.12),h=Math.min(H,r.h*s+H*.12);if(w*h>W*H*.85)return blob;
   const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);c.getContext('2d').drawImage(b,(W-w)/2,(H-h)/2,w,h,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(x=>ok(x||blob),'image/jpeg',.95))}catch(e){return blob}}
@@ -1044,7 +1049,7 @@ async function camScan(){if(!CAM||!CAM.on)return;const v=$('camv');
   if(v.videoWidth&&!CAM.qr){try{let r=null;if('BarcodeDetector' in window){const d=CAM.bd||(CAM.bd=new BarcodeDetector({formats:['qr_code']})),x=await d.detect(v);r=x[0]&&x[0].rawValue}
       else{await loadScript('lib/jsQR.js');CAM.n=(CAM.n||0)+1;const k=Math.min(1,(CAM.n%2?1400:900)/Math.max(v.videoWidth,v.videoHeight)),c=CAM.c||(CAM.c=document.createElement('canvas'));c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(v,0,0,c.width,c.height);const q=window.jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'dontInvert'});r=q&&q.data}
       if(r&&CAM&&parseQR(r)){CAM.qr=r;$('camqr').hidden=false}}catch(e){}}
-  if(CAM&&CAM.on&&v.videoWidth){try{const f=camFit(v);if(f===CAM.f1&&f!==CAM.f)camSay(CAM.f=f);CAM.f1=f}catch(e){}}
+  if(CAM&&CAM.on&&v.videoWidth){try{const f=camFit(v),Q=CAM.fq=(CAM.fq||[]).concat(f).slice(-3);/* muda quando duas das três últimas leituras concordam */if(f!==CAM.f&&Q.filter(x=>x===f).length>1)camSay(CAM.f=f)}catch(e){}}
   if(CAM&&CAM.on)CAM.t=setTimeout(camScan,350)}
 function camStop(){if(!CAM)return;CAM.on=false;clearTimeout(CAM.t);CAM.st.getTracks().forEach(t=>t.stop());$('camv').srcObject=null;if($('camdlg').open)$('camdlg').close()}
 async function camShot(){if(!CAM)return;$('camgo').disabled=true;$('camt').textContent='Capturando…';const v=$('camv'),qr=CAM.qr;let blob=null;
@@ -1070,6 +1075,8 @@ async function readReceipt(file,qrHint){const vr=vRd,tk=rcTk={},gone=()=>rcTk!==
   if(!q&&texts.length===1){const c=chaveIn(OCRALL||texts[0]);if(c)q=parseQR('?p='+c)}
   let rs=texts.map(parseReceipt).filter(r=>r.total||r.last4||r.auth||r.cnpj||r.name);
   if(texts.length===1&&rs.length===1&&OCRDT&&rs[0].date)rs[0].date=OCRDT;
+  /* foto quase ilegível: não inventa nome de loja */
+  for(const r of rs)if(OCRW<12&&!r.total&&!r.cnpj)r.name='';
   if(rs.length>1){const seen=new Set();rs=rs.filter(r=>{const k=r.auth||(r.total+'|'+r.time+'|'+r.last4);if(seen.has(k))return false;seen.add(k);return true})}
   {const nf=rs.filter(r=>r.kind==='nfce');for(const n of nf){const pv=rs.find(r=>r.kind==='pos'&&!r.used&&r.total&&Math.abs(r.total-((q&&q.val)||n.total||0))<0.005);if(pv){pv.used=1;for(const k of ['pay','last4','brand','auth','time','n'])if(pv[k]!=null&&pv[k]!=='')n[k]=pv[k];if(!n.date)n.date=pv.date;if(!n.cnpj)n.cnpj=pv.cnpj;if(!n.name)n.name=pv.name}}rs=rs.filter(r=>!r.used)}
   if(q&&q.val&&rs.length>1){const m=rs.filter(r=>r.total&&Math.abs(r.total-q.val)<0.005);if(m.length&&m.length===rs.filter(r=>r.total).length)rs=[Object.assign({},...m.slice().reverse())]}
