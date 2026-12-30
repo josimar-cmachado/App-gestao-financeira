@@ -76,6 +76,8 @@ Em **Mais → Veículos**, registre abastecimentos, serviços, despesas e receit
 
 Os **lembretes de manutenção** valem por quilometragem, por tempo (o que vier primeiro) ou por data de vencimento, como seguro e IPVA. A data prevista por km é uma estimativa pelo ritmo dos registros. Ao registrar o serviço com o mesmo nome, a contagem recomeça sozinha. Eles aparecem no Início e, com os avisos ligados, também como notificação.
 
+No abastecimento, **Cupom do posto** preenche data, valor, litros, preço, combustível e posto; falta só a quilometragem. A calculadora **Etanol ou gasolina?** usa a regra dos 70% ou, com histórico suficiente, o consumo do próprio veículo.
+
 Para trazer o histórico do **Carango**, exporte a planilha `.xlsx` e escolha em **Importar do Carango**. O arquivo é lido no aparelho. Registros já importados não se repetem; rotas não são importadas.
 
 ## Lançar rápido
