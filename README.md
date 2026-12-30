@@ -78,6 +78,8 @@ Os **lembretes de manutenção** valem por quilometragem, por tempo (o que vier 
 
 No abastecimento, **Cupom do posto** preenche data, valor, litros, preço, combustível e posto; falta só a quilometragem. A calculadora **Etanol ou gasolina?** usa a regra dos 70% ou, com histórico suficiente, o consumo do próprio veículo.
 
+Em **Quanto vale**, o app busca o preço na tabela FIPE (API gratuita da [Parallelum](https://github.com/deividfortuna/fipe)) e soma o veículo ao Patrimônio. O valor é atualizado uma vez por mês, a menos que você o altere à mão.
+
 Para trazer o histórico do **Carango**, exporte a planilha `.xlsx` e escolha em **Importar do Carango**. O arquivo é lido no aparelho. Registros já importados não se repetem; rotas não são importadas.
 
 ## Lançar rápido
