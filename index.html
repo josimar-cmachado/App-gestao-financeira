@@ -154,6 +154,11 @@ body.hid main input[inputmode=decimal]:not(:focus){-webkit-text-security:disc}
 #fcall:not([hidden]){display:grid;gap:14px;padding:12px;border:1px solid var(--line);border-radius:14px}
 #fpw{grid-column:1/-1}.chips button{min-height:44px}
 #fmore>.its,#fmore>.chk{margin-bottom:10px}#f>.l>.chips,#f>.l>.dchips{margin-top:2px}
+.lnks{display:flex;flex-wrap:wrap;gap:0 22px}
+.rsc:not([hidden]){display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:64px;padding:10px 16px;margin-bottom:22px;border-radius:16px;background:var(--mist);color:var(--ink);text-decoration:none}.rsc .e{font-size:22px;text-align:center}.rsc b{display:block}.rsc small{font-size:14px;color:var(--mut)}.rsc i{font-style:normal;font-size:22px;color:var(--mut)}
+#v-resumo{max-width:720px}.rnote{margin:0 0 18px;padding:10px 14px;border-radius:12px;background:var(--mist);font-size:15px}
+.rk3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.rk3>div{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card)}.rk3 span,.rk3 small{display:block;font-size:14px;color:var(--mut)}.rk3 b{font-size:19px}.rk3 small.ok,.rl .ok{color:var(--gd)}.rk3 small.neg{color:var(--red)}
+.rl{list-style:none;margin:0;padding:0}.rl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.rl b{display:block;font-weight:500}.rl small{display:block;color:var(--mut);font-size:14px}.rl span{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.rl+.ins{margin-top:14px}
 .bot{display:contents}.bot a{display:none}
 .fab{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;padding:0;font-size:32px;line-height:1;background:var(--g);border:0;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.22);z-index:4}
 dialog#sheet,dialog#catdlg{border:0;padding:0;width:min(560px,100%);max-height:min(92vh,900px);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.3)}
@@ -265,10 +270,11 @@ html{scroll-padding:76px 0 96px}
 <!-- VISÃO GERAL -->
 <div class="view" id="v-visao">
   <section class="start" id="start" hidden></section>
+  <a class="rsc" id="rsc" href="#resumo" hidden></a>
   <div class="hm">
     <section class="ha" id="due" hidden></section>
     <section class="hb fcst" id="fcst" hidden></section>
-    <section class="hc" id="catbox"><h2>Maiores gastos</h2><ul class="bars" id="cats"></ul><button type="button" class="lnk" id="catm" hidden></button></section>
+    <section class="hc" id="catbox"><h2>Maiores gastos</h2><ul class="bars" id="cats"></ul><div class="lnks"><button type="button" class="lnk" id="catm" hidden></button><a class="lnk" href="#resumo">Ver resumo do mês</a></div></section>
     <section class="hd"><h2>Dicas para o seu mês</h2><ul class="ins" id="ins"></ul><button type="button" class="lnk" id="insm" hidden></button>
       <div class="ai" id="aibox" hidden><h3>Análise do Claude</h3><p class="note">Envia ao Claude um resumo dos seus números (sem descrições dos lançamentos) e pede um plano prático.</p><div class="btns"><button class="pri" id="aibtn">Analisar minhas finanças</button></div><div id="aiout"></div></div></section>
   </div>
@@ -463,10 +469,13 @@ html{scroll-padding:76px 0 96px}
     </div>
   </div>
 </div>
+<!-- RESUMO DO MÊS -->
+<div class="view" id="v-resumo" hidden></div>
+
 <!-- MAIS -->
 <div class="view" id="v-mais" hidden>
   <section><h2>Planejar</h2><ul class="mn"><li><a href="#fixas"><span class="e" aria-hidden="true">📅</span><span><b>Contas fixas</b><small id="mfx">O que se repete todo mês</small></span><i aria-hidden="true">›</i></a></li><li><a href="#orcamento"><span class="e" aria-hidden="true">✉️</span><span><b>Orçamento</b><small>Quanto gastar em cada categoria</small></span><i aria-hidden="true">›</i></a></li><li><a href="#investir"><span class="e" aria-hidden="true">🌱</span><span><b>Economizar e investir</b><small>Metas, reserva e simulador</small></span><i aria-hidden="true">›</i></a></li></ul></section>
-  <section><h2>Acompanhar</h2><ul class="mn"><li><a href="#patrimonio"><span class="e" aria-hidden="true">🏦</span><span><b>Patrimônio</b><small>Contas, transferências, bens e dívidas</small></span><i aria-hidden="true">›</i></a></li><li><a href="#renda"><span class="e" aria-hidden="true">💼</span><span><b>Salário e benefícios</b><small>Holerite, 13º, férias e vale</small></span><i aria-hidden="true">›</i></a></li><li><a href="#relatorios"><span class="e" aria-hidden="true">📊</span><span><b>Relatórios</b><small>Ano, preços dos produtos e Imposto de Renda</small></span><i aria-hidden="true">›</i></a></li></ul></section>
+  <section><h2>Acompanhar</h2><ul class="mn"><li><a href="#resumo"><span class="e" aria-hidden="true">📋</span><span><b>Resumo do mês</b><small>O que subiu, o que caiu e onde economizar</small></span><i aria-hidden="true">›</i></a></li><li><a href="#patrimonio"><span class="e" aria-hidden="true">🏦</span><span><b>Patrimônio</b><small>Contas, transferências, bens e dívidas</small></span><i aria-hidden="true">›</i></a></li><li><a href="#renda"><span class="e" aria-hidden="true">💼</span><span><b>Salário e benefícios</b><small>Holerite, 13º, férias e vale</small></span><i aria-hidden="true">›</i></a></li><li><a href="#relatorios"><span class="e" aria-hidden="true">📊</span><span><b>Relatórios</b><small>Ano, preços dos produtos e Imposto de Renda</small></span><i aria-hidden="true">›</i></a></li></ul></section>
   <section><h2>App</h2><ul class="mn"><li><a href="#ajustes"><span class="e" aria-hidden="true">⚙️</span><span><b>Ajustes</b><small>Avisos, backup e senha</small></span><i aria-hidden="true">›</i></a></li></ul></section>
 </div>
 
@@ -829,8 +838,8 @@ function pickCat(ty,cb){pickTy=ty;pickCB=cb;$('cdq').value='';$('cdl').innerHTML
 const clab=(c,s)=>s?c+' › '+s:c,tlab=t=>clab(t.c,t.s);
 const splitCat=v=>{const i=String(v||'').indexOf('|');return i<0?[v||'','']:[v.slice(0,i),v.slice(i+1)]};
 const catSelect=ty=>(ty==='in'?IN:OUT).map(g=>`<optgroup label="${esc(g)}"><option value="${esc(g)}|">${esc(g)} (geral)</option>${subsOf(g,ty).map(x=>`<option value="${esc(g+'|'+x)}">${esc(x)}</option>`).join('')}</optgroup>`).join('');
-const VIEWS=['visao','lancamentos','fixas','cartoes','orcamento','patrimonio','relatorios','renda','investir','mais','ajustes'];
-const VT={visao:'Início',lancamentos:'Lançamentos',fixas:'Contas fixas',cartoes:'Cartões',orcamento:'Orçamento',patrimonio:'Patrimônio',relatorios:'Relatórios',renda:'Salário e benefícios',investir:'Economizar e investir',mais:'Mais',ajustes:'Ajustes'},MAIN=['visao','lancamentos','cartoes','mais'],NOMON=['mais','ajustes','patrimonio'];
+const VIEWS=['visao','lancamentos','fixas','cartoes','orcamento','patrimonio','relatorios','renda','investir','resumo','mais','ajustes'];
+const VT={visao:'Início',lancamentos:'Lançamentos',fixas:'Contas fixas',cartoes:'Cartões',orcamento:'Orçamento',patrimonio:'Patrimônio',relatorios:'Relatórios',renda:'Salário e benefícios',investir:'Economizar e investir',resumo:'Resumo do mês',mais:'Mais',ajustes:'Ajustes'},MAIN=['visao','lancamentos','cartoes','mais'],NOMON=['mais','ajustes','patrimonio'];
 const COLS=['tx','cards','goals','fixed','accts','assets','debts','rules','nw'];
 const AK={corrente:'Conta corrente',poupanca:'Poupança ou reserva',carteira:'Carteira',invest:'Investimento'};
 const SK={reserva:'Reserva de emergência',invest:'Investimento',bem:'Bem',outro:'Outro'};
@@ -1145,7 +1154,7 @@ function render(){
   {const td=today(),n=occ(NOW).filter(o=>!o.paid&&o.f.type==='out'&&o.date<td).length;$('mdot').hidden=!n;$('mfx').textContent=n?n+(n>1?' contas atrasadas':' conta atrasada'):'O que se repete todo mês';$('mfx').className=n?'late':''}
   $('bal').textContent=brl(d.bal);$('inc').textContent=brl(d.inc);$('exp').textContent=brl(d.exp);$('inv').textContent=brl(d.inv);
   payOpts();
-  ({visao:rVisao,lancamentos:renderTx,fixas:renderFixed,cartoes:renderCards,orcamento:renderBud,patrimonio:renderWorth,relatorios:renderReport,renda:renderRenda,investir:renderInvest,mais(){},ajustes(){bkInfo();avInfo();avCal();lkInfo();gdInfo()}})[view]();
+  ({visao:rVisao,lancamentos:renderTx,fixas:renderFixed,cartoes:renderCards,orcamento:renderBud,patrimonio:renderWorth,relatorios:renderReport,renda:renderRenda,investir:renderInvest,resumo:renderResumo,mais(){},ajustes(){bkInfo();avInfo();avCal();lkInfo();gdInfo()}})[view]();
   fillProf();
   if(ready&&!autoBusy)setTimeout(autoRun);
   avSync();
@@ -1170,6 +1179,48 @@ function renderFcst(){const el=$('fcst'),F=cur===NOW&&(Object.keys(S.tx).length|
   ${F.low.v<0&&(F.low.date!==F.date||!neg)?`<p class="neg">Atenção: o saldo pode chegar a ${esc(brl(F.low.v))} em ${esc(fdate(F.low.date).slice(0,5))}.</p>`:''}
   <p>${!neg&&F.low.v<0?'O mês fecha no positivo, mas até lá falta dinheiro para cobrir as contas nas datas. Veja se dá para adiar um pagamento ou transferir da poupança.':neg?`Faltam ${esc(brl(-F.end))} para cobrir o que já está previsto.`:`Dá para gastar até <b>${esc(brl(Math.floor(Math.max(0,Math.min(F.end,F.low.v))/F.days*100)/100))} por dia</b> até o fim do mês sem ficar no vermelho.`}</p>
   <details><summary>Como é calculado</summary><p class="note">Soma conta corrente e carteira. Considera só o que está cadastrado: contas fixas ainda não marcadas como pagas, faturas e lançamentos com data futura. Compras do dia a dia ainda não entram.${F.late.length?' Contas atrasadas entram como se fossem pagas hoje: se já pagou ('+esc(F.late.map(e=>e.d).join(', '))+'), toque em Paguei.':''}</p></details>`}
+/* ---------- resumo do mês ---------- */
+const RCUT=20;
+function resumo(m){const d=md(m),pm=addM(m,-1),p=md(pm),has=x=>x.inc>0||x.exp>0,td=today(),open=m>=NOW,left=m===NOW?dim(m)-+td.slice(8):0,partial=open&&(m>NOW||left>2);
+  /* variação por categoria, com a subcategoria que mais pesou */
+  const diff=[...new Set([...Object.keys(d.cat),...Object.keys(p.cat)])].map(c=>{const a=d.cat[c]||0,b=p.cat[c]||0,g=a-b;
+    const ks=[...new Set([...Object.keys(d.sub),...Object.keys(p.sub)])].filter(k=>k.startsWith(c+'|')&&k.length>c.length+1).map(k=>[k.slice(c.length+1),(d.sub[k]||0)-(p.sub[k]||0)]).filter(x=>x[1]*g>0&&Math.abs(x[1])>=Math.abs(g)*.3).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]));return{c,a,b,g,why:ks[0]}}).filter(x=>Math.abs(x.g)>=RCUT);
+  const up=diff.filter(x=>x.g>0).sort((x,y)=>y.g-x.g).slice(0,5),down=diff.filter(x=>x.g<0).sort((x,y)=>x.g-y.g).slice(0,5);
+  /* maiores compras: à vista na data e cartão pela parcela da fatura do mês */
+  const L=[...Object.values(S.tx).filter(t=>t.type==='out'&&!t.card&&t.c!==INVG&&t.date.slice(0,7)===m).map(t=>({t,v:mine(t)})),...PARC.filter(x=>x.m===m&&x.t.c!==INVG).map(x=>({t:x.t,v:x.v*(x.t.v?mine(x.t)/x.t.v:1),i:x.i,n:x.n}))];
+  const big=L.filter(x=>x.v>0).sort((x,y)=>y.v-x.v).slice(0,5);
+  /* onde economizar: só entra na soma o que é escolha acima da média ou custo evitável */
+  const save=[],info=[],pv=[1,2,3].map(i=>md(addM(m,-i))).filter(has),FEE=['Juros / IOF','Tarifas bancárias','Multas'];
+  for(const[k,v]of Object.entries(d.sub)){const i=k.indexOf('|'),c=k.slice(0,i),x=k.slice(i+1);if(FEE.includes(x)){if(v>=1)save.push({t:x,v,why:x==='Multas'?'Custo que dá para evitar.':'Veja se o banco isenta ou troque por conta sem tarifa; evite rotativo e atraso.'});continue}
+    if(isNeed({c,s:x})||!pv.length)continue;const avg=pv.reduce((s,q)=>s+(q.sub[k]||0),0)/pv.length;if(avg>0&&v-avg>=RCUT&&v>avg*1.2)save.push({t:x||c,v:v-avg,why:`Foram ${brl(v)}; sua média ${pv.length>1?`dos ${pv.length} meses anteriores`:'do mês anterior'} é ${brl(avg)}.`})}
+  save.sort((x,y)=>y.v-x.v);
+  const as=d.sub['Lazer|Assinaturas e streaming'];if(as)info.push(`Assinaturas: ${brl(as)} no mês, ${brl(as*12)} em um ano. Vale cancelar as que você não usa.`);
+  const sm=L.filter(x=>!x.t.fx&&(x.n||1)===1&&x.v>0&&x.v<=30);if(sm.length>=8)info.push(`${sm.length} compras de até R$ 30 somaram ${brl(sm.reduce((s,x)=>s+x.v,0))}.`);
+  {let tot=0,ex=null;const z=addDays(m+'-01',-90);for(const g of prices())for(const x of g.h)if(x.date.slice(0,7)===m){const ch=g.h.filter(y=>y.date>=z&&y.date.slice(0,7)<=m&&y.st!==x.st&&y.p<x.p-.01).sort((a,b)=>a.p-b.p)[0];if(ch){const e=(x.p-ch.p)*(x.q||1);tot+=e;if(!ex||e>ex.e)ex={e,n:x.n,st:ch.st}}}
+    if(tot>=1)info.push(`Produtos que você achou mais baratos em outra loja: diferença de ${brl(tot)}. Exemplo: ${ex.n} em ${ex.st}.`)}
+  /* o que o mês seguinte já traz */
+  const nx=addM(m,1),fx=occ(nx).filter(o=>o.f.type==='out'&&!payParse(o.f.pay).card).reduce((s,o)=>s+(o.t?mine(o.t):+o.f.v),0),ct=PARC.filter(x=>x.m===nx).reduce((s,x)=>s+x.v,0);
+  return{m,pm,d,p,has:has(d),hasP:has(p),open,left,partial,up,down,big,save,info,nx,fx,ct}}
+function renderResumo(){const R=resumo(cur),{d,p}=R,el=$('v-resumo'),mn=mName(cur,{month:'long'}),pn=mName(R.pm,{month:'long'});
+  if(!R.has){el.innerHTML=`<p>Ainda não há lançamentos em ${esc(mName(cur))}.</p><p class="note">Use as setas no topo para ver outro mês.</p>`;return}
+  const delta=(a,b,good)=>{const g=a-b;return!R.hasP?'':Math.abs(g)<1?'<small>igual a '+esc(pn)+'</small>':`<small class="${R.partial?'':(g>0)===good?'ok':'neg'}">${g>0?'▲':'▼'} ${esc(brl(Math.abs(g)))} que em ${esc(pn)}</small>`.replace('que em',g>0?'a mais que em':'a menos que em')};
+  const row=(x,up)=>`<li><div><b>${esc(x.c)}</b><small>${x.b?(x.a?`de ${esc(brl(x.b))} para ${esc(brl(x.a))}`:`eram ${esc(brl(x.b))}`):'sem gasto em '+esc(pn)}${x.why?` · principalmente ${esc(x.why[0])}`:''}</small></div><span class="${up?'neg':'ok'}">${up?'+':'−'} ${esc(brl(Math.abs(x.g)))}</span></li>`;
+  const tot=R.save.reduce((s,x)=>s+x.v,0),up=R.up,down=R.partial?[]:R.down;
+  el.innerHTML=`${R.open?`<p class="rnote">${cur>NOW?'Este mês ainda não começou: os números são só do que já está lançado.':R.left?`Mês em andamento: ${R.left>1?'faltam '+R.left+' dias':'falta 1 dia'}. Os números ainda podem mudar.`:'Hoje é o último dia do mês. Os números ainda podem mudar.'}</p>`:''}
+  <section><h2>${d.inc?(d.save>=0?`Você guardou ${esc(brl(d.save))}`:`Você gastou ${esc(brl(-d.save))} a mais do que ganhou`):`Você gastou ${esc(brl(d.exp))}`}</h2>
+  <p>${d.inc?(d.save>=0?`É ${pct(d.save/d.inc)} do que entrou em ${esc(mn)}. ${d.save/d.inc>=.2?'Acima da meta de 20%.':'A meta de referência é 20%.'}`:`Os gastos passaram do que entrou em ${esc(mn)}.`):`Sem receitas lançadas em ${esc(mn)}: lance para saber quanto sobrou.`}</p>
+  <div class="rk3"><div><span>Receitas</span><b>${esc(brl(d.inc))}</b>${delta(d.inc,p.inc,true)}</div><div><span>Despesas</span><b>${esc(brl(d.exp))}</b>${delta(d.exp,p.exp,false)}</div></div></section>
+  ${R.hasP?`<section><h2>${R.partial?'Já passou de '+esc(pn):'O que subiu'}</h2>${up.length?`<ul class="rl">${up.map(x=>row(x,true)).join('')}</ul>`:`<p class="note">Nenhuma categoria ${R.partial?'passou':'subiu'} ${brlR(RCUT)} ou mais.</p>`}</section>
+  <section><h2>O que caiu</h2>${R.partial?'<p class="note">Aparece quando o mês estiver fechando, para comparar meses completos.</p>':down.length?`<ul class="rl">${down.map(x=>row(x,false)).join('')}</ul>`:`<p class="note">Nenhuma categoria caiu ${brlR(RCUT)} ou mais.</p>`}</section>`:`<section><p class="note">Sem lançamentos em ${esc(mName(R.pm))} para comparar. A partir do próximo mês, você vê aqui o que subiu e o que caiu.</p></section>`}
+  <section><h2>Onde dá para economizar</h2>${R.save.length?`<p>Até <b>${esc(brl(tot))}</b> por mês, se voltar à sua média e evitar os custos abaixo.</p><ul class="rl">${R.save.map(x=>`<li><div><b>${esc(x.t)}</b><small>${esc(x.why)}</small></div><span>${esc(brl(x.v))}</span></li>`).join('')}</ul>`:'<p class="note">Nenhum gasto por escolha ficou bem acima da sua média, e não há juros, multas nem tarifas.</p>'}${R.info.length?`<ul class="ins">${R.info.map(t=>`<li class="tip"><span>${esc(t)}</span></li>`).join('')}</ul>`:''}</section>
+  ${R.big.length?`<section><h2>Maiores gastos</h2><ul class="rl">${R.big.map(x=>`<li><div><b>${esc(x.t.d)}</b><small>${esc(clab(x.t.c,x.t.s))} · ${esc(fdate(x.t.date).slice(0,5))}${x.n>1?` · parcela ${x.i} de ${x.n}`:''}</small></div><span>${esc(brl(x.v))}</span></li>`).join('')}</ul></section>`:''}
+  ${R.fx+R.ct>0?`<section><h2>${esc(cap(mName(R.nx,{month:'long'})))} já tem ${esc(brl(R.fx+R.ct))} comprometidos</h2><p>${[R.fx?`${esc(brl(R.fx))} em contas fixas`:'',R.ct?`${esc(brl(R.ct))} em faturas de cartão`:''].filter(Boolean).join(' e ')}${d.inc?`, ${pct((R.fx+R.ct)/d.inc)} do que entrou em ${esc(mn)}`:''}.</p></section>`:''}
+  <p class="note">Compras no cartão contam no mês em que a fatura vence. As economias são estimativas a partir dos seus próprios gastos.</p>`}
+/* aviso no Início: últimos 3 dias do mês, ou a primeira semana com o mês que fechou */
+function renderRsc(){const el=$('rsc'),day=+today().slice(8),m=day<=7?addM(NOW,-1):dim(NOW)-day<3?NOW:null,d=m&&md(m);el.hidden=cur!==NOW||!d||!(d.exp>0);if(el.hidden)return;el.dataset.m=m;
+  el.innerHTML=`<span class="e" aria-hidden="true">📋</span><span><b>Resumo de ${esc(mName(m,{month:'long'}))}</b><small>${d.inc?(d.save>=0?`${m===NOW?'Até agora, você':'Você'} guardou ${esc(brl(d.save))}`:`${m===NOW?'Até agora, gastou':'Gastou'} ${esc(brl(-d.save))} a mais do que ganhou`):`Gastos de ${esc(brl(d.exp))}`}</small></span><i aria-hidden="true">›</i>`}
+$('rsc').addEventListener('click',()=>{cur=$('rsc').dataset.m});
+
 /* o que pede ação: atrasadas (inclusive do fim do mês passado) e o que vence em 7 dias */
 const homeAll={cats:false,ins:false,due:false};
 function dueList(){const td=today(),z=addDays(td,7),y=addDays(td,-15),L=[];
@@ -1198,7 +1249,7 @@ function rVisao(){renderFcst();const d=md(cur),avg=avgExp(cur),W=worth(),res=RES
   $('cats').innerHTML=cs.length?bars(cs.slice(0,cn).map(([c,v])=>{const b=S.bud[c];return[c,b?v/b*100:v/cmx*100,b&&v>b?'over':'',brl(v)+(b?' de '+brl(b):'')]})):'<li class="note">Sem despesas neste mês.</li>';
   const tp=insights(cur).filter(x=>!(x.k&&cur===NOW)),tn=tp.length-3;$('insm').hidden=tn<=0;$('insm').textContent=homeAll.ins?'Mostrar menos':`Ver mais ${tn} ${tn>1?'dicas':'dica'}`;
   $('ins').innerHTML=(homeAll.ins?tp:tp.slice(0,3)).map(x=>`<li class="${x.lvl}"><span>${esc(x.t)}</span></li>`).join('');
-  renderDue();renderStart()}
+  renderDue();renderRsc();renderStart()}
 function renderStart(){const el=$('start');const st=[
   [Object.keys(S.accts).length>0,'Cadastre sua conta e o saldo de hoje','Assim o app mostra quanto você tem de verdade.','<a href="#patrimonio">Ir para Patrimônio</a>'],
   [+S.prof.sal>0,'Informe seu salário','O app calcula o líquido com INSS e IR e lança todo mês para você.','<a href="#renda">Informar salário</a>'],
