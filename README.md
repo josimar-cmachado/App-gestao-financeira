@@ -52,9 +52,13 @@ A função só aparece quando a constante `GCLIENT`, no `index.html`, tem um ID 
 
 A permissão pedida é `drive.file`, que só alcança arquivos criados pelo próprio app.
 
+## Lançar rápido
+
+No **+**, a faixa **Repetir um recente** preenche tudo com um toque: mude o valor se precisar e salve. As categorias que você mais usa aparecem primeiro; as demais ficam em **Outras…**, com busca. Itens, etiquetas, divisão e **Repete todo mês** ficam em **Mais opções**.
+
 ## Leitura de cupom fiscal
 
-No botão **+**, toque em **📷 Fotografar cupom**: a câmera abre dentro do app, avisa quando acha o QR Code da nota e tira a foto em alta resolução. Se preferir, use **🖼️ Galeria** para escolher uma foto já tirada. A foto é lida no próprio aparelho (QR Code e OCR com Tesseract.js) e não é enviada a nenhum servidor. Só o CNPJ da loja é consultado na BrasilAPI, para obter o nome, o endereço e o ramo de atividade.
+No botão **+**, toque em **📷 Cupom**: a câmera abre dentro do app, avisa quando acha o QR Code da nota e tira a foto em alta resolução. Se preferir, use **🖼️ Galeria** para escolher uma foto já tirada. A foto é lida no próprio aparelho (QR Code e OCR com Tesseract.js) e não é enviada a nenhum servidor. Só o CNPJ da loja é consultado na BrasilAPI, para obter o nome, o endereço e o ramo de atividade.
 
 ### Itens da compra e preços
 
@@ -62,7 +66,7 @@ Do cupom fiscal o app também lê os produtos, com quantidade e valor, e confere
 
 ## Lançar por voz
 
-No **+**, toque em **🎤 Falar ou escrever uma frase** e diga, por exemplo, "gastei 45 reais na farmácia no débito ontem". O app preenche valor, descrição, data, categoria, pagamento e parcelas para você conferir; nada é salvo sozinho. Um lançamento por frase. O reconhecimento de voz é do navegador e, no Chrome, pode enviar o áudio ao Google. Sem suporte ou sem internet, dá para escrever a frase.
+No **+**, toque em **🎤 Voz** e diga, por exemplo, "gastei 45 reais na farmácia no débito ontem". O app preenche valor, descrição, data, categoria, pagamento e parcelas para você conferir; nada é salvo sozinho. Um lançamento por frase. O reconhecimento de voz é do navegador e, no Chrome, pode enviar o áudio ao Google. Sem suporte ou sem internet, dá para escrever a frase.
 
 ## Lembretes de vencimento
 

@@ -148,6 +148,12 @@ ul{list-style:none;margin:0;padding:0}
 .band .w>div:first-child{position:relative}.eye{position:absolute;right:0;top:0;width:48px;height:48px;padding:0;display:grid;place-items:center;background:rgba(0,0,0,.16);border:0;border-radius:50%;color:#fff}.eye svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:900px){.eye{right:auto;left:112px;top:-12px;width:38px;height:38px}}
 body.hid main input[inputmode=decimal]:not(:focus){-webkit-text-security:disc}
+.hq{display:flex;align-items:center;gap:2px;margin-bottom:6px;min-height:44px}.hq h2{margin:0}.q{width:44px;height:44px;min-height:0;padding:0;border:0;background:none;flex:none;display:grid;place-items:center;font-size:0}.q::before{content:"?";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--mut);color:var(--mut);font-size:14px;font-weight:600}.q[aria-expanded=true]::before{background:var(--mut);color:var(--bg)}.hp{margin:0 0 12px}.hlp summary{font-size:14px;min-height:44px}.hlp .note{margin-top:0}
+#rcl{grid-template-columns:repeat(3,minmax(0,1fr))}#rcl .rcbtn{padding:0 6px;font-weight:600}#rcl #vzb{width:auto}#f .shb{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}#f .shb button{min-height:52px}#fs:has(+[hidden]){grid-column:1/-1}
+.rps{min-width:0}#rpt{min-width:0}#f .rps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px;scroll-padding:18px}.rps::-webkit-scrollbar{display:none}.rps button{flex:none;white-space:nowrap}.rps small{color:var(--mut);font-size:13px}
+#fcall:not([hidden]){display:grid;gap:14px;padding:12px;border:1px solid var(--line);border-radius:14px}
+#fpw{grid-column:1/-1}.chips button{min-height:44px}
+#fmore>.its,#fmore>.chk{margin-bottom:10px}#f>.l>.chips,#f>.l>.dchips{margin-top:2px}
 .bot{display:contents}.bot a{display:none}
 .fab{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;padding:0;font-size:32px;line-height:1;background:var(--g);border:0;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.22);z-index:4}
 dialog#sheet,dialog#catdlg{border:0;padding:0;width:min(560px,100%);max-height:min(92vh,900px);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.3)}
@@ -270,7 +276,7 @@ html{scroll-padding:76px 0 96px}
     <div class="kpis" id="kpis"></div>
     <div class="g2e">
       <section><h2>Receitas e despesas nos últimos 6 meses</h2><div class="leg"><span><i></i>Receitas</span><span><i class="o"></i>Despesas</span></div><ul class="trend" id="trend"></ul></section>
-      <section style="margin-top:0"><h2>Regra 50/30/20</h2><p class="note">Referência: até 50% da renda em necessidades, até 30% em desejos e pelo menos 20% guardados ou investidos.</p><ul class="bars" id="r503"></ul></section>
+      <section style="margin-top:0"><h2>Regra 50/30/20</h2><p class="note hp">Referência: até 50% da renda em necessidades, até 30% em desejos e pelo menos 20% guardados ou investidos.</p><ul class="bars" id="r503"></ul></section>
     </div>
   </details>
 </div>
@@ -286,7 +292,7 @@ html{scroll-padding:76px 0 96px}
     </div>
     <div id="iprev"></div>
   </details>
-  <p class="note">Compras no cartão entram nas despesas no mês do vencimento da fatura. Não lance o pagamento da fatura, para não contar duas vezes. A categoria Investimento conta como dinheiro guardado. Busque também por etiqueta.</p>
+  <details class="hlp"><summary>Como os lançamentos são contados</summary><p class="note">Compras no cartão entram nas despesas no mês do vencimento da fatura. Não lance o pagamento da fatura, para não contar duas vezes. A categoria Investimento conta como dinheiro guardado. Busque também por etiqueta.</p></details>
   <div class="tools"><input id="q" type="search" placeholder="Buscar descrição, produto, categoria ou etiqueta" aria-label="Buscar"><select id="qc" aria-label="Filtrar categoria"></select><select id="qa" aria-label="Filtrar conta"></select></div>
   <ul class="tx" id="list"></ul>
 </div>
@@ -330,7 +336,7 @@ html{scroll-padding:76px 0 96px}
 <!-- ORÇAMENTO -->
 <div class="view" id="v-orcamento" hidden>
   <h2>Orçamento por envelopes</h2>
-  <p class="note">Distribua a renda do mês entre as categorias até sobrar zero para distribuir. Cada categoria vira um envelope: o disponível mostra quanto ainda pode gastar.</p>
+  <p class="note hp">Distribua a renda do mês entre as categorias até sobrar zero para distribuir. Cada categoria vira um envelope: o disponível mostra quanto ainda pode gastar.</p>
   <div class="sum" id="osum"></div>
   <div class="btns" style="margin-bottom:14px"><button id="osug">Sugerir pela média dos últimos 3 meses</button><label class="chk"><input type="checkbox" data-p="roll"> Sobra do mês anterior passa para o envelope</label></div>
   <div class="scroll"><table class="calc ot" id="otab"></table></div>
@@ -341,7 +347,7 @@ html{scroll-padding:76px 0 96px}
   <div class="kpis" id="pk"></div>
   <div class="g2e">
     <div>
-      <section><h2>Evolução do patrimônio líquido</h2><div id="nwc"></div><p class="note">O app guarda o valor de cada mês quando você abre o app.</p></section>
+      <section><h2>Evolução do patrimônio líquido</h2><div id="nwc"></div><p class="note hp">O app guarda o valor de cada mês quando você abre o app.</p></section>
       <section><h2>Contas</h2><ul class="tx" id="alist"></ul>
         <form class="row f2" id="af" autocomplete="off" style="margin-top:12px">
           <label class="l">Nome<input id="an" required placeholder="Ex.: Conta corrente"></label>
@@ -356,7 +362,7 @@ html{scroll-padding:76px 0 96px}
           <label class="l">De<select id="tfr"></select></label><label class="l">Para<select id="tto"></select></label>
           <label class="l">Valor<span class="money"><input id="tv" inputmode="decimal" required></span></label><label class="l">Data<input id="tdt" type="date" required></label>
           <button class="pri">Transferir</button>
-        </form><p class="note">Transferências não contam como receita nem despesa.</p></section>
+        </form><p class="note hp">Transferências não contam como receita nem despesa.</p></section>
     </div>
     <div>
       <section><h2>Bens e investimentos</h2><ul class="tx" id="slist"></ul>
@@ -391,7 +397,7 @@ html{scroll-padding:76px 0 96px}
   <div class="kpis" id="rk"></div>
   <section><h2>Categorias mês a mês</h2><div class="scroll"><table class="calc grid" id="rtab"></table></div></section>
   <div class="g2e" style="margin-top:30px"><section><h2>Comparado ao ano anterior</h2><ul class="bars" id="ryoy"></ul></section><section style="margin-top:0"><h2>Etiquetas no ano</h2><ul class="bars" id="rtags"></ul></section></div>
-  <section id="prbox" hidden><h2>Preços dos produtos</h2><p class="note">Vem dos itens dos cupons que você salvou. Compare onde está mais barato e o que subiu. Toque em um produto para ver o histórico.</p><input id="prq" type="search" placeholder="Buscar produto" aria-label="Buscar produto"><ul class="pr" id="prl"></ul></section>
+  <section id="prbox" hidden><h2>Preços dos produtos</h2><p class="note hp">Vem dos itens dos cupons que você salvou. Compare onde está mais barato e o que subiu. Toque em um produto para ver o histórico.</p><input id="prq" type="search" placeholder="Buscar produto" aria-label="Buscar produto"><ul class="pr" id="prl"></ul></section>
   <section><h2>Para a declaração do Imposto de Renda</h2><table class="calc" id="rir"></table><p class="note">Números para conferência. Na declaração, use os informes de rendimentos do empregador e dos bancos. Saúde é dedutível sem limite (consultas, exames, plano; farmácia e academia não); educação tem limite de R$ 3.561,50 por pessoa.</p></section>
 </div>
 
@@ -408,7 +414,7 @@ html{scroll-padding:76px 0 96px}
         <label class="chk" style="grid-column:1/-1"><input type="checkbox" data-p="vt"> Uso vale-transporte (desconto de 6%)</label>
       </div>
       <h2>Benefícios</h2>
-      <p class="note">Vale-refeição e alimentação contam na renda e no orçamento de comida. Benefícios não monetários, como plano de saúde, aparecem só no pacote total.</p>
+      <p class="note hp">Vale-refeição e alimentação contam na renda e no orçamento de comida. Benefícios não monetários, como plano de saúde, aparecem só no pacote total.</p>
       <div id="bens"></div>
       <div class="btns"><button type="button" id="addben">Adicionar benefício</button></div>
     </div>
@@ -471,12 +477,12 @@ html{scroll-padding:76px 0 96px}
     <div id="avcfg" hidden><label class="l" style="max-width:16em">Avisar<select id="avd"><option value="0">só no dia</option><option value="1">1 dia antes e no dia</option><option value="3">3 dias antes e no dia</option><option value="5">5 dias antes e no dia</option></select></label><label class="chk"><input type="checkbox" id="avv"> Mostrar o valor no aviso (aparece na tela bloqueada)</label></div>
     <details><summary>Colocar na Agenda do Google</summary><p class="note">Mais garantido para não perder o dia: cria um compromisso mensal às 9h. Toque em cada conta e depois em Salvar. O nome da conta vai para a sua agenda; o valor, não. Se mudar o dia ou excluir a conta aqui, ajuste também na agenda.</p><ul class="tx" id="avcal"></ul></details>
   </section>
-  <section><h2>Backup dos seus dados</h2><p class="note">Guarde uma cópia de tudo (lançamentos, contas, cartões, metas e configurações) num arquivo. Use para trocar de navegador ou de aparelho, ou para restaurar se algo se perder.</p>
+  <section><h2>Backup dos seus dados</h2><p class="note hp">Guarde uma cópia de tudo (lançamentos, contas, cartões, metas e configurações) num arquivo. Use para trocar de navegador ou de aparelho, ou para restaurar se algo se perder.</p>
     <div class="btns"><button class="pri" id="bkdrv" hidden>Salvar backup no Google Drive</button><button id="bkout">Baixar backup</button><label class="l" style="min-width:16em">Restaurar de um backup<input type="file" id="bkin" accept=".json,application/json"></label></div><div class="gd" id="gdbox" hidden><h3>Backup automático no Google Drive</h3><p id="gdst" role="status"></p><div class="btns"><button type="button" class="pri" id="gdon">Conectar ao Google Drive</button><button type="button" id="gdnow">Fazer backup agora</button><button type="button" id="gdls">Restaurar do Drive</button><button type="button" id="gdoff">Desconectar</button></div><ul class="bill" id="gdlist"></ul><p class="note">O app cria a pasta "Minhas finanças" no seu Drive e guarda uma cópia por dia, até 30 deste aparelho; as mais antigas vão para a lixeira do Drive. A permissão vale só para arquivos criados pelo app: ele não vê o resto do seu Drive. <a href="privacidade.html">Política de privacidade</a></p></div><p class="note bkst" id="bkst"></p><p class="note" id="bkprot" hidden></p><p class="note" id="bkhelp" hidden>No celular, "Salvar backup no Google Drive" abre o compartilhamento: escolha <b>Drive</b>. Para restaurar, toque em "Restaurar de um backup" e escolha o arquivo no Drive.</p></section>
   <section id="lkbox" hidden><h2>Bloqueio do app</h2><p id="lkst" role="status"></p>
     <div class="btns"><button type="button" class="pri" id="lkon">Criar senha</button><button type="button" id="lkbio" hidden></button><button type="button" id="lkchg" hidden>Trocar senha</button><button type="button" id="lkoff" hidden>Desativar bloqueio</button></div>
     <label class="l" id="lktl" style="max-width:22em;margin-top:12px" hidden>Pedir a senha de novo<select id="lkt"><option value="0">Sempre que sair do app</option><option value="1">Após 1 minuto fora do app</option><option value="5">Após 5 minutos fora do app</option></select></label>
-    <p class="note">O bloqueio vale só neste aparelho e impede que alguém com o celular na mão abra o app. Ele não criptografa os dados: mantenha também o bloqueio de tela do celular.</p></section>
+    <p class="note hp">O bloqueio vale só neste aparelho e impede que alguém com o celular na mão abra o app. Ele não criptografa os dados: mantenha também o bloqueio de tela do celular.</p></section>
 </div>
 
 </main>
@@ -490,29 +496,31 @@ html{scroll-padding:76px 0 96px}
 <dialog id="sheet" aria-labelledby="shT">
 <form id="f" autocomplete="off" novalidate>
   <div class="shh"><h2 id="shT">Novo lançamento</h2><button type="button" class="ic" id="shx" aria-label="Fechar">×</button></div>
-  <div class="rcrow" id="rcl"><button type="button" class="rcbtn" id="rccam" aria-label="Fotografar cupom ou comprovante">📷 Fotografar cupom</button><label class="rcbtn rcgal" title="Escolher foto da galeria">🖼️ Galeria<input type="file" id="frc" accept="image/*" hidden></label></div>
-  <button type="button" class="rcbtn" id="vzb">🎤 Falar ou escrever uma frase</button>
+  <div class="rcrow" id="rcl"><button type="button" class="rcbtn" id="rccam" aria-label="Fotografar cupom ou comprovante">📷 Cupom</button><label class="rcbtn rcgal" title="Escolher foto da galeria">🖼️ Galeria<input type="file" id="frc" accept="image/*" hidden></label><button type="button" class="rcbtn" id="vzb" aria-label="Falar ou escrever uma frase">🎤 Voz</button></div>
   <div class="rcbox vz" id="vzbox" hidden><b id="vzh" role="status"></b><label class="l">Frase<textarea id="vzt" rows="2" placeholder="Ex.: gastei 45 reais na farmácia no débito"></textarea></label><p class="err" id="vze" hidden></p><div class="btns" style="margin:0"><button type="button" class="pri" id="vzok">Preencher</button><button type="button" id="vzm" hidden>🎤 Falar de novo</button><button type="button" id="vzx">Fechar</button></div><p class="note" id="vzn" hidden>O reconhecimento de voz é do navegador: no Chrome, o áudio pode ser enviado ao Google para virar texto. O app só recebe a frase e não grava o áudio.</p></div>
   <div class="rcbox" id="rcbox" role="status" hidden></div>
   <div class="tg tg2" role="group" aria-label="Tipo"><button type="button" id="tOut" aria-pressed="true">− Despesa</button><button type="button" id="tIn" aria-pressed="false">+ Receita</button></div>
+  <div class="l" id="rpt" hidden><span id="rpl">Repetir um recente</span><div class="chips rps" id="rpc" role="group" aria-labelledby="rpl"></div></div>
   <label class="l">Valor<span class="money big2"><input id="fv" inputmode="decimal" placeholder="0,00" aria-describedby="fve" enterkeyhint="next"></span></label>
   <p class="err" id="fve" hidden>Digite o valor. Exemplo: 45,90</p>
   <label class="l">Descrição<input id="fd" list="fdl" placeholder="Ex.: Mercado, Uber, Salário" enterkeyhint="done"></label><datalist id="fdl"></datalist>
-  <div class="l"><span>Categoria</span><label class="cq"><input id="fcq" type="search" placeholder="Buscar: luz, uber, farmácia, escola…" aria-label="Buscar categoria" autocomplete="off" enterkeyhint="search"></label><div class="cres" id="fcres" hidden></div><div class="chips" id="fchips" role="radiogroup" aria-label="Categoria"></div><select id="fc" hidden aria-hidden="true" tabindex="-1"></select></div>
-  <div class="l" id="fsub"><span id="fsl">Subcategoria (opcional)</span><div class="chips csm" id="fschips" role="radiogroup" aria-label="Subcategoria"></div><input type="hidden" id="fsc"></div>
-  <div class="l"><span>Data</span><div class="dchips" id="fdch"><button type="button" data-dd="0">Hoje</button><button type="button" data-dd="1">Ontem</button><input id="fdt" type="date" required aria-label="Data"></div></div>
-  <div class="f2c"><label class="l"><span id="fpl">Pago com</span><select id="fp"></select></label>
+  <div class="l"><span>Categoria</span><div class="chips" id="fck" role="radiogroup" aria-label="Categorias mais usadas"></div></div>
+  <div id="fcall" hidden><div class="l"><label class="cq"><input id="fcq" type="search" placeholder="Buscar: luz, uber, farmácia, escola…" aria-label="Buscar categoria" autocomplete="off" enterkeyhint="search"></label><div class="cres" id="fcres" hidden></div><div class="chips" id="fchips" role="radiogroup" aria-label="Categoria"></div><select id="fc" hidden aria-hidden="true" tabindex="-1"></select></div>
+  <div class="l" id="fsub"><span id="fsl">Subcategoria (opcional)</span><div class="chips csm" id="fschips" role="radiogroup" aria-label="Subcategoria"></div><input type="hidden" id="fsc"></div></div>
+  <div class="f2c"><div class="l" id="fpw"><span id="fpl">Pago com</span><select id="fp" aria-labelledby="fpl"></select><div class="chips" id="fpc" role="radiogroup" aria-labelledby="fpl"></div></div>
   <label class="l" id="fnl" hidden>Parcelas<select id="fn"></select></label></div>
-  <details class="its" id="itd"><summary id="itsm">Itens da compra</summary><ul id="itl"></ul><p class="note" id="itc" role="status"></p><button type="button" id="itadd">+ Adicionar item</button></details>
+  <div class="l"><span>Data</span><div class="dchips" id="fdch"><button type="button" data-dd="0">Hoje</button><button type="button" data-dd="1">Ontem</button><input id="fdt" type="date" required aria-label="Data"></div></div>
+  <details id="fmore"><summary>Mais opções (repetir todo mês, itens, dividir…)</summary>
   <label class="chk" id="frl"><input type="checkbox" id="fr"> Repete todo mês (vira conta fixa)</label>
-  <details id="fmore"><summary>Mais opções: etiquetas, dividir a conta e comprovante</summary><div class="mo">
+  <details class="its" id="itd"><summary id="itsm">Itens da compra</summary><ul id="itl"></ul><p class="note" id="itc" role="status"></p><button type="button" id="itadd">+ Adicionar item</button></details>
+<div class="mo">
     <label class="l">Etiquetas (separe por vírgula)<input id="ftg" placeholder="viagem, reforma"></label>
     <label class="l" style="grid-column:1/-1">Local (loja e endereço)<input id="floc" placeholder="Ex.: Rua das Flores, 100 · São Paulo/SP"></label>
     <label class="l">Dividido com<input id="fsn" placeholder="Nome da pessoa"></label>
     <label class="l">Parte da outra pessoa<span class="money"><input id="fsv" inputmode="decimal" placeholder="0,00"></span></label>
     <label class="l" id="fattl" hidden>Comprovante (foto ou PDF)<input id="fatt" type="file" accept="image/*,application/pdf"></label>
   </div></details>
-  <div class="shb"><button class="pri" id="fs">Adicionar</button><button id="fs2">Salvar e lançar outro</button></div>
+  <div class="shb"><button class="pri" id="fs">Adicionar</button><button id="fs2" aria-label="Salvar e lançar outro">Salvar e novo</button></div>
 </form>
 </dialog>
 <dialog id="lock" aria-labelledby="lkh" closedby="none"><form class="lk" id="lkf" autocomplete="off" novalidate><div class="lki" aria-hidden="true">🔒</div><h2 id="lkh">Minhas finanças</h2><p id="lkp"></p>
@@ -787,7 +795,7 @@ async function readReceipt(file,qrHint){RC=null;RCL=null;rcShow('<b>Procurando c
     RCL={nm,addr,cat,cnpj,date:cd?cd[0]:today(),rows:rs.map(r=>{const mineR=!anyFin()||!!finMatch(r.last4);return{...r,on:mineR,mineR}})};renderRCL();return}
   const o=rs[0],val=(q&&q.val)||o.total,date=o.date&&(!q||o.date.slice(0,7)===q.ym)?o.date:(q&&q.date)||o.date||null;
   RC={chave:q&&q.chave||'',cnpj,auth:o.auth||''};setType('out');
-  if(val)$('fv').value=fmtIn(val);setItems(o.its);if(nm)$('fd').value=nm;if(date)$('fdt').value=date;if(addr){$('floc').value=addr;$('fmore').open=true}
+  if(val)$('fv').value=fmtIn(val);setItems(o.its);if(nm)$('fd').value=nm;if(date)$('fdt').value=date;if(addr)$('floc').value=addr;if(ITS.length)$('fmore').open=true;catAll(false);
   if(cat.c!=='Outros'||cat.s){$('fc').value=cat.c;$('fsc').value=cat.s||'';fcTouched=true}else sugCat();
   if(o.pay||o.last4)$('fp').value=rcPay(o);payOpts();parcOpts();if(o.n>1&&$('fp').value.startsWith('c:'))$('fn').value=String(o.n);chips();dateSync();
   const dup=(RC.chave&&Object.values(S.tx).find(t=>t.nfe===RC.chave))||(RC.auth&&Object.values(S.tx).find(t=>t.auth===RC.auth));
@@ -1091,8 +1099,27 @@ function insights(m){
 
 /* ---------- render ---------- */
 function setType(t){type=t;$('tOut').setAttribute('aria-pressed',t==='out');$('tIn').setAttribute('aria-pressed',t==='in');
-  setOpts($('fc'),(t==='out'?OUT:IN).map(x=>`<option>${x}</option>`).join(''));if(!subsOf($('fc').value,t).includes($('fsc').value))$('fsc').value='';fcTouched=false;sugCat();payOpts();chips();parcOpts()}
-function chips(){const v=$('fc').value,sv=$('fsc').value;$('fchips').innerHTML=[...$('fc').options].map(o=>`<button type="button" role="radio" aria-checked="${o.value===v}" data-cat="${esc(o.value)}">${EMO[o.value]||''} ${esc(o.value)}</button>`).join('');
+  setOpts($('fc'),(t==='out'?OUT:IN).map(x=>`<option>${x}</option>`).join(''));if(!subsOf($('fc').value,t).includes($('fsc').value))$('fsc').value='';fcTouched=false;quick();sugCat();payOpts();chips();parcOpts()}
+/* categorias mais usadas nos últimos meses, completadas com as mais comuns */
+const COMUNS={out:[['Alimentação','Supermercado'],['Alimentação','Refeição fora de casa'],['Transporte','Combustível'],['Transporte','Táxi / Aplicativo'],['Saúde','Medicamentos'],['Lazer','Assinaturas e streaming']],in:[['Salário','Salário / Adiantamento'],['Renda extra','Freelance / Serviços'],['Outros','Pix recebido'],['Reembolsos','Reembolsos / Estornos']]};
+let CK=[],RPT=[];
+const meu=t=>t.type===type&&!t.fx&&!/^(sal|ben)-/.test(t.id);
+function quick(){const z=addDays(today(),-120),n={};
+  for(const t of Object.values(S.tx))if(meu(t)&&t.date>=z&&t.c!=='Outros'){const k=t.c+'|'+(t.s||'');n[k]=(n[k]||0)+1}
+  const ok=([c,x])=>(type==='in'?IN:OUT).includes(c)&&(!x||subsOf(c,type).includes(x));
+  CK=Object.entries(n).sort((a,b)=>b[1]-a[1]).map(([k])=>[k.slice(0,k.indexOf('|')),k.slice(k.indexOf('|')+1)]).filter(ok).slice(0,5);
+  for(const x of COMUNS[type])if(CK.length<5&&ok(x)&&!CK.some(y=>y[0]===x[0]&&y[1]===x[1]))CK.push(x);
+  /* recentes: conta quantas vezes apareceu e pesa mais o que é novo */
+  const by={},td=today();for(const t of Object.values(S.tx)){if(!meu(t)||!t.d||t.date>td)continue;const age=(new Date(td)-new Date(t.date))/864e5;if(age>90)continue;const k=norm(t.d).trim(),o=by[k]=by[k]||{sc:0,t};o.sc+=1/(1+age/14);if(t.date>o.t.date||t.date===o.t.date&&t.ts>o.t.ts)o.t=t}
+  RPT=Object.values(by).sort((a,b)=>b.sc-a.sc).slice(0,8).map(o=>o.t);
+  $('rpt').hidden=!!edit||!RPT.length;$('rpc').innerHTML=RPT.map((t,i)=>`<button type="button" data-rp="${i}" aria-label="Repetir ${esc(t.d)}">↻ ${esc(t.d.length>22?t.d.slice(0,21)+'…':t.d)} <small>${esc(brl(t.v))}</small></button>`).join('')}
+function repeat(t){$('fd').value=t.d;$('fv').value=fmtIn(t.v);$('fve').hidden=true;$('fc').value=t.c;$('fsc').value=t.s||'';fcTouched=true;const pv=t.card?'c:'+t.card:'a:'+acctOf(t);if([...$('fp').options].some(o=>o.value===pv))$('fp').value=pv;$('fn').value='1';$('ftg').value=(t.tags||[]).join(', ');catAll(false);payOpts();parcOpts();chips();itCheck();$('fv').focus();$('fv').select()}
+function catAll(on){$('fcall').hidden=!on;$('fcq').value='';$('fcres').hidden=true;$('fchips').hidden=false;$('fsub').hidden=false;const b=$('fck').querySelector('[data-all]');if(b){b.setAttribute('aria-expanded',on);b.textContent=on?'Fechar lista':'Outras…'}}
+function quickChips(){const v=$('fc').value,x=$('fsc').value,L=CK.slice();if(fcTouched||v&&$('fd').value.trim())if(v&&!L.some(y=>y[0]===v&&y[1]===x))L.unshift([v,x]);
+  $('fck').innerHTML=L.map(([c,y])=>`<button type="button" role="radio" aria-checked="${c===v&&y===x}" data-qc="${esc(c+'|'+y)}">${EMO[c]||''} ${esc(y||c)}</button>`).join('')+`<button type="button" class="addsub" data-all="1" aria-expanded="${!$('fcall').hidden}">${$('fcall').hidden?'Outras…':'Fechar lista'}</button>`}
+/* até 6 contas e cartões: botões; mais que isso, lista */
+function payChips(){const O=[...$('fp').options],few=O.length>1&&O.length<=6;$('fpc').hidden=!few;$('fp').hidden=few;if(few)$('fpc').innerHTML=O.map(o=>`<button type="button" role="radio" aria-checked="${o.selected}" data-pv="${esc(o.value)}">${o.value.startsWith('c:')?'💳 ':''}${esc(o.textContent)}</button>`).join('')}
+function chips(){quickChips();const v=$('fc').value,sv=$('fsc').value;$('fchips').innerHTML=[...$('fc').options].map(o=>`<button type="button" role="radio" aria-checked="${o.value===v}" data-cat="${esc(o.value)}">${EMO[o.value]||''} ${esc(o.value)}</button>`).join('');
   $('fsl').textContent='Subcategoria de '+v+' (opcional)';$('fschips').innerHTML=subsOf(v,type).map(x=>`<button type="button" role="radio" aria-checked="${x===sv}" data-sub="${esc(x)}">${esc(x)}</button>`).join('')+'<button type="button" class="addsub" data-subnew="1">+ Nova</button>'}
 function parcOpts(){const v=num($('fv').value),n=$('fn').value||'1';$('fn').innerHTML=Array.from({length:48},(_,i)=>i+1).map(i=>`<option value="${i}">${i===1?'À vista (1x)':i+'x'+(v>0?' de '+brlR(v/i):'')}</option>`).join('');$('fn').value=n}
 function dateSync(){const v=$('fdt').value;for(const b of $('fdch').querySelectorAll('button')){const d=new Date();d.setDate(d.getDate()-b.dataset.dd);b.setAttribute('aria-pressed',v===d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()))}}
@@ -1103,9 +1130,9 @@ function openSheet(t){edit=t?t.id:null;$('fve').hidden=true;$('fmore').open=fals
     $('ftg').value=(t.tags||[]).join(', ');$('fsn').value=t.split?t.split.n||'':'';$('fsv').value=t.split?fmtIn(t.split.v):'';if(t.tags||t.split)$('fmore').open=true}
   else{for(const x of ['fd','fv','ftg','fsn','fsv','fatt','fsc'])$(x).value='';$('fn').value='1';$('fr').checked=false;$('fdt').value=cur===NOW?today():cur+'-'+pad(Math.min(new Date().getDate(),dim(cur)));fcTouched=false;setType(type)}
   $('shT').textContent=t?'Editar lançamento':'Novo lançamento';$('fs').textContent=t?'Salvar alterações':'Adicionar';$('fs2').hidden=!!t;$('frl').hidden=!!t||$('frl').hidden;$('fv').placeholder='0,00';
-  $('fcq').value='';$('fcres').hidden=true;$('fchips').hidden=false;$('fsub').hidden=false;RC=null;RCL=null;$('f').classList.remove('multi');$('rcbox').hidden=true;$('rcl').hidden=!!t;$('frc').value='';$('floc').value=t&&t.loc||'';if(t&&t.loc)$('fmore').open=true;setItems(t&&t.items);vzClose();descList();chips();dateSync();parcOpts();if(!$('sheet').open)$('sheet').showModal();setTimeout(()=>{if($('vzbox').hidden)$('fv').focus()},60)}
-function sugCat(){if(!fcTouched&&$('fd').value.trim()){const r=catFor($('fd').value,type);$('fc').value=r.c;$('fsc').value=r.s;chips()}}
-function payOpts(){setOpts($('fp'),payOptions(type==='out'));const c=$('fp').value.startsWith('c:');$('fnl').hidden=!c;$('frl').hidden=!!edit||c&&+$('fn').value>1;$('fpl').textContent=type==='in'?'Recebido em':'Pago com';
+  quick();catAll(false);if(t&&(t.items||[]).length)$('fmore').open=true;RC=null;RCL=null;$('f').classList.remove('multi');$('rcbox').hidden=true;$('rcl').hidden=!!t;$('frc').value='';$('floc').value=t&&t.loc||'';if(t&&t.loc)$('fmore').open=true;setItems(t&&t.items);vzClose();descList();chips();dateSync();parcOpts();if(!$('sheet').open)$('sheet').showModal();setTimeout(()=>{if($('vzbox').hidden)$('fv').focus()},60)}
+function sugCat(){if(!fcTouched){if(!$('fd').value.trim()){chips();return}const r=catFor($('fd').value,type);$('fc').value=r.c;$('fsc').value=r.s;chips()}}
+function payOpts(){setOpts($('fp'),payOptions(type==='out'));const c=$('fp').value.startsWith('c:');$('fnl').hidden=!c;$('frl').hidden=!!edit||c&&+$('fn').value>1;$('fpl').textContent=type==='in'?'Recebido em':'Pago com';payChips();
   if(document.activeElement!==$('xp'))xType();setOpts($('idest'),payOptions(true));setOpts($('cacc'),payOptions(false));
   setOpts($('qa'),'<option value="">Todas as contas</option>'+payOptions(true));
   const ao=accts().map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');setOpts($('tfr'),ao);setOpts($('tto'),ao);if($('tto').value===$('tfr').value&&$('tto').options.length>1)$('tto').selectedIndex=$('tfr').selectedIndex?0:1}
@@ -1332,6 +1359,8 @@ $('lsbk').onclick=()=>{if(LSERR){saveFile(`financas-backup-${today()}.json`,bkJS
 $('fd').addEventListener('input',sugCat);$('fc').addEventListener('change',()=>{fcTouched=true});
 $('f').addEventListener('submit',async e=>{e.preventDefault();const again=e.submitter&&e.submitter.id==='fs2';const v=num($('fv').value);if(!(v>0)){$('fve').hidden=false;$('fv').focus();return}$('fve').hidden=true;
   if(!$('fdt').value)$('fdt').value=today();
+  /* nada marcado na tela: não grava uma categoria que a pessoa não viu */
+  if(!edit&&!$('fck').querySelector('[aria-checked=true]')){$('fc').value='Outros';$('fsc').value=''}
   const p=payParse($('fp').value),old=edit&&S.tx[edit];
   const desc=$('fd').value.trim(),sc=$('fsc').value,loc=$('floc').value.trim();const t={id:edit||nid('t'),type,d:desc||sc||$('fc').value,v,c:$('fc').value,s:sc,date:$('fdt').value,ts:old?old.ts:Date.now()};
   if(old){for(const k of ['fx','ext','att','nfe','auth'])if(old[k])t[k]=old[k]}{const I=type==='out'?itSave():[];if(I.length)t.items=I}if(loc)t.loc=loc;if(RC&&RC.chave&&!old)t.nfe=RC.chave;if(RC&&RC.auth&&!old)t.auth=RC.auth;
@@ -1358,9 +1387,12 @@ $('newrc').onclick=()=>{openSheet();camOpen()};$('rccam').onclick=camOpen;$('cam
 $('camdlg').addEventListener('close',()=>{if(CAM&&CAM.on)camStop()});$('camdlg').addEventListener('cancel',e=>{e.preventDefault();camStop()});
 $('camtorch').onclick=async()=>{if(!CAM)return;CAM.torch=!CAM.torch;try{await CAM.tr.applyConstraints({advanced:[{torch:CAM.torch}]})}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&CAM&&CAM.on)camStop()});
+$('rpc').addEventListener('click',e=>{const b=e.target.closest('[data-rp]');if(b)repeat(RPT[+b.dataset.rp])});
+$('fck').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.all){const on=$('fcall').hidden;catAll(on);if(on)$('fcall').scrollIntoView({block:'nearest'});return}const[c,x]=b.dataset.qc.split('|');$('fc').value=c;$('fsc').value=x;fcTouched=true;catAll(false);chips()});
+$('fpc').addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(!b)return;$('fp').value=b.dataset.pv;$('fp').dispatchEvent(new Event('change'));payOpts();parcOpts()});
 $('fcq').addEventListener('input',()=>{const q=$('fcq').value;$('fcres').hidden=!q.trim();$('fchips').hidden=!!q.trim();$('fsub').hidden=!!q.trim();$('fcres').innerHTML=q.trim()?catList(q,type):''});
 $('fcq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('fcres').querySelector('[data-pc]')?.click()}});
-$('fcres').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;$('fc').value=b.dataset.pc;$('fsc').value=b.dataset.ps;fcTouched=true;$('fcq').value='';$('fcres').hidden=true;$('fchips').hidden=false;$('fsub').hidden=false;chips()});
+$('fcres').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;$('fc').value=b.dataset.pc;$('fsc').value=b.dataset.ps;fcTouched=true;catAll(false);chips()});
 $('cdq').addEventListener('input',()=>{$('cdl').innerHTML=catList($('cdq').value,pickTy)});
 $('cdq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('cdl').querySelector('[data-pc]')?.click()}});
 $('cdl').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;const cb=pickCB;$('catdlg').close();if(cb)cb(b.dataset.pc,b.dataset.ps)});
@@ -1677,7 +1709,7 @@ function vzListen(){vzStop();$('vze').hidden=true;$('vzt').value='';const r=new 
     $('vzh').textContent=err==='not-allowed'||err==='service-not-allowed'?'O microfone não foi liberado. Libere nas permissões do site ou escreva a frase.':err==='network'?'O reconhecimento de voz precisa de internet. Escreva a frase.':err==='audio-capture'?'Não encontrei o microfone. Escreva a frase.':'Não ouvi nada. Toque em Falar de novo ou escreva a frase.'};
   $('vzh').textContent='Abrindo o microfone…';try{r.start()}catch(e){console.error(e);vzR=null;$('vzh').textContent='Não consegui abrir o microfone. Escreva a frase.'}}
 function vzFill(){const o=parseFrase($('vzt').value);if(!$('vzt').value.trim()){$('vzt').focus();return}
-  RC=null;setType(o.type);$('fv').value=o.v?fmtIn(o.v):'';$('fd').value=o.d;$('fdt').value=o.date;$('fr').checked=o.rep;fcTouched=false;
+  RC=null;setType(o.type);$('fv').value=o.v?fmtIn(o.v):'';$('fd').value=o.d;$('fdt').value=o.date;$('fr').checked=o.rep;if(o.rep)$('fmore').open=true;catAll(false);fcTouched=false;
   $('fc').value=o.c;$('fsc').value=o.s;if(o.c!=='Outros'||o.s)fcTouched=true;if(o.pay)$('fp').value=o.pay;else $('fp').value='a:'+defAcct();payOpts();$('fn').value=String(o.n);parcOpts();chips();dateSync();itCheck();$('fve').hidden=true;
   $('vzh').textContent='Entendi assim:';const L=[o.type==='in'?'Receita':'Despesa',o.v?brlR(o.v):'',o.d,clab(o.c,o.s),fdate(o.date),o.pay?payName(o.pay)||(o.pay==='a:'+ACCT0.id?ACCT0.name:''):'',o.n>1?o.n+'x':'',o.rep?'todo mês':''].filter(Boolean).join(' · ');$('vzh').textContent='Entendi: '+L;
   const w=[!o.v&&'Não entendi o valor. Digite abaixo.',o.cr&&!Object.keys(S.cards).length&&'Você ainda não tem cartão de crédito cadastrado, então vai sair da conta. Cadastre em Cartões.',o.more&&'A frase tem mais de um valor e usei só o primeiro. Lance um de cada vez.'].filter(Boolean).join(' ');$('vze').hidden=!w;$('vze').textContent=w;if(!o.v)$('fv').focus()}
@@ -1850,6 +1882,9 @@ for(const k in FOLD){const f=$(k),b=document.createElement('button');b.type='but
   if(!FOLD[k][2]){const c=document.createElement('button');c.type='button';c.textContent='Cancelar';c.style.gridColumn='1/-1';f.append(c);c.onclick=()=>{FOLD[k][1]();fold(k,false);b.focus()}}else $(FOLD[k][2]).addEventListener('click',()=>{fold(k,false);b.focus()});
   /* depois de salvar, o campo principal fica vazio; se a validação barrou, continua aberto */
   f.addEventListener('submit',()=>{const m={xf:'xd',cf:'cn',af:'an',tf:'tv',sf:'sn',df:'dn',gf:'gn'}[k];if(!$(m).value)fold(k,false)});fold(k,false)}
+
+/* explicações longas: ficam atrás de um "?" ao lado do título */
+document.querySelectorAll('p.hp').forEach((p,i)=>{const h=(p.closest('section')||p.closest('.view')).querySelector('h2'),w=document.createElement('div'),b=document.createElement('button');w.className='hq';b.type='button';b.className='q';b.textContent='?';p.id='hp'+i;p.hidden=true;b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',p.id);b.setAttribute('aria-label','Explicação: '+h.textContent);h.before(w);w.append(h,b);w.after(p);b.onclick=()=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)}});
 
 /* ---------- navegação e início ---------- */
 function show(){const h=location.hash.slice(1),old=document.body.dataset.v;view=VIEWS.includes(h)?h:'visao';document.body.dataset.v=view;document.body.classList.toggle('nomon',NOMON.includes(view));$('vt').textContent=VT[view];$('back').hidden=MAIN.includes(view);if(old&&old!==view)scrollTo(0,0);
