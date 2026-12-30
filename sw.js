@@ -1,6 +1,6 @@
 // Service worker: o app abre sem internet.
 // A página busca a versão nova na rede e usa a cópia salva quando está offline.
-const CACHE = 'financas-v25';
+const CACHE = 'financas-v26';
 const SHARE = 'financas-share'; // arquivos recebidos pelo botão Compartilhar, até o app abrir
 const AVISOS = 'financas-avisos'; // o que vence nos próximos dias, gravado pelo app
 const CORE = ['./', './index.html', './manifest.webmanifest',
@@ -73,12 +73,13 @@ function avisosDe(ag, env, hoje) {
   const out = [];
   for (const x of ag.L) {
     const n = dias(x.date, hoje);
-    const fase = n === 0 ? 'dia' : n > 0 && n <= ag.days ? 'antes' : n < 0 && n >= -7 && !x.fat ? 'atraso' : '';
-    const k = x.id + '|' + x.date + '|' + fase;
+    const fase = n === 0 ? 'dia' : n > 0 && n <= (x.vm ? Math.max(7, ag.days) : ag.days) ? 'antes' : n < 0 && n >= -7 && !x.fat ? 'atraso' : '';
+    // manutenção por km: a data estimada muda, a chave não
+    const k = x.id + '|' + (x.k || x.date) + '|' + fase;
     if (!fase || env[k]) continue;
     const q = n === 0 ? 'vence hoje' : n === 1 ? 'vence amanhã' : n > 1 ? 'vence em ' + n + ' dias' : 'está atrasada';
     const v = x.v ? ' · ' + x.v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : '';
-    out.push({ k, t: x.d + ' ' + q, v });
+    out.push({ k, t: x.t || x.d + ' ' + (x.vm && n < 0 ? 'está atrasado' : q), v, vm: x.vm });
   }
   return out;
 }
@@ -95,11 +96,11 @@ async function avisar() {
   const A = avisosDe(ag, env, hoje);
   if (!A.length) return;
   const noite = now.getHours() < 8 || now.getHours() >= 22;
-  await self.registration.showNotification(A.length === 1 ? A[0].t : A.length + ' contas para pagar', {
-    body: A.length === 1 ? (A[0].v ? A[0].v.slice(3) + '. ' : '') + 'Toque para ver as contas do mês.' : A.map(a => a.t + a.v).join('\n'),
+  await self.registration.showNotification(A.length === 1 ? A[0].t : A.length + (A.some(a => a.vm) ? ' lembretes' : ' contas para pagar'), {
+    body: A.length === 1 ? (A[0].v ? A[0].v.slice(3) + '. ' : '') + (A[0].vm ? 'Toque para ver o veículo.' : 'Toque para ver as contas do mês.') : A.map(a => a.t + a.v).join('\n'),
     icon: 'icons/icon-192.png', lang: 'pt-BR', tag: 'contas-' + hoje,
     renotify: !noite, silent: noite, // de madrugada o aviso chega sem som
-    data: { url: './#fixas' }
+    data: { url: A.every(a => a.vm) ? './#veiculos' : './#fixas' }
   });
   for (const a of A) env[a.k] = hoje;
   for (const k in env) if (dias(hoje, env[k]) > 60) delete env[k];

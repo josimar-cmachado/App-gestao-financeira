@@ -74,6 +74,8 @@ Registre dividendos, JCP, rendimentos de FIIs e juros com o valor que caiu na co
 
 Em **Mais → Veículos**, registre abastecimentos, serviços, despesas e receitas de cada carro ou moto. O consumo é calculado de tanque cheio a tanque cheio, e o app mostra o custo de combustível e o custo total por km, a evolução por tanque e os gastos por mês. Cada registro pode virar um lançamento financeiro, na conta ou no cartão.
 
+Os **lembretes de manutenção** valem por quilometragem, por tempo (o que vier primeiro) ou por data de vencimento, como seguro e IPVA. A data prevista por km é uma estimativa pelo ritmo dos registros. Ao registrar o serviço com o mesmo nome, a contagem recomeça sozinha. Eles aparecem no Início e, com os avisos ligados, também como notificação.
+
 Para trazer o histórico do **Carango**, exporte a planilha `.xlsx` e escolha em **Importar do Carango**. O arquivo é lido no aparelho. Registros já importados não se repetem; rotas não são importadas.
 
 ## Lançar rápido
