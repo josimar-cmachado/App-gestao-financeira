@@ -21,6 +21,10 @@ App de finanças pessoais que roda direto no navegador, sem instalação e sem s
 - **Economizar e investir**: caminho em 4 passos, simulador de juros compostos com inflação e metas.
 - **Relatórios anuais**, com resumo para o Imposto de Renda e exportação em CSV (Excel) e HTML.
 
+## Navegação
+
+No celular, o menu fica embaixo: **Início**, **Lançamentos**, **+** (novo lançamento), **Cartões** e **Mais**. Em **Mais** estão Contas fixas, Orçamento, Economizar e investir, Patrimônio, Salário e benefícios, Relatórios e **Ajustes** (avisos, backup e senha). No computador, as seções aparecem em abas no topo.
+
 ## Instalar como app (PWA)
 
 O app pode ser instalado e **abre sem internet**.
@@ -31,11 +35,11 @@ O app pode ser instalado e **abre sem internet**.
 
 ## Backup no Google Drive
 
-Em **Relatórios → Backup dos seus dados**, toque em **Salvar backup no Google Drive** e escolha **Drive** no compartilhamento do celular. Para restaurar, toque em **Restaurar de um backup** e escolha o arquivo no Drive. O app avisa quando o último backup tem mais de 7 dias.
+Em **Mais → Ajustes → Backup dos seus dados**, toque em **Salvar backup no Google Drive** e escolha **Drive** no compartilhamento do celular. Para restaurar, toque em **Restaurar de um backup** e escolha o arquivo no Drive. O app avisa quando o último backup tem mais de 7 dias.
 
 ### Backup automático
 
-Em **Relatórios → Backup automático no Google Drive**, toque em **Conectar** uma vez. O app envia uma cópia quando os dados mudam e, ao abrir, renova o acesso sem mostrar tela. Ele guarda um arquivo por dia, dos últimos 30 dias de uso, por aparelho, na pasta "Minhas finanças". É uma cópia de segurança, não uma sincronização entre aparelhos.
+Em **Mais → Ajustes → Backup automático no Google Drive**, toque em **Conectar** uma vez. O app envia uma cópia quando os dados mudam e, ao abrir, renova o acesso sem mostrar tela. Ele guarda um arquivo por dia, dos últimos 30 dias de uso, por aparelho, na pasta "Minhas finanças". É uma cópia de segurança, não uma sincronização entre aparelhos.
 
 A função só aparece quando a constante `GCLIENT`, no `index.html`, tem um ID de cliente OAuth do Google Cloud:
 
@@ -60,7 +64,7 @@ No **+**, toque em **🎤 Falar ou escrever uma frase** e diga, por exemplo, "ga
 
 ## Lembretes de vencimento
 
-Em **Contas fixas → Lembretes de vencimento**, toque em **Ativar avisos** para ser avisado antes de cada conta fixa e fatura vencer. Com o app instalado pelo Chrome no Android, os avisos chegam com o app fechado, sem servidor. É o Android que decide a hora, então pode haver atraso. Contas com lançamento automático ou pagas no cartão não geram aviso (a fatura gera). Para mais garantia, **Colocar na Agenda do Google** cria um compromisso mensal para cada conta.
+Em **Mais → Ajustes → Lembretes de vencimento**, toque em **Ativar avisos** para ser avisado antes de cada conta fixa e fatura vencer. Com o app instalado pelo Chrome no Android, os avisos chegam com o app fechado, sem servidor. É o Android que decide a hora, então pode haver atraso. Contas com lançamento automático ou pagas no cartão não geram aviso (a fatura gera). Para mais garantia, **Colocar na Agenda do Google** cria um compromisso mensal para cada conta.
 
 ## Compartilhar com o app (Android)
 
@@ -72,11 +76,11 @@ Os dados ficam **no navegador** de quem usa (localStorage). Nada é enviado para
 
 O app pede ao navegador para não apagar esses dados quando faltar espaço e avisa se uma gravação falhar.
 
-Por isso, faça **backup** de vez em quando: aba **Relatórios → Backup dos seus dados → Baixar backup**. Com o mesmo arquivo você restaura os dados em outro navegador ou aparelho.
+Por isso, faça **backup** de vez em quando: **Mais → Ajustes → Backup dos seus dados → Baixar backup**. Com o mesmo arquivo você restaura os dados em outro navegador ou aparelho.
 
 ## Bloqueio por senha ou digital
 
-Em **Relatórios → Bloqueio do app**, crie uma senha de 4 a 8 números e, se quiser, ative a digital ou o rosto. O app mostra um código de recuperação uma única vez: guarde-o fora do celular. O bloqueio vale só no aparelho em que foi criado, não vai para o backup e **não criptografa os dados**.
+Em **Mais → Ajustes → Bloqueio do app**, crie uma senha de 4 a 8 números e, se quiser, ative a digital ou o rosto. O app mostra um código de recuperação uma única vez: guarde-o fora do celular. O bloqueio vale só no aparelho em que foi criado, não vai para o backup e **não criptografa os dados**.
 
 ## Publicar no GitHub Pages
 
