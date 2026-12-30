@@ -88,7 +88,7 @@ No **+**, a faixa **Repetir um recente** preenche tudo com um toque: mude o valo
 
 ## Leitura de cupom fiscal
 
-No botão **+**, toque em **📷 Cupom**: a câmera abre dentro do app, avisa quando acha o QR Code da nota e tira a foto em alta resolução. Se preferir, use **🖼️ Galeria** para escolher uma foto já tirada. A foto é lida no próprio aparelho (QR Code e OCR com Tesseract.js) e não é enviada a nenhum servidor. Só o CNPJ da loja é consultado na BrasilAPI, para obter o nome, o endereço e o ramo de atividade.
+No botão **+**, toque em **📷 Cupom**: a câmera abre dentro do app, avisa quando acha o QR Code da nota e tira a foto em alta resolução. Se preferir, use **🖼️ Galeria** para escolher uma foto já tirada. Se a leitura vier fraca, o app procura o texto na foto de outro jeito e tenta de novo. A foto é lida no próprio aparelho (QR Code e OCR com Tesseract.js) e não é enviada a nenhum servidor. Só o CNPJ da loja é consultado na BrasilAPI, para obter o nome, o endereço e o ramo de atividade.
 
 ### Itens da compra e preços
 

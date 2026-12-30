@@ -1,6 +1,6 @@
 // Service worker: o app abre sem internet.
 // A página busca a versão nova na rede e usa a cópia salva quando está offline.
-const CACHE = 'financas-v28';
+const CACHE = 'financas-v29';
 const SHARE = 'financas-share'; // arquivos recebidos pelo botão Compartilhar, até o app abrir
 const AVISOS = 'financas-avisos'; // o que vence nos próximos dias, gravado pelo app
 const CORE = ['./', './index.html', './manifest.webmanifest',
