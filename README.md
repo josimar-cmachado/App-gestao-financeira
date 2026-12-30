@@ -25,6 +25,8 @@ App de finanças pessoais que roda direto no navegador, sem instalação e sem s
 
 No celular, o menu fica embaixo: **Início**, **Lançamentos**, **+** (novo lançamento), **Cartões** e **Mais**. Em **Mais** estão Contas fixas, Orçamento, Economizar e investir, Patrimônio, Salário e benefícios, Relatórios e **Ajustes** (avisos, backup e senha). No computador, as seções aparecem em abas no topo.
 
+O **Início** mostra primeiro as contas atrasadas ou que vencem em 7 dias, com o botão **Paguei**, e depois o saldo previsto, os maiores gastos e as dicas mais importantes. O botão de olho esconde os valores em todas as telas; exportações e formulários de lançamento continuam com os números.
+
 ## Instalar como app (PWA)
 
 O app pode ser instalado e **abre sem internet**.
