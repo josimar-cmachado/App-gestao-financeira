@@ -23,7 +23,7 @@ App de finanças pessoais que roda direto no navegador, sem instalação e sem s
 
 ## Navegação
 
-No celular, o menu fica embaixo: **Início**, **Lançamentos**, **+** (novo lançamento), **Cartões** e **Mais**. Em **Mais** estão Resumo do mês, Contas fixas, Orçamento, Economizar e investir, Patrimônio, Salário e benefícios, Carteira, Relatórios e **Ajustes** (avisos, backup e senha). No computador, as seções aparecem em abas no topo.
+No celular, o menu fica embaixo: **Início**, **Lançamentos**, **+** (novo lançamento), **Cartões** e **Mais**. Em **Mais** estão Resumo do mês, Contas fixas, Orçamento, Economizar e investir, Patrimônio, Salário e benefícios, Carteira, Veículos, Relatórios e **Ajustes** (avisos, backup e senha). No computador, as seções aparecem em abas no topo.
 
 O **Início** mostra primeiro as contas atrasadas ou que vencem em 7 dias, com o botão **Paguei**, e depois o saldo previsto, os maiores gastos e as dicas mais importantes. O botão de olho esconde os valores em todas as telas; exportações e formulários de lançamento continuam com os números.
 
@@ -69,6 +69,12 @@ Informe valor, data e taxa (% do CDI, CDI +, Selic +, prefixado ou IPCA +). O re
 ### Proventos
 
 Registre dividendos, JCP, rendimentos de FIIs e juros com o valor que caiu na conta. Se informar o valor por cota, o app sugere o total pela quantidade que você tinha. Proventos com data futura ficam em **A receber**. O app mostra o total e a média mensal, o retorno de cada investimento com proventos e os totais do ano no relatório para o Imposto de Renda.
+
+## Veículos
+
+Em **Mais → Veículos**, registre abastecimentos, serviços, despesas e receitas de cada carro ou moto. O consumo é calculado de tanque cheio a tanque cheio, e o app mostra o custo de combustível e o custo total por km, a evolução por tanque e os gastos por mês. Cada registro pode virar um lançamento financeiro, na conta ou no cartão.
+
+Para trazer o histórico do **Carango**, exporte a planilha `.xlsx` e escolha em **Importar do Carango**. O arquivo é lido no aparelho. Registros já importados não se repetem; rotas não são importadas.
 
 ## Lançar rápido
 
