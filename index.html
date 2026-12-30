@@ -186,7 +186,7 @@ dialog#sheet::backdrop,dialog#catdlg::backdrop{background:rgba(0,0,0,.45)}
 .rcrow{display:grid;grid-template-columns:1fr auto;gap:8px}.rcgal{padding:0 14px;font-weight:500}
 #camdlg{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;border-radius:0}
 .cam{position:relative;width:100%;height:100%;overflow:hidden}.cam video{width:100%;height:100%;object-fit:cover;display:block}
-.camf{position:absolute;inset:9% 7% 20%;border:3px solid rgba(255,255,255,.85);border-radius:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.35);transition:border-color .2s}.cam.qr .camf{border-color:#3ddc84}
+.camf{position:absolute;inset:calc(env(safe-area-inset-top) + 84px) 3.5% calc(env(safe-area-inset-bottom) + 116px);border:3px dashed rgba(255,255,255,.9);border-radius:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.35);transition:border-color .2s}.cam.ok .camf{border:4px solid #3ddc84}.camq{display:block;font-size:13px;font-weight:500;margin-top:4px}.camt b{display:inline-block;background:rgba(0,0,0,.6);border-radius:18px;padding:6px 14px;font-weight:600}.cam.ok .camt b{background:#0b6b3a}
 .camt{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 10px);text-align:center;color:#fff;font-weight:600;font-size:15px;text-shadow:0 1px 3px #000;padding:0 16px}
 .camb{position:absolute;left:0;right:0;bottom:0;padding:16px 20px calc(env(safe-area-inset-bottom) + 18px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
 .camb button{background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:22px;min-height:44px;padding:0 16px;font:inherit;font-weight:600;cursor:pointer}.camb #camx{justify-self:start}.camb #camtorch{justify-self:end;font-size:20px}
@@ -601,7 +601,7 @@ html{scroll-padding:76px 0 96px}
     <div class="btns"><button type="button" class="pri" id="lkon">Criar senha</button><button type="button" id="lkbio" hidden></button><button type="button" id="lkchg" hidden>Trocar senha</button><button type="button" id="lkoff" hidden>Desativar bloqueio</button></div>
     <label class="l" id="lktl" style="max-width:22em;margin-top:12px" hidden>Pedir a senha de novo<select id="lkt"><option value="0">Sempre que sair do app</option><option value="1">Após 1 minuto fora do app</option><option value="5">Após 5 minutos fora do app</option></select></label>
     <p class="note hp">O bloqueio vale só neste aparelho e impede que alguém com o celular na mão abra o app. Ele não criptografa os dados: mantenha também o bloqueio de tela do celular.</p></section>
-  <p class="note" id="appv" style="margin-top:24px">Versão 32</p>
+  <p class="note" id="appv" style="margin-top:24px">Versão 33</p>
 </div>
 
 </main>
@@ -650,7 +650,7 @@ html{scroll-padding:76px 0 96px}
   <button type="submit" class="pri" id="lkcs">Continuar</button><button type="button" id="lkcx">Cancelar</button></div>
   <div id="lks2" hidden><p>Guarde este código fora do celular, em papel ou com alguém de confiança. Ele abre o app se você esquecer a senha e <b>não será mostrado de novo</b>.</p><div class="lkc" id="lkcode"></div><button type="button" id="lkcp">Copiar código</button><button type="button" class="pri" id="lkok">Já guardei, ativar bloqueio</button></div></form></dialog>
 <dialog id="camdlg" aria-label="Câmera"><div class="cam"><video id="camv" playsinline muted autoplay></video><div class="camf" aria-hidden="true"></div>
-  <div class="camt" id="camt" role="status">Enquadre o cupom ou o comprovante inteiro</div>
+  <div class="camt"><b id="camt" role="status">Coloque a nota dentro da moldura</b><span class="camq" id="camqr" hidden>✓ QR Code lido</span></div>
   <div class="camb"><button type="button" id="camx">Cancelar</button><button type="button" class="camshot" id="camgo" aria-label="Tirar foto" autofocus></button><button type="button" id="camtorch" aria-label="Lanterna" hidden>🔦</button><span id="camsp"></span></div></div></dialog>
 <dialog id="catdlg" aria-labelledby="cdT"><div class="pk">
   <div class="shh"><h2 id="cdT">Escolher categoria</h2><button type="button" class="ic" id="cdx" aria-label="Fechar">×</button></div>
@@ -869,6 +869,8 @@ async function ocrReceipts(file,prog){OCRALL='';OCRDT=null;await loadScript('lib
     /* quase nenhuma palavra: a foto pode estar deitada ou de cabeça para baixo */
     if(goodW<15){let bn=0,bs=0,bc=null;await w.setParameters({tessedit_pageseg_mode:'6'});for(const a of [0,90,270,180]){const c=turn(bmp,a),b=textBox(c)||{x:0,y:0,w:c.width,h:c.height},k=Math.min(2,1000/b.w,1800/b.h),t=document.createElement('canvas');t.width=Math.round(b.w*k);t.height=Math.round(b.h*k);const x=t.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(c,b.x,b.y,b.w,b.h,0,0,t.width,t.height);flatten(t);const n=wordsOK((await w.recognize(t,{},{text:true,blocks:true})).data);if(n>bn){bs=bn;bn=n;bc=a?c:null}else if(n>bs)bs=n;if(bn>=25)break}
       if(bc&&bn>goodW*1.5&&bn>=4&&bn>=bs*2){bmp=bc;seg();out=[];pool=[];WB=[];OCRIT.clear();goodW=0;cur0=0;nreg=regs.length;for(const r of regs){out.push(await read(r,whole?'3':'6'));cur0++}}}
+    /* nota com pontos demais e a conta não fechou: tenta de novo com a letra num tamanho médio */
+    if(out.length===1&&parseReceipt(out[0]).kind!=='pos'){const q=poolReceipt(pool),b=q&&q.cl&&!q.td&&!q.nq?null:textBox(bmp);if(b&&b.w>1500){const k=1200/b.w,c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(bmp,0,0,c.width,c.height);bmp=c;WB=[];const o=out[0],n0=pool.length;seg();if(regs.length>1)regs=[full];const t=await read(regs[0],whole?'3':'6');if(pool.length===n0)pool.push(t);if(rdQ(t)>rdQ(o))out=[t]}}
     OCRW=goodW;
     const R=out.map(parseReceipt),real=R.filter(r=>r.total&&(r.auth||r.date||r.last4)).length,slip=R.some(r=>r.kind==='pos'&&(r.total||R.length>1));
     /* uma nota só: repete de outros jeitos até valor, itens e pagamento se confirmarem */
@@ -976,7 +978,7 @@ function parsePix(L,R0){const N=L.map(l=>norm(l).trim()),LB=/^(para|destino|quem
     R0.name=c.find(Boolean)||'';R0.cnpj=cnpjsIn(L.slice(i,i+7).join('\n'))[0]||null}
   if(N.some(x=>/\bpix\b/.test(x)))R0.pay='pix';else R0.pay=null;R0.items='';R0.addr='';R0.kind='pos';R0.last4=R0.auth=R0.brand=undefined;return R0}
 function parseReceipt(text){const R0=parseReceipt0(text),T=norm(text),L=text.split(/\n/).map(x=>x.trim()).filter(Boolean);
-  const pos=/via (cliente|estab)|\baut[o0]\b(?! (posto|pecas|center|servico|mecanica|eletric|escola))|\baid\b|n ?estab|stone|cielo|getnet|pagseguro|sumup|mercado pago|\bterm\b/.test(T),nf=/nfc ?-?e|chave de acesso|documento auxiliar|consulta ?publica|cupom fiscal|\bsat\b|extrato n/.test(T);R0.kind=pos&&!nf?'pos':'nfce';R0.both=pos&&nf;
+  const pos=/via (cliente|estab)|\baut[o0]\b(?! (posto|pecas|center|servico|mecanica|eletric|escola))|\baid\b|n ?estab|stone|cielo|getnet|pagseguro|sumup|mercado pago|\bterm\b/.test(T),nf=/nfc ?-?e|chave de acesso|documento auxiliar|consulta ?publica|cupom fiscal|\bsat\b|extrato n|documento aux\w* da nota|valor a pagar|fazenda \w+ gov|desconto sobre item|\blei fed/.test(T);R0.kind=pos&&!nf?'pos':'nfce';R0.both=pos&&nf;
   const cr=/cr[e]d[i1l]t[o0]|credit/.test(T)||/\ba vista|parcelad/.test(T)&&!/debit|maestro|electron/.test(T),db=/\bde[bpr8][a-z0-9]{1,3}\b|debit|maestro|electron/.test(T),px=/\bp[i1l]x\b/.test(T);
   if(pos){R0.pay=cr?'credito':db?'debito':px?'pix':/vale|refeic|aliment|alelo|sodexo|ticket|pluxee/.test(T)?'vale':R0.pay;
     const vs=[];for(const l of L){if(RCL1.test(norm(l)))continue;for(const m of l.matchAll(/r\s?[$s5]\s?(\d{1,3}(?:\.\d{3})*,\s?\d{2})(?!\d)/gi)){const v=parseNum(m[1].replace(/\s/g,''));if(v>0)vs.push({v,k:/total|d[eé]b|cr[eé]d|p[i1l]x|vista|pagar/i.test(l)})}}
@@ -1023,19 +1025,32 @@ let CAM=null;
 async function camOpen(){const md=navigator.mediaDevices;if(!md||!md.getUserMedia){$('frc').setAttribute('capture','environment');$('frc').click();setTimeout(()=>$('frc').removeAttribute('capture'),1000);return}
   let st;try{st=await md.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:3840},height:{ideal:2160}}})}
   catch(e){toast(e&&e.name==='NotAllowedError'?'Sem permissão para a câmera. Libere nas configurações do navegador ou use a Galeria.':'Não consegui abrir a câmera. Use a Galeria.');$('frc').click();return}
-  const v=$('camv');v.srcObject=st;CAM={st,qr:null,t:0,on:true};$('camt').textContent='Enquadre o cupom ou o comprovante inteiro';$('camdlg').firstElementChild.classList.remove('qr');$('camgo').disabled=false;
+  const v=$('camv');v.srcObject=st;CAM={st,qr:null,t:0,on:true};camSay('vazio');$('camqr').hidden=true;$('camgo').disabled=false;
   const tr=st.getVideoTracks()[0],cp=tr.getCapabilities?tr.getCapabilities():{};$('camtorch').hidden=!cp.torch;CAM.tr=tr;CAM.torch=false;
   try{if(cp.focusMode&&cp.focusMode.includes('continuous'))tr.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
   $('camdlg').showModal();try{await v.play()}catch(e){}camScan()}
+const CAMTX={vazio:'Coloque a nota dentro da moldura',longe:'Chegue mais perto',perto:'Afaste um pouco: a nota precisa caber inteira',centro:'Centralize a nota na moldura',ok:'✓ Boa! Pode tirar a foto'};
+function camSay(f){$('camt').textContent=CAMTX[f];$('camdlg').firstElementChild.classList.toggle('ok',f==='ok');if(f==='ok'&&navigator.vibrate)navigator.vibrate(40)}
+/* parte do vídeo que aparece na tela (o resto fica cortado nas bordas) */
+function camVis(v){const b=v.getBoundingClientRect(),k=Math.max(b.width/v.videoWidth,b.height/v.videoHeight),w=b.width/k,h=b.height/k;return{x:(v.videoWidth-w)/2,y:(v.videoHeight-h)/2,w,h,k,b}}
+/* compara o bloco de texto com a moldura: diz se falta chegar perto, afastar ou centralizar */
+function camFit(v){const r=camVis(v),c=CAM.fc||(CAM.fc=document.createElement('canvas'));c.width=720;c.height=Math.round(720*r.h/r.w);c.getContext('2d').drawImage(v,r.x,r.y,r.w,r.h,0,0,c.width,c.height);const t=textBox(c);if(!t)return'vazio';
+  const q=document.querySelector('.camf').getBoundingClientRect(),z=c.width/r.b.width,fx=(q.left-r.b.left)*z,fy=(q.top-r.b.top)*z,fw=q.width*z,fh=q.height*z,m=c.width*.03,cut=t.y<=m&&t.y+t.h>=c.height-m||t.x<=m&&t.x+t.w>=c.width-m;
+  if(cut||t.w>fw*1.05||t.h>fh*1.08)return'perto';const s=Math.max(t.w/fw,t.h/fh);if(s<.72)return'longe';if(t.x<fx-m||t.y<fy-m*2||t.x+t.w>fx+fw+m||t.y+t.h>fy+fh+m*2)return'centro';return'ok'}
+/* a foto pega mais do que a tela mostra: fica só com a parte que a pessoa viu, com folga */
+async function camCrop(blob,v){try{const r=camVis(v),b=await createImageBitmap(blob),W=b.width,H=b.height;if((W>H)!==(v.videoWidth>v.videoHeight))return blob;const s=Math.min(W/v.videoWidth,H/v.videoHeight),w=Math.min(W,r.w*s+W*.12),h=Math.min(H,r.h*s+H*.12);if(w*h>W*H*.85)return blob;
+  const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);c.getContext('2d').drawImage(b,(W-w)/2,(H-h)/2,w,h,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(x=>ok(x||blob),'image/jpeg',.95))}catch(e){return blob}}
 async function camScan(){if(!CAM||!CAM.on)return;const v=$('camv');
   if(v.videoWidth&&!CAM.qr){try{let r=null;if('BarcodeDetector' in window){const d=CAM.bd||(CAM.bd=new BarcodeDetector({formats:['qr_code']})),x=await d.detect(v);r=x[0]&&x[0].rawValue}
       else{await loadScript('lib/jsQR.js');CAM.n=(CAM.n||0)+1;const k=Math.min(1,(CAM.n%2?1400:900)/Math.max(v.videoWidth,v.videoHeight)),c=CAM.c||(CAM.c=document.createElement('canvas'));c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(v,0,0,c.width,c.height);const q=window.jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'dontInvert'});r=q&&q.data}
-      if(r&&CAM&&parseQR(r)){CAM.qr=r;$('camdlg').firstElementChild.classList.add('qr');$('camt').textContent='✓ QR Code do cupom encontrado. Agora tire a foto do papel inteiro.';if(navigator.vibrate)navigator.vibrate(60)}}catch(e){}}
+      if(r&&CAM&&parseQR(r)){CAM.qr=r;$('camqr').hidden=false}}catch(e){}}
+  if(CAM&&CAM.on&&v.videoWidth){try{const f=camFit(v);if(f===CAM.f1&&f!==CAM.f)camSay(CAM.f=f);CAM.f1=f}catch(e){}}
   if(CAM&&CAM.on)CAM.t=setTimeout(camScan,350)}
 function camStop(){if(!CAM)return;CAM.on=false;clearTimeout(CAM.t);CAM.st.getTracks().forEach(t=>t.stop());$('camv').srcObject=null;if($('camdlg').open)$('camdlg').close()}
 async function camShot(){if(!CAM)return;$('camgo').disabled=true;$('camt').textContent='Capturando…';const v=$('camv'),qr=CAM.qr;let blob=null;
   try{if('ImageCapture' in window){const ic=new ImageCapture(CAM.tr);blob=await Promise.race([ic.takePhoto(),new Promise((_,ko)=>setTimeout(()=>ko(new Error('t')),4000))])}}catch(e){blob=null}
   if(!blob){const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',0.93))}
+  if(blob)blob=await camCrop(blob,v);if(!CAM)return;
   camStop();if(blob)readReceipt(new File([blob],'cupom.jpg',{type:'image/jpeg'}),qr)}
 /* chave de 44 números impressa na nota; o último confere os outros */
 const chaveOK=c=>{let s=0;for(let i=0;i<43;i++)s+=+c[42-i]*(2+i%8);const r=s%11;return c.length===44&&(r<2?0:11-r)===+c[43]&&cnpjOK(c.slice(6,20))};
@@ -1079,7 +1094,7 @@ async function readReceipt(file,qrHint){const vr=vRd,tk=rcTk={},gone=()=>rcTk!==
   const miss=[!val&&'valor',!date&&'data',!nm&&'loja',!o.pay&&'forma de pagamento'].filter(Boolean);
   rcShow(`<b>📷 Lido do ${o.kind==='pos'?'comprovante':'cupom'}</b><span>${esc(nm||'Loja não identificada')}${val?' · '+esc(brlR(val)):''}${date?' · '+esc(fdate(date)):''}${o.time?' '+esc(o.time):''}</span>`+
     `<span>${esc(clab(cat.c,cat.s))}${o.pay?' · '+esc(PAYN[o.pay]):''}${o.brand||o.last4?' · '+esc((o.brand||'Cartão')+(o.last4?' final '+o.last4:'')):''}</span>${addr?`<span>📍 ${esc(addr)}</span>`:''}`+
-    (!(q&&q.val)&&o.total?o.td?'<span class="warn">Confira o valor: não li com certeza o total depois do desconto.</span>':o.kind==='nfce'&&!o.cl?'<span class="warn">Confira o valor: não consegui confirmar pelos itens da nota.</span>':'':'')+(o.nq&&ITS.length?`<span class="warn">A nota diz ${o.nq} itens e eu li ${ITS.length}. Confira a lista.</span>`:'')+
+    (!(q&&q.val)&&o.total?o.td?'<span class="warn">Confira o valor: não li com certeza o total depois do desconto.</span>':o.kind!=='pos'&&!o.cl?'<span class="warn">Confira o valor: não consegui confirmar pelos itens da nota.</span>':'':'')+(o.nq&&ITS.length?`<span class="warn">A nota diz ${o.nq} itens e eu li ${ITS.length}. Confira a lista.</span>`:'')+
     (ITS.length?`<span>🧾 ${ITS.length} ${ITS.length>1?'itens lidos':'item lido'}: confira em Itens da compra</span>`:'')+
     (o.pay==='credito'&&!Object.keys(S.cards).length?'<span class="warn">Pago no crédito, mas você não tem cartão cadastrado. Cadastre em Cartões para a compra entrar na fatura.</span>':'')+
     (o.last4&&!finMatch(o.last4)?`<span class="note">Dica: cadastre o final ${esc(o.last4)} no cartão ou na conta (Cartões ou Patrimônio) para o app escolher sozinho.</span>`:'')+
