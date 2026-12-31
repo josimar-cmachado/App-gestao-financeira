@@ -1,7 +1,7 @@
 // Service worker: o app abre sem internet.
 // A página busca a versão nova na rede e usa a cópia salva quando está offline.
-const CACHE = 'financas-v38';
-const SHARE = 'financas-share'; // arquivos recebidos pelo botão Compartilhar, até o app abrir
+const CACHE = 'financas-v39';
+const SHARE = 'financas-share'; // arquivos e textos recebidos pelo botão Compartilhar, até o app abrir
 const AVISOS = 'financas-avisos'; // o que vence nos próximos dias, gravado pelo app
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
@@ -21,11 +21,13 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
 
-  // Arquivo compartilhado com o app (Android): guarda no aparelho e abre a tela de lançamentos
+  // Arquivo ou texto compartilhado com o app (Android): guarda no aparelho e abre a tela de lançamentos
   if (req.method === 'POST' && url.origin === location.origin && url.pathname.endsWith('/compartilhar')) {
     e.respondWith((async () => {
       try {
-        const files = (await req.formData()).getAll('arquivos').filter(f => f && f.size);
+        const form = await req.formData();
+        const files = form.getAll('arquivos').filter(f => f && f.size);
+        const text = ['titulo', 'texto', 'link'].map(k => form.get(k)).filter(v => typeof v === 'string' && v.trim()).join('\n');
         await caches.delete(SHARE);
         const c = await caches.open(SHARE);
         for (let i = 0; i < files.length; i++) {
@@ -33,6 +35,7 @@ self.addEventListener('fetch', e => {
             'Content-Type': files[i].type || 'application/octet-stream',
             'x-name': encodeURIComponent(files[i].name || 'arquivo') } }));
         }
+        if (!files.length && text) await c.put('./texto', new Response(text.slice(0, 200000)));
       } catch (err) { /* o app avisa que nada chegou */ }
       return Response.redirect('./?compartilhado=1#lancamentos', 303);
     })());

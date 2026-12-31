@@ -104,7 +104,7 @@ Em **Mais → Ajustes → Lembretes de vencimento**, toque em **Ativar avisos** 
 
 ## Compartilhar com o app (Android)
 
-Com o app instalado pelo Chrome, abra o extrato em PDF, a foto do cupom ou o comprovante de Pix, toque em **Compartilhar** e escolha **Finanças**. O app identifica se é extrato ou comprovante e abre a tela certa para você conferir. Se o app já estava instalado, o Android pode levar um ou dois dias para mostrar a opção; reinstalar acelera, mas **faça um backup antes**. No iPhone esse recurso não existe: use **Galeria** ou **Importar extrato**.
+Com o app instalado pelo Chrome, abra o extrato em PDF, a foto do cupom ou o comprovante de Pix, toque em **Compartilhar** e escolha **Finanças**. O app identifica se é extrato ou comprovante e abre a tela certa para você conferir. Também aceita o **texto da nota oficial**: na página da Fazenda, toque em **Selecionar tudo → Compartilhar → Finanças** e o lançamento abre preenchido. Se o app já estava instalado, o Chrome confere a novidade uma vez por dia e só atualiza o menu com o app fechado, o celular carregando e no Wi-Fi. Não precisa reinstalar. No iPhone esse recurso não existe: use **Galeria** ou **Importar extrato**.
 
 ## Onde ficam os dados
 
@@ -128,6 +128,7 @@ A leitura por foto pode errar em papel dobrado ou apagado. Quando o app lê o QR
 
 - O app só abre endereços que terminam em `.gov.br` e recusa o texto de outra nota.
 - O texto é lido no próprio aparelho. CPF e nome de quem comprou não são guardados.
+- O app lembra o nome que você deu à loja, pelo CNPJ da nota, e usa nas próximas. O nome fica no backup e continua depois de limpar os lançamentos.
 - Também dá para colar direto em **Mais opções → Itens da compra → Colar nota oficial**.
 - O leitor segue o modelo nacional de consulta da NFC-e. Alguns estados usam páginas diferentes, e aí o app avisa para conferir ou diz que não reconheceu.
 
