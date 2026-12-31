@@ -9,7 +9,7 @@ App de finanças pessoais que roda direto no navegador, sem instalação e sem s
 - **Categorias em dois níveis** (grupo › subcategoria), no modelo do orçamento doméstico do Idec: Alimentação, Moradia, Educação, Animal de estimação, Saúde, Transporte, Pessoais, Lazer, Serviços financeiros e Investimentos, com subcategorias e a opção de criar as suas.
 - **Leitura de cupom e nota fiscal por foto**: lê o QR Code da NFC-e e o texto do cupom no próprio aparelho, e preenche valor, data, loja, endereço, forma de pagamento e categoria.
 - **Lançamentos** de receitas e despesas, com etiquetas, despesas divididas com outras pessoas e busca.
-- **Importação de extrato e fatura** em PDF (testado com o Itaú), OFX ou CSV, com categoria automática que aprende com as suas correções e ignora lançamentos repetidos.
+- **Importação de extrato e fatura** em PDF (testado com o Itaú), OFX ou CSV, com categoria automática que aprende com as suas correções e ignora lançamentos repetidos. Na fatura de cartão (testado com o OFX do Nubank), o app escolhe o cartão, deixa de fora o pagamento da fatura e reconhece compras parceladas.
 - **Saldo previsto até o fim do mês**: soma contas a pagar e a receber, faturas e lançamentos futuros, avisa o dia mais apertado e mostra quanto dá para gastar por dia.
 - **Várias contas** (corrente, poupança, carteira, investimentos) e transferências entre elas.
 - **Cartões de crédito**, com faturas por fechamento e vencimento, parcelas e limite comprometido.

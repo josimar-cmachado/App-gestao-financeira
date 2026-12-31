@@ -306,7 +306,7 @@ html{scroll-padding:76px 0 96px}
     <div class="panel" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0">
       <label class="l">Para qual conta ou cartão<select id="idest"></select></label>
       <label class="l">Arquivo do banco<input type="file" id="ifile" accept=".pdf,.ofx,.csv,.txt,application/pdf,text/csv"></label>
-      <p class="note" style="grid-column:1/-1;margin:0">Use o PDF do extrato (testado com o Itaú) ou exporte em OFX ou CSV, que é o mais preciso. Em fatura de cartão, valores positivos são compras. O app sugere a categoria e aprende com as suas correções; lançamentos já importados ficam desmarcados.</p>
+      <p class="note" style="grid-column:1/-1;margin:0">Use o PDF do extrato (testado com o Itaú) ou exporte em OFX ou CSV, que é o mais preciso. Para fatura de cartão, escolha o cartão em "Para qual conta ou cartão". O app sugere a categoria e aprende com as suas correções; lançamentos já importados ficam desmarcados.</p>
     </div>
     <div id="iprev"></div>
   </details>
@@ -609,7 +609,7 @@ html{scroll-padding:76px 0 96px}
     <label class="l" style="max-width:22em">Mês<select id="lpm"></select></label>
     <div class="btns" style="margin-top:12px"><button type="button" class="dgl" id="lpmes">Limpar este mês</button><button type="button" class="dgl" id="lpall">Limpar todos os meses</button></div>
     <p class="note hp">Apaga despesas, receitas e transferências lançadas. Suas contas, cartões, contas fixas, orçamento, metas, investimentos e veículos continuam cadastrados. O app sempre pede a digital ou a senha antes de apagar.</p></section>
-  <p class="note" id="appv" style="margin-top:24px">Versão 39</p>
+  <p class="note" id="appv" style="margin-top:24px">Versão 40</p>
 </div>
 
 </main>
@@ -1269,17 +1269,17 @@ const AK={corrente:'Conta corrente',poupanca:'Poupança ou reserva',carteira:'Ca
 const SK={reserva:'Reserva de emergência',invest:'Investimento',bem:'Bem',outro:'Outro'};
 const KW=[
  [/cea pay|pagamento de fatura|pag fatura|fatura cart|pagto cartao/,'Serviços financeiros','Fatura do cartão'],
- [/netflix|spotify|prime video|amazon prime|disney|hbo|globoplay|youtube|apple com|icloud|google one|deezer|chatgpt|openai|claude|anthropic|assinatura|paramount|crunchyroll/,'Lazer','Assinaturas e streaming'],
+ [/netflix|spotify|prime video|amazon prime|disney|hbo|globoplay|youtube|apple com|icloud|google one|deezer|chatgpt|openai|claude|anthropic|github|assinatura|paramount|crunchyroll/,'Lazer','Assinaturas e streaming'],
  [/mercado ?livre|magalu|magazine|americanas|shopee|shein|aliexpress|amazon|kabum|casas bahia/,'Pessoais','Compras diversas'],
  [/ifood|rappi|delivery|aiqfome/,'Alimentação','Delivery'],
- [/padaria|panific/,'Alimentação','Padaria'],
+ [/padaria|panific|\bpadoca/,'Alimentação','Padaria'],
  [/hortifruti|sacolao|feira|quitanda|acougue|frutas/,'Alimentação','Feira / Sacolão'],
- [/mercad|supermerc|atacad|assai|carrefour|pao de acucar|sams club|dia |oba /,'Alimentação','Supermercado'],
+ [/mercad|supermerc|atacad|assai|carrefour|\bhirota\b|pao de acucar|sams club|dia |oba /,'Alimentação','Supermercado'],
  [/restaur|lanch|pizz|burger|mcdonald|bk |outback|sushi|churrasc|esfiha|habib/,'Alimentação','Refeição fora de casa'],
  [/cafe|cafeteria|starbucks|sorvet|doceria/,'Alimentação','Café, lanches e outros'],
  [/aluguel|imobili|quinto andar/,'Moradia','Aluguel / Prestação do imóvel'],
  [/condominio|cond /,'Moradia','Condomínio'],
- [/sabesp|cedae|copasa|saneamento|agua /,'Moradia','Água'],
+ [/sabesp|cedae|copasa|saneamento|\bagua /,'Moradia','Água'],
  [/enel|eletropaulo|light |cemig|copel|celesc|coelba|cpfl|energia/,'Moradia','Energia elétrica'],
  [/comgas|gas natural|ultragaz|liquigas|supergasbras|naturgy/,'Moradia','Gás'],
  [/iptu/,'Moradia','IPTU'],
@@ -1295,17 +1295,17 @@ const KW=[
  [/veterin/,'Animal de estimação','Veterinário / Remédio'],
  [/petz|cobasi|pet ?shop|petlove|racao/,'Animal de estimação','Ração'],
  [/unimed|amil|hapvida|sulamerica saude|bradesco saude|notredame|plano de saude/,'Saúde','Plano de saúde'],
- [/farmac|drogar|droga|raia|pacheco|panvel|pague menos/,'Saúde','Medicamentos'],
+ [/farmac|drogar|droga|\braia\b|pacheco|panvel|pague menos/,'Saúde','Medicamentos'],
  [/odonto|dentist/,'Saúde','Dentista'],
  [/psicolog|terapia|acupunt/,'Saúde','Terapia / Psicólogo'],
  [/hospital|clinic|laborat|medic|exame|fleury/,'Saúde','Médicos / Exames'],
- [/academia|smart ?fit|bluefit|bio ritmo|estetic|wellhub|gympass|totalpass/,'Saúde','Academia / Estética'],
+ [/academia|smart ?fit|bluefit|bio ritmo|estetic|wellhub|gympass|total ?pass/,'Saúde','Academia / Estética'],
  [/ipva/,'Transporte','IPVA'],
  [/multa/,'Transporte','Multas'],
  [/licenciamento|detran/,'Transporte','Licenciamento'],
  [/pedagio|sem parar|conectcar|veloe/,'Transporte','Pedágio'],
- [/estacion|estapar|zona azul/,'Transporte','Estacionamento'],
- [/posto|combust|shell|ipiranga|petrobras|br mania|gasolina/,'Transporte','Combustível'],
+ [/estacion|estapar|propark|zona azul/,'Transporte','Estacionamento'],
+ [/posto|combust|abastece ai|shell|ipiranga|petrobras|br mania|gasolina/,'Transporte','Combustível'],
  [/uber|^99\b|\b99 ?(app|pop|taxi|tecnologia|corrida)|taxi|cabify/,'Transporte','Táxi / Aplicativo'],
  [/metro|onibus|bilhete unico|sptrans|cptm/,'Transporte','Ônibus / Metrô'],
  [/seguro auto|auto seguro/,'Transporte','Seguro auto'],
@@ -2264,7 +2264,7 @@ function parseDate(s){s=String(s).trim();let m;
   if(m=s.match(/^(\d{4})(\d{2})(\d{2})/))return`${m[1]}-${m[2]}-${m[3]}`;
   if(m=s.match(/^(\d{4})-(\d{2})-(\d{2})/))return`${m[1]}-${m[2]}-${m[3]}`;
   if(m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/))return`${m[3].length===2?'20'+m[3]:m[3]}-${pad(m[2])}-${pad(m[1])}`;return null}
-function parseOFX(txt){const out=[];const blocks=txt.split(/<STMTTRN>/i).slice(1);
+function parseOFX(txt){const out=[];out.kind=/<CREDITCARDMSGSRS|<CCSTMTRS>/i.test(txt)?'card':/<BANKMSGSRS|<STMTRS>/i.test(txt)?'bank':'';out.org=(txt.match(/<ORG>([^<\r\n]*)/i)||[])[1]||'';out.per=['DTSTART','DTEND'].map(k=>parseDate((txt.match(new RegExp('<'+k+'>([^<\\r\\n]*)','i'))||[])[1]||''));const blocks=txt.split(/<STMTTRN>/i).slice(1);
   for(const b of blocks){const g=t=>{const m=b.match(new RegExp('<'+t+'>([^<\\r\\n]*)','i'));return m?m[1].trim():''};
     const date=parseDate(g('DTPOSTED')),v=parseNum(g('TRNAMT'));if(!date||!isFinite(v))continue;
     out.push({date,v,d:(g('MEMO')||g('NAME')||'Lançamento').replace(/\s+/g,' '),ext:g('FITID')})}return out}
@@ -2310,7 +2310,23 @@ function parsePDFLines(lines){const VAL=/^-?\d{1,3}(?:\.\d{3})*,\d{2}(?:\s?[-DC]
     return{date:r.date,v:r.v,ext:'',d:titleBR([tipo,desc].filter(Boolean).join(' · ')),self:!!H&&norm(desc).trim()===H&&/pix|ted|doc|transf/i.test(tipo+' '+desc),fat:/fatura/i.test(tipo+' '+desc)}})}
 let impF=null;
 $('ifile').onchange=()=>{const f=$('ifile').files[0];if(f)impFile(f)};
-$('idest').addEventListener('change',()=>{if(IMP&&impF)impFile(impF)});
+$('idest').addEventListener('change',()=>{if(IMP&&impF)impFile(impF,true)});
+/* fatura de cartão: em alguns arquivos a compra vem positiva (CSV do Nubank), em outros negativa (OFX) */
+const PGF=/ (pagamento|pgto|pagto|pag) (recebido|efetuado|fatura|(de|da) fatura|debito automatico|(por )?deb(ito)? em (c|conta)|obrigado)/;
+function impPos(R,isCard){if(R.kind==='bank'||!isCard&&R.kind!=='card')return false;const p=R.find(r=>PGF.test(norm(r.d)));if(p)return p.v<0;const n=R.filter(r=>r.v<0).length;return n*2<R.length||n*2===R.length&&R.kind!=='card'}
+/* "Loja - Parcela 2/3" */
+function impParc(d){const m=d.match(/^(.*?)[\s-]*(?:\bparc(?:ela)?\.?\s*|\s-\s)(\d{1,2})\s*(?:\/|de)\s*(\d{1,2})\s*$/i),k=m&&+m[2],n=m&&+m[3];return m&&m[1].trim()&&k>=1&&n>=2&&k<=n&&n<=48?{d:m[1].trim(),k,n}:null}
+/* arquivo de cartão com uma conta escolhida, ou o contrário */
+function impDest(R,f,man){const D=payParse($('idest').value),C=Object.values(S.cards);
+  if(R.kind==='bank'&&D.card)return'<p class="warn">Este arquivo é de uma conta, não de um cartão. Escolha a conta no campo acima.</p>';if(R.kind!=='card'||D.card)return'';
+  if(!C.length)return'<p class="warn">Este arquivo é de um cartão de crédito, e você ainda não tem cartão no app. Cadastre em <a href="#cartoes">Cartões</a> antes de importar, para as compras entrarem na fatura.</p>';
+  const t=norm((f.name||'')+' '+(R.org||'')),c=C.length===1?C:C.filter(c=>norm(c.name).trim().split(' ').some(w=>w.length>2&&t.includes(w)));
+  if(!man&&c.length===1){$('idest').value='c:'+c[0].id;return`<p class="note">É uma fatura de cartão, então escolhi <b>${esc(c[0].name)}</b>. Se for outro, troque no campo acima.</p>`}
+  return'<p class="warn">Este arquivo é de um cartão de crédito. Escolha o cartão no campo acima, para as compras entrarem na fatura.</p>'}
+/* em qual fatura as compras caem, pelo fechamento cadastrado */
+function impFat(){const D=payParse(IMP.dest),c=D.card&&S.cards[D.card];if(!c)return'';const M={};for(const r of IMP.rows)if(r.type==='out'){const m=parcels({card:c.id,date:r.date,v:r.v,n:1})[0].m;M[m]=r2((M[m]||0)+r.v)}const K=Object.keys(M).sort();if(!K.length)return'';
+  if(K.length===1)return`<p class="note">🧾 Compras na fatura de <b>${esc(mName(K[0]))}</b>: <b>${esc(brlR(M[K[0]]))}</b>, com vencimento em ${esc(fdate(dueDate(c,K[0])))}.</p>`;
+  const p=IMP.per||[];return`<p class="${IMP.kind==='card'?'warn':'note'}">🧾 Compras por fatura: ${K.map(m=>`${esc(mShort(m))} ${esc(brlR(M[m]))}`).join(' · ')}.${IMP.kind==='card'?` Se no banco é uma fatura só, confira o dia de fechamento em <a href="#cartoes">Cartões</a> (hoje está dia ${esc(c.close)}${p[0]&&p[1]?`; o arquivo vai de ${esc(fdate(p[0]))} a ${esc(fdate(p[1]))}`:''}).`:''}</p>`}
 /* arquivos recebidos pelo botão Compartilhar do Android (gravados pelo sw.js) */
 async function pdfImage(f){const pdfjs=await import('./lib/pdf.min.mjs');const doc=await pdfjs.getDocument({data:await f.arrayBuffer()}).promise,pg=await doc.getPage(1),v0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(4,1600/v0.width)}),c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);
   await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;return new File([await new Promise(ok=>c.toBlob(ok,'image/png'))],'comprovante.png',{type:'image/png'})}
@@ -2323,28 +2339,30 @@ async function openShared(){const q=new URLSearchParams(location.search);if(!q.h
   if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){try{const t=norm((await pdfLines(await f.arrayBuffer())).map(l=>l.map(x=>x.s).join(' ')).join(' '));
     if(/ (comprovante|recibo|danfe|cupom fiscal) /.test(t)&&!/ (extrato|lancamentos) /.test(t)){openSheet();readReceipt(await pdfImage(f));return}}catch(e){console.error(e)}}
   location.hash='lancamentos';$('imp').open=true;await impFile(f);$('imp').scrollIntoView({block:'start'})}
-async function impFile(f){impF=f;let rows;
+async function impFile(f,man){impF=f;let rows;
   if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){$('iprev').innerHTML='<p class="note">Lendo o PDF…</p>';
     try{rows=parsePDFLines(await pdfLines(await f.arrayBuffer()))}catch(e){console.error(e);IMP=null;$('iprev').innerHTML='<p class="neg">Não consegui ler esse PDF. Ele precisa ter texto (não pode ser foto ou digitalização). Tente exportar em OFX ou CSV.</p>';return}}
   else{let txt=await f.text();if(txt.includes(String.fromCharCode(65533))){try{txt=new TextDecoder('windows-1252').decode(await f.arrayBuffer())}catch(e){}}
-  rows=/<OFX>|<STMTTRN>/i.test(txt)?parseOFX(txt):parseCSV(txt)}
+  rows=/<OFX>|<STMTTRN>/i.test(txt)?parseOFX(txt):parseCSV(txt);if(/^\W*date\W+(category\W+)?title\W+amount\b/i.test(txt))rows.kind='card'/* CSV da fatura do Nubank */}
   if(!rows.length){IMP=null;$('iprev').innerHTML='<p class="neg">Não encontrei lançamentos nesse arquivo. Verifique se é um PDF de extrato, um OFX ou um CSV com colunas de data, descrição e valor.</p>';return}
-  const dest=payParse($('idest').value),isCard=!!dest.card,seen=new Set(Object.values(S.tx).map(t=>t.ext).filter(Boolean)),sig=new Set(Object.values(S.tx).map(t=>t.date+'|'+(+t.v).toFixed(2)+'|'+norm(t.d).trim())),nearS=new Set(Object.values(S.tx).filter(t=>t.type!=='tr'&&!t.ext).map(t=>t.type+'|'+t.date+'|'+(+t.v).toFixed(2))),dsh=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
-  IMP={dest:$('idest').value,rows:rows.map(r=>{const ty=isCard?(r.v>0?'out':'in'):(r.v<0?'out':'in'),v=Math.abs(r.v),s=r.date+'|'+v.toFixed(2)+'|'+norm(r.d).trim();
+  const av=impDest(rows,f,man),dest=payParse($('idest').value),isCard=!!dest.card,cd=isCard||rows.kind==='card',pos=impPos(rows,isCard),PC=Object.values(S.tx).filter(t=>t.card&&t.card===dest.card&&t.type==='out'&&+t.n>1),dd=(a,b)=>Math.abs(new Date(a+'T12:00')-new Date(b+'T12:00'))/864e5,seen=new Set(Object.values(S.tx).map(t=>t.ext).filter(Boolean)),sig=new Set(Object.values(S.tx).map(t=>t.date+'|'+(+t.v).toFixed(2)+'|'+norm(t.d).trim())),nearS=new Set(Object.values(S.tx).filter(t=>t.type!=='tr'&&!t.ext).map(t=>t.type+'|'+t.date+'|'+(+t.v).toFixed(2))),dsh=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
+  IMP={dest:$('idest').value,av,kind:rows.kind,per:rows.per,rows:rows.map(r=>{const ty=pos?(r.v>0?'out':'in'):(r.v<0?'out':'in'),v=Math.abs(r.v),s=r.date+'|'+v.toFixed(2)+'|'+norm(r.d).trim();
     const ext=r.ext||('h'+s),cf=catFor(r.d,ty),c=r.self?'Outros':cf.c,sb=r.self?'':cf.s,dup=seen.has(ext)||sig.has(s);
-    const fat=r.fat&&!isCard&&Object.keys(S.cards).length>0,near=!dup&&[-1,0,1].some(n=>nearS.has(ty+'|'+dsh(r.date,n)+'|'+v.toFixed(2)));return{...r,v,type:ty,c,c0:c,s:sb,s0:sb,ext,dup,fat,near,on:!dup&&!near&&!(isCard&&ty==='in')&&!r.self&&!fat}})};renderImp()};
+    const fat=r.fat&&!isCard&&Object.keys(S.cards).length>0,near=!dup&&[-1,0,1].some(n=>nearS.has(ty+'|'+dsh(r.date,n)+'|'+v.toFixed(2)));
+    const pg=cd&&ty==='in'&&PGF.test(norm(r.d)),est=isCard&&ty==='in'&&!pg,pc=isCard&&ty==='out'?impParc(r.d):null,pj=!!pc&&!dup&&PC.some(t=>+t.n===pc.n&&Math.abs(t.v/pc.n-v)<=.02&&(dd(r.date,t.date)<=5||dd(r.date,addMon(t.date,pc.k-1))<=5));
+    return{...r,v,type:ty,c,c0:c,s:sb,s0:sb,ext,dup,fat,near,pg,est,pc,pj,on:!dup&&!near&&!pj&&!pg&&!est&&!(isCard&&ty==='in')&&!r.self&&!fat}})};renderImp()};
 function renderImp(){if(!IMP){$('iprev').innerHTML='';return}const R=IMP.rows,n=R.filter(r=>r.on).length;
-  $('iprev').innerHTML=`<div class="sum"><span><b>${R.length}</b> no arquivo</span><span><b>${R.filter(r=>r.dup).length}</b> já importados</span><span><b>${n}</b> selecionados</span></div>${R.some(r=>r.near)?'<p class="note">Desmarquei os lançamentos com mesmo valor e data de algo que você já lançou à mão ou por comprovante ("parece já lançado").</p>':''}${R.some(r=>r.self||r.fat)?'<p class="note">Desmarquei as transferências entre contas suas e os pagamentos de fatura de cartão, para o mesmo dinheiro não contar duas vezes. Marque de novo se quiser importar.</p>':''}<ul class="ip">${R.map((r,i)=>`<li class="${r.dup?'dup':''}"><input type="checkbox" data-ii="${i}" ${r.on?'checked':''} aria-label="Importar ${esc(r.d)}"><span class="dt s">${esc(fdate(r.date))}</span><span>${esc(r.d)}${r.dup?' <span class="tag">já existe</span>':r.near?' <span class="tag">parece já lançado</span>':r.self?' <span class="tag">transferência sua</span>':r.fat?' <span class="tag">pagamento de fatura</span>':''}</span><span class="v ${r.type==='in'?'in':''}">${r.type==='in'?'+':'−'} ${esc(brlR(r.v))}</span><button type="button" class="catb" data-icb="${i}" aria-label="Categoria: ${esc(clab(r.c,r.s))}">${esc(clab(r.c,r.s))} ▾</button></li>`).join('')}</ul><div class="btns"><button class="pri" id="igo" ${n?'':'disabled'}>Importar ${n} lançamentos</button><button id="ino">Cancelar</button></div>`}
+  $('iprev').innerHTML=`<div class="sum"><span><b>${R.length}</b> no arquivo</span><span><b>${R.filter(r=>r.dup).length}</b> já importados</span><span><b>${n}</b> selecionados</span></div>${IMP.av||''}${impFat()}${R.some(r=>r.pg)?'<p class="note">Desmarquei o pagamento da fatura: o app já desconta a fatura da conta no vencimento.</p>':''}${R.some(r=>r.est)?'<p class="note">Estorno: marque só se a compra devolvida também estiver lançada. Ele volta como dinheiro na conta que paga o cartão.</p>':''}${R.some(r=>r.near)?'<p class="note">Desmarquei os lançamentos com mesmo valor e data de algo que você já lançou à mão ou por comprovante ("parece já lançado").</p>':''}${R.some(r=>r.self||r.fat)?'<p class="note">Desmarquei as transferências entre contas suas e os pagamentos de fatura de cartão, para o mesmo dinheiro não contar duas vezes. Marque de novo se quiser importar.</p>':''}<ul class="ip">${R.map((r,i)=>`<li class="${r.dup?'dup':''}"><input type="checkbox" data-ii="${i}" ${r.on?'checked':''} aria-label="Importar ${esc(r.d)}"><span class="dt s">${esc(fdate(r.date))}</span><span>${esc(r.d)}${r.dup?' <span class="tag">já existe</span>':r.near?' <span class="tag">parece já lançado</span>':r.self?' <span class="tag">transferência sua</span>':r.fat||r.pg?' <span class="tag">pagamento de fatura</span>':r.est?' <span class="tag">estorno</span>':r.pj?' <span class="tag">parcela já lançada</span>':r.pc&&r.pc.k===1?` <span class="tag">entra como ${r.pc.n}x, total ${esc(brlR(r2(r.v*r.pc.n)))}</span>`:''}</span><span class="v ${r.type==='in'?'in':''}">${r.type==='in'?'+':'−'} ${esc(brlR(r.v))}</span><button type="button" class="catb" data-icb="${i}" aria-label="Categoria: ${esc(clab(r.c,r.s))}">${esc(clab(r.c,r.s))} ▾</button></li>`).join('')}</ul><div class="btns"><button class="pri" id="igo" ${n?'':'disabled'}>Importar ${n} lançamentos</button><button id="ino">Cancelar</button></div>`}
 $('iprev').addEventListener('change',e=>{if(!IMP)return;const i=e.target.dataset.ii,c=e.target.dataset.ic;if(i!=null){IMP.rows[i].on=e.target.checked;renderImp()}if(c!=null)setImpCat(c,...splitCat(e.target.value))});
 function setImpCat(c,nc,ns){const r=IMP.rows[c];r.c=nc;r.s=ns;
   IMP.rows.forEach((x,j)=>{if(j!=c&&x.type===r.type&&x.c===x.c0&&x.s===x.s0&&rkey(x.d)&&rkey(x.d)===rkey(r.d)){x.c=r.c;x.s=r.s}});renderImp()}
 $('iprev').addEventListener('click',e=>{if(!IMP)return;const cb=e.target.closest('[data-icb]');if(cb){const i=+cb.dataset.icb;pickCat(IMP.rows[i].type,(c,sb)=>setImpCat(i,c,sb));return}if(e.target.id==='ino'){IMP=null;$('ifile').value='';renderImp()}
   if(e.target.id==='igo'){const dest=payParse(IMP.dest),L=[],rules={};let i=0;
     for(const r of IMP.rows.filter(r=>r.on)){const t={id:nid('i')+(i++),type:r.type,d:r.d,v:Math.round(r.v*100)/100,c:r.c,s:r.s||'',date:r.date,ts:Date.now()+i,ext:r.ext};
-      if(dest.card&&r.type==='out'){t.card=dest.card;t.n=1}else t.acct=dest.acct||(dest.card?cardAcct(dest.card):defAcct());
+      if(dest.card&&r.type==='out'){t.card=dest.card;t.n=1;/* a 1ª parcela entra como a compra inteira; as próximas são reconhecidas */if(r.pc&&r.pc.k===1){t.n=r.pc.n;t.v=r2(r.v*r.pc.n);t.d=r.pc.d}}else t.acct=dest.acct||(dest.card?cardAcct(dest.card):defAcct());
       if(r.c!==r.c0||r.s!==r.s0){const k=rkey(r.d);if(k)rules[k]={c:r.c,s:r.s||''}}L.push(['tx',t.id,t])}
     for(const[k,c]of Object.entries(rules))L.push(['rules',k,{id:k,k,...c}]);
-    const n=L.filter(x=>x[0]==='tx').length;IMP=null;$('ifile').value='';renderImp();putMany(L);toast(n+' lançamentos importados')}});
+    const ids=L.filter(x=>x[0]==='tx').map(x=>x[1]),n=ids.length,ms=dest.card?[...new Set(L.filter(x=>x[0]==='tx'&&x[2].card).map(x=>parcels(x[2])[0].m))].sort():[];IMP=null;$('ifile').value='';renderImp();putMany(L);last={ms:12000,delMany:ids};toast(`${n} ${n===1?'lançamento importado':'lançamentos importados'}${ms.length===1?` na fatura de ${mShort(ms[0])}`:''}`)}});
 
 /* contas fixas */
 function billClick(e){const b=e.target.closest('button');if(!b)return;
