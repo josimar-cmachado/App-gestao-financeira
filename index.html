@@ -214,7 +214,8 @@ dialog#sheet::backdrop,dialog#catdlg::backdrop{background:rgba(0,0,0,.45)}
 .gd{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:16px}.gd p{margin:8px 0}
 body.locked>*:not(#lock){display:none!important}
 #lock{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink)}#lock[open]{display:grid;place-items:center}#lock::backdrop{background:var(--bg)}
-#lkcfg{border:0;border-radius:20px;padding:0;background:var(--bg);color:var(--ink);width:min(94vw,400px)}#lkcfg::backdrop{background:rgba(0,0,0,.55)}
+#lkcfg,#lpd{border:0;border-radius:20px;padding:0;background:var(--bg);color:var(--ink);width:min(94vw,400px)}#lkcfg::backdrop,#lpd::backdrop{background:rgba(0,0,0,.55)}
+.dng{background:var(--red);border-color:var(--red);color:var(--bg);font-weight:600}.dgl{color:var(--red)}#lpd ul{margin:0;padding-left:20px;list-style:disc;display:grid;gap:8px}#lpd li{display:list-item}#lpd h2{margin:0}#lpd{width:min(94vw,400px)}#lpd .lk{width:auto}#lpb{margin-top:20px}
 .lk,#lks1,#lks2{display:grid;gap:12px}.lk{padding:24px;width:min(100vw,380px)}#lock .lk{text-align:center}.lk p{margin:0}.lk p:empty{display:none}.lk input{font-size:24px;text-align:center;letter-spacing:.3em}.lk button{min-height:48px}.lki{font-size:40px;line-height:1}.lk .lkf{border:0;background:none;color:var(--gd);text-decoration:underline}
 .lkc{font:600 24px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-align:center;border:1.5px dashed var(--g);border-radius:12px;padding:14px;user-select:all}
 .its li .in{color:var(--ink)}.pr summary>:nth-child(even):not([style]){text-align:right}.its ul{list-style:none;margin:10px 0;padding:0;display:grid;gap:10px}.its li{display:grid;grid-template-columns:64px 56px minmax(0,1fr) 44px;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}.its li .in{grid-column:1/-1}.its input{width:100%;min-height:44px;font-size:16px}.its li.bad{border-left:3px solid var(--amb);padding-left:8px}.its .u{color:var(--mut);font-size:14px}
@@ -310,6 +311,7 @@ html{scroll-padding:76px 0 96px}
   <details class="hlp"><summary>Como os lançamentos são contados</summary><p class="note">Compras no cartão entram nas despesas no mês do vencimento da fatura. Não lance o pagamento da fatura, para não contar duas vezes. A categoria Investimento conta como dinheiro guardado. Busque também por etiqueta.</p></details>
   <div class="tools"><input id="q" type="search" placeholder="Buscar descrição, produto, categoria ou etiqueta" aria-label="Buscar"><select id="qc" aria-label="Filtrar categoria"></select><select id="qa" aria-label="Filtrar conta"></select></div>
   <ul class="tx" id="list"></ul>
+  <button type="button" class="dgl" id="lpb" hidden></button>
 </div>
 
 <!-- CONTAS FIXAS -->
@@ -601,7 +603,11 @@ html{scroll-padding:76px 0 96px}
     <div class="btns"><button type="button" class="pri" id="lkon">Criar senha</button><button type="button" id="lkbio" hidden></button><button type="button" id="lkchg" hidden>Trocar senha</button><button type="button" id="lkoff" hidden>Desativar bloqueio</button></div>
     <label class="l" id="lktl" style="max-width:22em;margin-top:12px" hidden>Pedir a senha de novo<select id="lkt"><option value="0">Sempre que sair do app</option><option value="1">Após 1 minuto fora do app</option><option value="5">Após 5 minutos fora do app</option></select></label>
     <p class="note hp">O bloqueio vale só neste aparelho e impede que alguém com o celular na mão abra o app. Ele não criptografa os dados: mantenha também o bloqueio de tela do celular.</p></section>
-  <p class="note" id="appv" style="margin-top:24px">Versão 36</p>
+  <section id="lpbox" hidden><h2>Limpar lançamentos</h2><p class="note" id="lpst"></p>
+    <label class="l" style="max-width:22em">Mês<select id="lpm"></select></label>
+    <div class="btns" style="margin-top:12px"><button type="button" class="dgl" id="lpmes">Limpar este mês</button><button type="button" class="dgl" id="lpall">Limpar todos os meses</button></div>
+    <p class="note hp">Apaga despesas, receitas e transferências lançadas. Suas contas, cartões, contas fixas, orçamento, metas, investimentos e veículos continuam cadastrados. O app sempre pede a digital ou a senha antes de apagar.</p></section>
+  <p class="note" id="appv" style="margin-top:24px">Versão 37</p>
 </div>
 
 </main>
@@ -649,6 +655,8 @@ html{scroll-padding:76px 0 96px}
   <label class="l">Nova senha<input id="lkn1" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label><label class="l">Repita a senha<input id="lkn2" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label><p class="neg" id="lkcm" role="alert"></p>
   <button type="submit" class="pri" id="lkcs">Continuar</button><button type="button" id="lkcx">Cancelar</button></div>
   <div id="lks2" hidden><p>Guarde este código fora do celular, em papel ou com alguém de confiança. Ele abre o app se você esquecer a senha e <b>não será mostrado de novo</b>.</p><div class="lkc" id="lkcode"></div><button type="button" id="lkcp">Copiar código</button><button type="button" class="pri" id="lkok">Já guardei, ativar bloqueio</button></div></form></dialog>
+<dialog id="lpd" aria-labelledby="lph"><div class="lk"><h2 id="lph"></h2><p id="lpp"></p><ul id="lpl"></ul><p class="note" id="lpk"></p>
+  <button type="button" id="lpbk">Baixar backup antes</button><button type="button" class="dng" id="lpok"></button><button type="button" id="lpx">Cancelar</button></div></dialog>
 <dialog id="camdlg" aria-label="Câmera"><div class="cam"><video id="camv" playsinline muted autoplay></video><div class="camf" aria-hidden="true"></div>
   <div class="camt"><b id="camt" role="status">Coloque a nota dentro da moldura</b><span class="camq" id="camqr" hidden>✓ QR Code lido</span></div>
   <div class="camb"><button type="button" id="camx">Cancelar</button><button type="button" class="camshot" id="camgo" aria-label="Tirar foto" autofocus></button><button type="button" id="camtorch" aria-label="Lanterna" hidden>🔦</button><span id="camsp"></span></div></div></dialog>
@@ -1513,7 +1521,7 @@ function render(){
   {const td=today(),n=occ(NOW).filter(o=>!o.paid&&o.f.type==='out'&&o.date<td).length;$('mdot').hidden=!n;$('mfx').textContent=n?n+(n>1?' contas atrasadas':' conta atrasada'):'O que se repete todo mês';$('mfx').className=n?'late':''}
   $('bal').textContent=brl(d.bal);$('inc').textContent=brl(d.inc);$('exp').textContent=brl(d.exp);$('inv').textContent=brl(d.inv);
   payOpts();
-  ({visao:rVisao,lancamentos:renderTx,fixas:renderFixed,cartoes:renderCards,orcamento:renderBud,patrimonio:renderWorth,relatorios:renderReport,renda:renderRenda,investir:renderInvest,carteira:renderCart,veiculos:renderVe,resumo:renderResumo,mais(){},ajustes(){bkInfo();avInfo();avCal();lkInfo();gdInfo()}})[view]();
+  ({visao:rVisao,lancamentos:renderTx,fixas:renderFixed,cartoes:renderCards,orcamento:renderBud,patrimonio:renderWorth,relatorios:renderReport,renda:renderRenda,investir:renderInvest,carteira:renderCart,veiculos:renderVe,resumo:renderResumo,mais(){},ajustes(){bkInfo();avInfo();avCal();lkInfo();gdInfo();lpInfo()}})[view]();
   fillProf();
   if(ready&&!autoBusy)setTimeout(autoRun);
   avSync();
@@ -2009,6 +2017,7 @@ function renderTx(){
   const rows=all.filter(t=>(!q||norm(t.d+' '+t.c+' '+(t.s||'')+' '+(t.tags||[]).join(' ')+' '+(t.items||[]).map(i=>i.n).join(' ')).includes(q))&&(!qc||t.c===splitCat(qc)[0]&&(!splitCat(qc)[1]||t.s===splitCat(qc)[1]))&&(!qa||inAcct(t)));
   $('list').innerHTML=rows.length?rows.map(txRow).join('')
     :`<li class="empty">${all.length?'Nenhum lançamento com esse filtro.':'Nenhum lançamento em '+esc(mName(cur))+'.'+(Object.keys(S.tx).length?'':' <button type="button" id="demo">Carregar exemplos</button>')}</li>`;
+  $('lpb').hidden=!lkCan()||!all.length||!!(q||qc||qa);$('lpb').textContent=`Limpar lançamentos de ${mShort(cur)}`;
   setOpts($('qc'),'<option value="">Todas as categorias</option>'+catSelect('out')+catSelect('in').replace(/<optgroup label="/g,'<optgroup label="Receita: '));
 }
 function billRow(o){const td=today(),late=!o.paid&&o.date<td,dd=Math.round((new Date(o.date+'T12:00')-new Date(td+'T12:00'))/864e5),soon=!o.paid&&!late&&dd<=5,pn=payName(o.f.pay);
@@ -2343,7 +2352,7 @@ $('goals').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(b.dataset.ge){const g=S.goals[b.dataset.ge];gedit=g.id;fold('gf',true);$('gn').value=g.n;$('gv').value=fmtIn(g.v);$('gs').value=fmtIn(g.s);$('gd').value=g.date;$('gb').textContent='Salvar';$('gn').focus()}
   if(b.dataset.gx){last={goal:S.goals[b.dataset.gx]};put('goals',b.dataset.gx,null);toast('Meta excluída')}});
 document.addEventListener('focusout',e=>{const i=e.target;if(!i.matches||!i.matches('input[inputmode=decimal]')||i.matches('#vge,#vgg,#vlkm,#vlme,#vlbk,#vkm,#vpr,#vlt,#ioq,#iop,#rft,#pvq,#sr,#dj,[data-p=taxa],[data-p=ipca]'))return;const n=num(i.value);if(i.value.trim()&&isFinite(n))i.value=fmtIn(n)||'0,00'});
-let tt;function toast(m){$('tmsg').textContent=m;$('undo').hidden=!last;$('toast').style.display='flex';clearTimeout(tt);tt=setTimeout(()=>{$('toast').style.display='none';last=null},last?6000:3500)}
+let tt;function toast(m){$('tmsg').textContent=m;$('undo').hidden=!last;$('toast').style.display='flex';clearTimeout(tt);tt=setTimeout(()=>{$('toast').style.display='none';last=null},last?last.ms||6000:3500)}
 $('undo').onclick=()=>{const l=last;if(l){if(l.delMany){putMany(l.delMany.map(id=>['tx',id,null]))}else if(l.del){put('tx',l.del,null);if(l.fx)put('fixed',l.fx,null)}else if(l.fixed)put('fixed',l.fixed.id,l.fixed);else if(l.card)put('cards',l.card.id,l.card);else if(l.goal)put('goals',l.goal.id,l.goal);else if(l.acct)put('accts',l.acct.id,l.acct);else if(l.asset)put('assets',l.asset.id,l.asset);else if(l.debt)put('debts',l.debt.id,l.debt);else if(l.undo)putMany(l.undo);else if(l.pvu)putMany([['pv',l.pvu.id,l.pvu],...l.txs.map(t=>['tx',t.id,t])]);else if(l.rfu)putMany([['rf',l.rfu.id,l.rfu],...l.txs.map(t=>['tx',t.id,t])]);else if(l.op)putMany([['ops',l.op.id,l.op],...(l.optx?[['tx',l.optx.id,l.optx]]:[])]);else put('tx',l.id,l)}last=null;$('toast').style.display='none'};
 
 /* relatórios: exportar */
@@ -2498,16 +2507,16 @@ const lkRand=n=>crypto.getRandomValues(new Uint8Array(n)),lkClean=t=>t.toUpperCa
 const lkWait=()=>locked?new Promise(ok=>lkWaiters.push(ok)):Promise.resolve();
 function lkInit(){try{LK=JSON.parse(localStorage.getItem(LKK)||'null')}catch(e){LK=null}if(!lkCan()||!LK||!LK.h){LK=lkCan()?null:LK;return}
   let at=0;try{at=+sessionStorage.getItem('fin-un')||0}catch(e){}const ago=Date.now()-at;if(lkSkip||(at&&ago>=0&&ago<LK.t*6e4))return;lkLock()}
-function lkShow(ask){lkRec=false;$('lkp').textContent=ask||'Digite a senha para abrir.';$('lkx').hidden=!lkAsk;$('lkuse').hidden=!LK.cred;$('lkm').textContent='';lkMode();if(!$('lock').open)$('lock').showModal();if(LK.cred)lkBio();else setTimeout(()=>$('lkpin').focus(),60)}
+function lkShow(ask){lkRec=false;$('lkp').textContent=ask||'Digite a senha para abrir.';$('lkx').hidden=!lkAsk;$('lkuse').hidden=!LK.cred;$('lkm').textContent='';lkMode();$('lock').setAttribute('closedby',lkAsk?'closerequest':'none');if(!$('lock').open)$('lock').showModal();if(LK.cred)lkBio();else setTimeout(()=>$('lkpin').focus(),60)}
 function lkMode(){const i=$('lkpin');i.value='';$('lkll').textContent=lkRec?'Código de recuperação':'Senha';i.type=lkRec?'text':'password';i.inputMode=lkRec?'text':'numeric';i.maxLength=lkRec?20:8;$('lkforg').textContent=lkRec?'Voltar para a senha':'Esqueci a senha';
-  $('lkp').textContent=lkRec?'Digite o código que você guardou ao criar a senha. Sem ele, a saída é limpar os dados deste site no navegador e restaurar o último backup do Drive.':lkAsk?'Confirme que é você.':'Digite a senha para abrir.'}
+  $('lkp').textContent=lkRec?'Digite o código que você guardou ao criar a senha. Sem ele, a saída é limpar os dados deste site no navegador e restaurar o último backup do Drive.':lkAsk?lkMsg||'Confirme que é você.':'Digite a senha para abrir.';$('lkgo').textContent=lkAsk&&!lkRec?'Confirmar':'Entrar'}
 function lkLock(){if(locked||!LK)return;if(lkAsk){const f=lkAsk;lkAsk=null;f(false)}if($('lkcfg').open)$('lkcfg').close();locked=true;document.body.classList.add('locked');lkShow()}
 function lkOpen(){if(lkAC){lkAC.abort();lkAC=null}const f=lkAsk;lkAsk=null;locked=false;lkAway=0;LK&&(LK.fail=0,LK.until=0);if(LK)lkSave();document.body.classList.remove('locked');if($('lock').open)$('lock').close();if(f)f(true);const w=lkWaiters;lkWaiters=[];w.forEach(x=>x())}
 /* pede a senha de novo antes de mexer no bloqueio */
-const lkConfirm=()=>new Promise(ok=>{lkAsk=ok;lkShow('Confirme que é você.')});
+let lkMsg='';const lkConfirm=(msg='')=>new Promise(ok=>{lkMsg=msg;lkAsk=ok;lkShow(msg||'Confirme que é você.')});
 async function lkTry(){const v=$('lkpin').value,left=Math.ceil(((LK.until||0)-Date.now())/1000);if(lkBusy)return;if(left>0){$('lkm').textContent=`Muitas tentativas. Espere ${left} segundos.`;return}if(!v){$('lkm').textContent=lkRec?'Digite o código.':'Digite a senha.';return}
   lkBusy=true;$('lkgo').disabled=true;let ok=false;try{ok=lkRec?await lkHash(lkClean(v),LK.salt)===LK.r:await lkHash(v,LK.salt)===LK.h}catch(e){console.error(e)}lkBusy=false;$('lkgo').disabled=false;
-  if(!LK||!$('lock').open)return;if(ok){const rec=lkRec;if(rec){const ask=lkAsk;lkAsk=null;if(ask)ask(false);LK=null;lkSave()}lkOpen();if(rec){lkInfo();toast('Bloqueio desativado. Crie uma senha nova em Relatórios.')}return}
+  if(!LK||!$('lock').open)return;if(ok){const rec=lkRec;if(rec){const ask=lkAsk;lkAsk=null;if(ask)ask(false);LK=null;lkSave()}lkOpen();if(rec){lkInfo();toast('Bloqueio desativado. Crie uma senha nova em Ajustes.')}return}
   LK.fail=(LK.fail||0)+1;if(LK.fail>=5)LK.until=Date.now()+Math.min(3600,30*2**(LK.fail-5))*1000;lkSave();$('lkpin').value='';$('lkpin').focus();
   $('lkm').textContent=LK.until>Date.now()?`Muitas tentativas. Espere ${Math.ceil((LK.until-Date.now())/1000)} segundos.`:lkRec?'Código incorreto.':'Senha incorreta.'}
 async function lkBio(){if(!LK||!LK.cred||document.hidden)return;if(lkAC)lkAC.abort();const ac=lkAC=new AbortController();
@@ -2534,10 +2543,43 @@ $('lkon').onclick=lkSetup;$('lkchg').onclick=async()=>{if(await lkConfirm())lkSe
 $('lkoff').onclick=async()=>{if(await lkConfirm()){LK=null;lkSave();lkInfo();toast('Bloqueio desativado')}};
 $('lkbio').onclick=async()=>{if(!LK.cred){lkBioOn();return}if(await lkConfirm()){LK.cred='';lkSave();lkInfo()}};
 $('lkt').onchange=()=>{if(LK){LK.t=+$('lkt').value;lkSave()}};
-function lkLeave(){if(!LK||locked)return;lkAway=Date.now();try{sessionStorage.setItem('fin-un',String(lkAway))}catch(e){}}
+let lkPr=false;function lkLeave(){if(!LK||locked)return;lkPr=!!(lkAsk&&lkAC);lkAway=Date.now();try{sessionStorage.setItem('fin-un',String(lkAway))}catch(e){}}
 addEventListener('pagehide',lkLeave);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){lkLeave();return}if(locked){if(LK.cred&&!lkAC)lkBio();return}if(LK&&lkAway&&!lkBusy&&Date.now()-lkAway>=LK.t*6e4)lkLock();lkAway=0});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){lkLeave();return}if(locked){if(LK.cred&&!lkAC)lkBio();return}if(LK&&lkAway&&!lkBusy&&Date.now()-lkAway>=Math.max(LK.t*6e4,lkPr?6e4:0))lkLock();lkAway=0});
 addEventListener('storage',e=>{if(e.key===LKK&&!locked){try{LK=JSON.parse(e.newValue||'null')}catch(x){}lkInfo()}});
+
+/* ---------- limpar lançamentos ----------
+   Só apaga depois da digital ou da senha. Contas, cartões, contas fixas, investimentos e veículos ficam. */
+const lpSel=m=>Object.values(S.tx).filter(t=>m==='*'||t.date.slice(0,7)===m),lpN=n=>n+(n===1?' lançamento':' lançamentos');
+function lpInfo(){$('lpbox').hidden=!lkCan();if($('lpbox').hidden)return;const C={};for(const t of Object.values(S.tx)){const m=t.date.slice(0,7);C[m]=(C[m]||0)+1}const ms=Object.keys(C).sort().reverse(),n=Object.keys(S.tx).length,v=$('lpm').value;
+  setOpts($('lpm'),ms.map(m=>`<option value="${esc(m)}">${esc(cap(mName(m)))} (${C[m]})</option>`).join(''));if(ms.length)$('lpm').value=C[v]?v:C[cur]?cur:ms[0];
+  $('lpm').disabled=$('lpmes').disabled=$('lpall').disabled=!n;$('lpst').textContent=n?`${lpN(n)} em ${ms.length} ${ms.length>1?'meses':'mês'}.`:'Nenhum lançamento para limpar.'}
+function lpCash(ids){const t=S.tx,p=PARC;try{const a=worth().cash;S.tx=Object.fromEntries(Object.entries(t).filter(([k])=>!ids.has(k)));PARC=p.filter(x=>!ids.has(x.t.id));return[a,worth().cash]}finally{S.tx=t;PARC=p}}
+let lpM='';
+function lpAsk(m){const L=lpSel(m);if(!L.length)return;
+  if(!LK){if(confirm('Para limpar lançamentos, o app precisa de uma senha ou da sua digital. Criar a senha agora?'))lkSetup();return}
+  lpM=m;const n=L.length,ms=[...new Set(L.map(t=>t.date.slice(0,7)))].sort(),pc=L.filter(t=>t.card&&(+t.n||1)>1).length,fx=L.filter(t=>t.fx).length,iv=L.filter(t=>/^(op|rf|pv|vr)-/.test(t.id)).length,[a,b]=lpCash(new Set(L.map(t=>t.id))),r=[];
+  $('lph').textContent=`Apagar ${lpN(n)}?`;$('lpp').textContent=m!=='*'?`Tudo o que foi lançado em ${mName(m)}.`:ms.length>1?`Todos os meses, de ${mName(ms[0])} a ${mName(ms[ms.length-1])}.`:`Tudo o que foi lançado (${mName(ms[0])}).`;
+  if(Math.abs(a-b)>.004)r.push(`O saldo das contas hoje passa de ${brl(a)} para ${brl(b)}.`);
+  if(pc)r.push(`${pc} ${pc>1?'compras parceladas saem':'compra parcelada sai'} por inteiro, com as parcelas dos outros meses.`);
+  if(fx)r.push(`${fx} ${fx>1?'contas fixas voltam':'conta fixa volta'} a aparecer em aberto.`);
+  if(iv)r.push('Investimentos e registros de veículos continuam; sai só o dinheiro que eles movimentaram.');
+  $('lpl').innerHTML=r.map(x=>`<li>${esc(x)}</li>`).join('');$('lpl').hidden=!r.length;
+  let d='';try{d=localStorage.getItem('fin-bk')||''}catch(e){}$('lpk').textContent=d?`Último backup: ${fdate(d)}.`:'Você ainda não fez nenhum backup.';
+  $('lpok').textContent=LK.cred?'Apagar com digital ou senha':'Apagar com senha';$('lpok').disabled=false;$('lpd').showModal();$('lpx').focus()}
+$('lpx').onclick=()=>$('lpd').close();
+$('lpbk').onclick=async()=>{await saveFile(`financas-backup-${today()}.json`,bkJSON());bkMark();$('lpk').textContent='Backup baixado neste aparelho.'};
+$('lpok').onclick=async()=>{const m=lpM,L0=lpSel(m);$('lpd').close();if(!L0.length||!await lkConfirm(`Confirme para apagar ${lpN(L0.length)}.`))return;
+  /* guarda no Drive como estava e protege esse arquivo de ser trocado pelo backup já limpo */
+  if(GD.on&&gdOK()&&GD.dirty&&navigator.onLine){toast('Guardando um backup no Drive antes…');clearTimeout(gdT);await Promise.race([gdBackup(),new Promise(ok=>setTimeout(ok,8000))])}
+  if(GD.fid&&GD.fday===today()){GD.keep=[...new Set([...(GD.keep||[]),GD.fid])].slice(-60);gdSave()}
+  const L=lpSel(m),lim=addM(NOW,-3),sk={};
+  /* conta fixa automática: marca o mês como pulado, senão o app lança de novo sozinho */
+  for(const t of L){const f=t.fx&&S.fixed[t.fx],k=t.date.slice(0,7);if(f&&f.auto&&k>=lim&&!(f.skip||[]).includes(k))(sk[f.id]=sk[f.id]||[]).push(k)}
+  const fs=Object.keys(sk).map(id=>S.fixed[id]);last={ms:12000,undo:[...L.map(t=>['tx',t.id,t]),...fs.map(f=>['fixed',f.id,f])]};
+  putMany([...L.map(t=>['tx',t.id,null]),...fs.map(f=>['fixed',f.id,{...f,skip:[...(f.skip||[]),...sk[f.id].sort()].slice(-24)}])]);
+  toast(`${lpN(L.length)} ${L.length===1?'apagado':'apagados'}`)};
+$('lpmes').onclick=()=>lpAsk($('lpm').value);$('lpall').onclick=()=>lpAsk('*');$('lpb').onclick=()=>lpAsk(cur);
 
 /* ---------- backup automático no Google Drive ----------
    Login por redirecionamento (OAuth no navegador, sem servidor). O código do cliente é público por natureza:
@@ -2574,11 +2616,11 @@ async function gdFolder(){const f=(await gdFind(gdProp('fin','pasta')))[0];if(f)
 function gdBackup(){return gdBusy||(gdBusy=gdBackup0().then(ok=>{gdBusy=null;gdInfo();if(ok&&GD.dirty)gdPlan();return ok}))}
 async function gdBackup0(){const n=Object.keys(S.tx).length;if(!GD.on||!gdOK()||!n||LSERR||BADRAW)return false;const rev=gdRev,day=today();if(!GD.dev)GD.dev=nid('d');gdInfo('Enviando backup…');
   try{if(!GD.email){try{GD.email=((await gdJ('drive/v3/about?fields=user(emailAddress)')).user||{}).emailAddress||''}catch(e){if(e.status!==404)throw e}}
-    const mineF=await gdFind([gdProp('fin','bk'),gdProp('dev',GD.dev)].join(' and ')),old=mineF.find(f=>(f.appProperties||{}).dia===day),b='fin'+Math.random().toString(36).slice(2)+Date.now();
+    const mineF=await gdFind([gdProp('fin','bk'),gdProp('dev',GD.dev)].join(' and ')),old=mineF.find(f=>(f.appProperties||{}).dia===day&&!(GD.keep||[]).includes(f.id)),b='fin'+Math.random().toString(36).slice(2)+Date.now();
     const meta=old?{appProperties:{n:String(n)}}:{name:`financas-backup-${day}.json`,mimeType:'application/json',parents:[await gdFolder()],appProperties:{fin:'bk',dev:GD.dev,dia:day,n:String(n)}};
     const body=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${bkJSON()}\r\n--${b}--`;
-    await gdFetch(`upload/drive/v3/files${old?'/'+old.id:''}?uploadType=multipart&fields=id`,{method:old?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body});
-    GD.last=Date.now();GD.err='';if(rev===gdRev)GD.dirty=false;gdSave();bkMark();
+    const up=await gdJ(`upload/drive/v3/files${old?'/'+old.id:''}?uploadType=multipart&fields=id`,{method:old?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body});
+    GD.last=Date.now();GD.fid=up.id||old&&old.id||'';GD.fday=day;GD.err='';if(rev===gdRev)GD.dirty=false;gdSave();bkMark();
     const days=mineF.filter(f=>f!==old).sort((a,b)=>String((b.appProperties||{}).dia).localeCompare(String((a.appProperties||{}).dia)));
     for(const f of days.slice(29))try{await gdFetch('drive/v3/files/'+f.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:'{"trashed":true}'})}catch(e){console.error(e)}
     return true}

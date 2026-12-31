@@ -118,6 +118,10 @@ Por isso, faça **backup** de vez em quando: **Mais → Ajustes → Backup dos s
 
 Em **Mais → Ajustes → Bloqueio do app**, crie uma senha de 4 a 8 números e, se quiser, ative a digital ou o rosto. O app mostra um código de recuperação uma única vez: guarde-o fora do celular. O bloqueio vale só no aparelho em que foi criado, não vai para o backup e **não criptografa os dados**.
 
+## Limpar lançamentos
+
+Em **Mais → Ajustes → Limpar lançamentos**, escolha o mês e toque em **Limpar este mês**, ou em **Limpar todos os meses**. Também há um botão no fim da lista de **Lançamentos**. O app mostra o que vai mudar e só apaga depois da digital ou da senha do bloqueio; sem senha criada, ele pede para criar uma antes. Contas, cartões, contas fixas, orçamento, metas, investimentos e veículos continuam cadastrados. Logo depois, dá para tocar em **Desfazer** por 12 segundos.
+
 ## Publicar no GitHub Pages
 
 Em **Settings → Pages**, escolha **Deploy from a branch**, branch **main** e pasta **/ (root)**.
