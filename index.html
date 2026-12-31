@@ -192,6 +192,8 @@ dialog#sheet::backdrop,dialog#catdlg::backdrop{background:rgba(0,0,0,.45)}
 .camb button{background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:22px;min-height:44px;padding:0 16px;font:inherit;font-weight:600;cursor:pointer}.camb #camx{justify-self:start}.camb #camtorch{justify-self:end;font-size:20px}
 .camb .camshot{width:74px;height:74px;border-radius:50%;background:#fff;border:5px solid rgba(255,255,255,.45);background-clip:padding-box;padding:0}.camb .camshot:active{transform:scale(.94)}.camb .camshot:disabled{opacity:.5}
 .rcbox{border-radius:12px;padding:12px 14px;background:var(--mist);font-size:14px;display:grid;gap:4px}.rcbox b{font-size:15px}.rcbox .warn{color:var(--amb)}.rcbox .bad{color:var(--red)}
+.rcof{display:grid;gap:6px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}.rcof .btns{margin:4px 0 0}.rcof .btns>*{flex:1 1 130px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}.rcof a.ofa{border:1px solid var(--g);border-radius:10px;color:var(--gd);font-weight:600;padding:0 12px;background:var(--bg)}.rcof textarea{width:100%;font:inherit;font-size:16px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}.rcof ol{margin:0;padding-left:20px;display:grid;gap:4px;list-style:decimal}
+button.camq{margin:8px auto 0;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#0b6b3a;color:#fff;font:inherit;font-size:15px;font-weight:600}button.camq:disabled{background:none;opacity:1;min-height:0;margin-top:4px;font-size:13px;font-weight:500}
 #f.multi>:not(.shh):not(#rcbox):not(#rcl){display:none!important}
 .rcl li{display:grid;grid-template-columns:24px minmax(0,1fr) 8.5em;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.rcl input[type=checkbox]{width:20px;height:20px;min-height:0}.rcl .money input{min-height:40px;text-align:right}.rcl .warn{color:var(--amb)}
 .rcbar{height:6px;background:var(--line);border-radius:4px;overflow:hidden}.rcbar i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
@@ -607,7 +609,7 @@ html{scroll-padding:76px 0 96px}
     <label class="l" style="max-width:22em">Mês<select id="lpm"></select></label>
     <div class="btns" style="margin-top:12px"><button type="button" class="dgl" id="lpmes">Limpar este mês</button><button type="button" class="dgl" id="lpall">Limpar todos os meses</button></div>
     <p class="note hp">Apaga despesas, receitas e transferências lançadas. Suas contas, cartões, contas fixas, orçamento, metas, investimentos e veículos continuam cadastrados. O app sempre pede a digital ou a senha antes de apagar.</p></section>
-  <p class="note" id="appv" style="margin-top:24px">Versão 37</p>
+  <p class="note" id="appv" style="margin-top:24px">Versão 38</p>
 </div>
 
 </main>
@@ -637,7 +639,7 @@ html{scroll-padding:76px 0 96px}
   <div class="l"><span>Data</span><div class="dchips" id="fdch"><button type="button" data-dd="0">Hoje</button><button type="button" data-dd="1">Ontem</button><input id="fdt" type="date" required aria-label="Data"></div></div>
   <details id="fmore"><summary>Mais opções (repetir todo mês, itens, dividir…)</summary>
   <label class="chk" id="frl"><input type="checkbox" id="fr"> Repete todo mês (vira conta fixa)</label>
-  <details class="its" id="itd"><summary id="itsm">Itens da compra</summary><ul id="itl"></ul><p class="note" id="itc" role="status"></p><button type="button" id="itadd">+ Adicionar item</button></details>
+  <details class="its" id="itd"><summary id="itsm">Itens da compra</summary><ul id="itl"></ul><p class="note" id="itc" role="status"></p><div class="btns"><button type="button" id="itadd">+ Adicionar item</button><button type="button" id="itof">📋 Colar nota oficial</button></div></details>
 <div class="mo">
     <label class="l">Etiquetas (separe por vírgula)<input id="ftg" placeholder="viagem, reforma"></label>
     <label class="l" style="grid-column:1/-1">Local (loja e endereço)<input id="floc" placeholder="Ex.: Rua das Flores, 100 · São Paulo/SP"></label>
@@ -658,7 +660,7 @@ html{scroll-padding:76px 0 96px}
 <dialog id="lpd" aria-labelledby="lph"><div class="lk"><h2 id="lph"></h2><p id="lpp"></p><ul id="lpl"></ul><p class="note" id="lpk"></p>
   <button type="button" id="lpbk">Baixar backup antes</button><button type="button" class="dng" id="lpok"></button><button type="button" id="lpx">Cancelar</button></div></dialog>
 <dialog id="camdlg" aria-label="Câmera"><div class="cam"><video id="camv" playsinline muted autoplay></video><div class="camf" aria-hidden="true"></div>
-  <div class="camt"><b id="camt" role="status">Coloque a nota dentro da moldura</b><span class="camq" id="camqr" hidden>✓ QR Code lido</span></div>
+  <div class="camt"><b id="camt" role="status">Coloque a nota dentro da moldura</b><button type="button" class="camq" id="camqr" hidden>✓ QR Code lido</button></div>
   <div class="camb"><button type="button" id="camx">Cancelar</button><button type="button" class="camshot" id="camgo" aria-label="Tirar foto" autofocus></button><button type="button" id="camtorch" aria-label="Lanterna" hidden>🔦</button><span id="camsp"></span></div></div></dialog>
 <dialog id="catdlg" aria-labelledby="cdT"><div class="pk">
   <div class="shh"><h2 id="cdT">Escolher categoria</h2><button type="button" class="ic" id="cdx" aria-label="Fechar">×</button></div>
@@ -711,7 +713,7 @@ function catList(q,ty){if(q.trim()){const r=catSearch(q,ty);return r.length?r.ma
   return(ty==='in'?IN:OUT).map(g=>`<div class="gh">${EMO[g]||''} ${esc(g)}</div>`+catBtn({c:g,s:''},ty)+subsOf(g,ty).map(x=>catBtn({c:g,s:x},ty)).join('')).join('')}
 let pickCB=null,pickTy='out';
 /* ---------- cupom / nota fiscal por foto ---------- */
-let RC=null,rcTk=null;
+let RC=null,rcTk=null,RCS=null,ofTk=null;
 const absU=u=>new URL(u,location.href).href;
 function loadScript(src){return new Promise((ok,ko)=>{if(document.querySelector(`script[data-src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.dataset.src=src;s.onload=ok;s.onerror=()=>ko(new Error('falha ao carregar '+src));document.head.appendChild(s)})}
 async function imgCanvas(file,max){const bmp=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return c}
@@ -1121,7 +1123,7 @@ async function camCrop(blob,v){try{const r=camVis(v),b=await createImageBitmap(b
 async function camScan(){if(!CAM||!CAM.on)return;const v=$('camv');
   if(v.videoWidth&&!CAM.qr){try{let r=null;if('BarcodeDetector' in window){const d=CAM.bd||(CAM.bd=new BarcodeDetector({formats:['qr_code']})),x=await d.detect(v);r=x[0]&&x[0].rawValue}
       else{await loadScript('lib/jsQR.js');CAM.n=(CAM.n||0)+1;const k=Math.min(1,(CAM.n%2?1400:900)/Math.max(v.videoWidth,v.videoHeight)),c=CAM.c||(CAM.c=document.createElement('canvas'));c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(v,0,0,c.width,c.height);const q=window.jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'dontInvert'});r=q&&q.data}
-      if(r&&CAM&&parseQR(r)){CAM.qr=r;$('camqr').hidden=false}}catch(e){}}
+      if(r&&CAM&&parseQR(r)){CAM.qr=r;const n=!vRd&&!!ofUrl(r);$('camqr').disabled=!n;$('camqr').textContent=n?'✓ QR Code lido · usar nota oficial':'✓ QR Code lido';$('camqr').hidden=false}}catch(e){}}
   if(CAM&&CAM.on&&v.videoWidth){try{const f=camFit(v),Q=CAM.fq=(CAM.fq||[]).concat(f).slice(-3);/* muda quando duas das três últimas leituras concordam */if(f!==CAM.f&&Q.filter(x=>x===f).length>1)camSay(CAM.f=f)}catch(e){}}
   if(CAM&&CAM.on)CAM.t=setTimeout(camScan,350)}
 function camStop(){if(!CAM)return;CAM.on=false;clearTimeout(CAM.t);CAM.st.getTracks().forEach(t=>t.stop());$('camv').srcObject=null;if($('camdlg').open)$('camdlg').close()}
@@ -1140,10 +1142,10 @@ function chaveIn(text){const K=[];for(const l of text.split('\n')){const m=l.rep
 /* redes em que a razão social não é o nome da fachada */
 const REDE={'47508411':[[/pao de acucar/,'Pão de Açúcar'],[/\bextra\b/,'Extra']],'06057223':[[/./,'Assaí']],'61585865':[[/droga ?raia/,'Droga Raia'],[/drogasil/,'Drogasil']]};
 const redeN=(cnpj,t)=>{const r=(REDE[String(cnpj||'').slice(0,8)]||[]).find(x=>x[0].test(t));return r?r[1]:''};
-async function readReceipt(file,qrHint){const vr=vRd,tk=rcTk={},gone=()=>rcTk!==tk||vRd!==vr||vr&&($('vf').hidden||vkD!=='a');RC=null;RCL=null;vRC=null;RCF=file;rcShow('<b>Procurando comprovantes na foto…</b>',0.03);
+async function readReceipt(file,qrHint){const vr=vRd,tk=rcTk={},gone=()=>rcTk!==tk||vRd!==vr||vr&&($('vf').hidden||vkD!=='a');RC=RCS=ofTk=null;RCL=null;vRC=null;RCF=file;rcShow('<b>Procurando comprovantes na foto…</b>',0.03);
   let q=null;try{q=parseQR(await readQR(file))}catch(e){}if(!q&&qrHint)q=parseQR(qrHint);
   let texts=[];const msg=(n)=>`<b>Lendo ${n>1?n+' comprovantes':'o comprovante'}…</b><span class="note">${q?'QR Code encontrado. ':''}Na primeira vez pode levar até 1 minuto.</span>`;
-  try{texts=await ocrReceipts(file,(p,i,n)=>rcShow(msg(n)+`<span class="note">${n>1?'Comprovante '+(i+1)+' de '+n:''}</span>`,0.08+((i+p)/n)*.82))}catch(e){console.error(e);if(!q){rcShow('<b class="bad">Não consegui ler essa foto.</b><span>Tente de novo com o comprovante esticado, bem iluminado e enquadrado de perto.</span>');return}}
+  try{texts=await ocrReceipts(file,(p,i,n)=>gone()||rcShow(msg(n)+`<span class="note">${n>1?'Comprovante '+(i+1)+' de '+n:''}</span>`,0.08+((i+p)/n)*.82))}catch(e){console.error(e);if(!q){rcShow('<b class="bad">Não consegui ler essa foto.</b><span>Tente de novo com o comprovante esticado, bem iluminado e enquadrado de perto.</span>');return}}
   if(gone())return;
   if(!q&&texts.length===1){const c=chaveIn(OCRALL||texts[0]);if(c)q=parseQR('?p='+c)}
   let rs=texts.map(parseReceipt).filter(r=>r.total||r.last4||r.auth||r.cnpj||r.name);
@@ -1156,10 +1158,13 @@ async function readReceipt(file,qrHint){const vr=vRd,tk=rcTk={},gone=()=>rcTk!==
   {const nf=rs.filter(r=>r.kind==='nfce');for(const n of nf){const pv=rs.find(r=>r.kind==='pos'&&!r.used&&r.total&&Math.abs(r.total-((q&&q.val)||n.total||0))<0.005);if(pv){pv.used=1;for(const k of ['pay','last4','brand','auth','time','n'])if(pv[k]!=null&&pv[k]!=='')n[k]=pv[k];if(!n.date)n.date=pv.date;if(!n.cnpj)n.cnpj=pv.cnpj;if(!n.name)n.name=pv.name}}rs=rs.filter(r=>!r.used)}
   if(q&&q.val&&rs.length>1){const m=rs.filter(r=>r.total&&Math.abs(r.total-q.val)<0.005);if(m.length&&m.length===rs.filter(r=>r.total).length)rs=[Object.assign({},...m.slice().reverse())]}
   if(!rs.length)rs=[texts.length?parseReceipt(texts.join('\n')):{}];
+  return rcFill(rs,q,texts.join(' ')+' '+OCRALL,vr,gone)}
+/* preenche o formulário. of: 'q' = só o QR Code, 'n' = nota oficial colada, vazio = foto */
+async function rcFill(rs,q,tx,vr,gone,of){
   const cnpj=(q&&q.cnpj)||(rs.find(r=>r.cnpj)||{}).cnpj;let info=null;if(cnpj){rcShow('<b>Buscando a loja pelo CNPJ…</b>',0.95);info=await cnpjInfo(cnpj)}
   const UFx=x=>x.replace(/([\s\/-])([A-Z][a-z])$/,(m,a,c)=>a+c.toUpperCase());
   const o0=rs.find(r=>r.name)||rs[0],rz=info&&info.razao_social||'',pf=/\d{5,}|\*{3}/.test(rz)||/empres[aá]rio/i.test(info&&info.natureza_juridica||''),/* MEI: a razão social é o nome da pessoa com o CPF */
-    nm=redeN(cnpj,norm(texts.join(' ')+' '+OCRALL))||titleBR(info&&info.nome_fantasia||(pf?o0.name:'')||rz.replace(/[\d*.\/-]{5,}/g,' ').replace(/\s+/g,' ').trim()||o0.name||'');
+    nm=redeN(cnpj,norm(tx))||titleBR(info&&info.nome_fantasia||(pf?o0.name:'')||rz.replace(/[\d*.\/-]{5,}/g,' ').replace(/\s+/g,' ').trim()||o0.name||'');
   const addr=info&&info.logradouro?`${titleBR([info.descricao_tipo_de_logradouro,info.logradouro].filter(Boolean).join(' '))}${info.numero?', '+info.numero:''}${info.bairro?' · '+titleBR(info.bairro):''} · ${titleBR(info.municipio||'')}/${info.uf||''}`:(rs.find(r=>r.addr)||{}).addr?UFx(titleBR(rs.find(r=>r.addr).addr)):(info?'':'');
   if(gone())return;
   if(vr){const o=rs.find(r=>r.fu&&r.fu.lt)||rs.find(r=>r.fu&&r.fu.cb)||rs.find(r=>r.total)||rs[0];vFill({o,nm,addr,val:rs.length<2&&q&&q.val||o.total,date:o.date&&(!q||o.date.slice(0,7)===q.ym)?o.date:(q&&q.date)||o.date||null,chave:q&&q.chave||'',auth:o.auth||''});return}
@@ -1167,21 +1172,55 @@ async function readReceipt(file,qrHint){const vr=vRd,tk=rcTk={},gone=()=>rcTk!==
   if(rs.length>1){const dc={};rs.forEach(r=>{if(r.date)dc[r.date]=(dc[r.date]||0)+1});const cd=Object.entries(dc).sort((a,b)=>b[1]-a[1])[0];
     RCL={nm,addr,cat,cnpj,date:cd?cd[0]:today(),rows:rs.map(r=>{const mineR=!anyFin()||!!finMatch(r.last4);return{...r,on:mineR,mineR}})};renderRCL();return}
   const o=rs[0],val=(q&&q.val)||o.total,date=o.date&&(!q||o.date.slice(0,7)===q.ym)?o.date:(q&&q.date)||o.date||null;
-  RC={chave:q&&q.chave||'',cnpj,auth:o.auth||''};setType('out');
-  if(val)$('fv').value=fmtIn(val);setItems(o.its,o.kind==='nfce'?o.nq||-1:0);if(nm)$('fd').value=nm;if(date)$('fdt').value=date;if(addr)$('floc').value=addr;if(ITS.length)$('fmore').open=true;catAll(false);
-  if(cat.c!=='Outros'||cat.s){$('fc').value=cat.c;$('fsc').value=cat.s||'';fcTouched=true}else sugCat();
-  if(o.pay||o.last4)$('fp').value=rcPay(o);payOpts();parcOpts();if(o.n>1&&$('fp').value.startsWith('c:'))$('fn').value=String(o.n);chips();dateSync();
+  const P=of==='n'&&RCS,mx=k=>P&&$(k).value!==P[k];/* na nota oficial, mantém o que a pessoa já corrigiu */
+  RC={chave:q&&q.chave||'',cnpj,auth:o.auth||'',url:ofUrl(q&&q.url)||of==='n'&&RC&&RC.url||'',o,tx:of==='n'?'':tx};setType('out');
+  if(val)$('fv').value=fmtIn(val);setItems(o.its,!of&&o.kind==='nfce'?o.nq||-1:0,o.ds);if(nm&&!mx('fd'))$('fd').value=nm;if(date)$('fdt').value=date;if(addr)$('floc').value=addr;if(ITS.length)$('fmore').open=true;catAll(false);
+  if(!mx('fc')&&!mx('fsc')){if(cat.c!=='Outros'||cat.s){$('fc').value=cat.c;$('fsc').value=cat.s||'';fcTouched=true}else sugCat()}
+  if((o.pay||o.last4)&&!mx('fp'))$('fp').value=rcPay(o);payOpts();parcOpts();if(o.n>1&&$('fp').value.startsWith('c:'))$('fn').value=String(o.n);chips();dateSync();
+  RCS={};for(const k of ['fd','fc','fsc','fp'])RCS[k]=$(k).value;
   const dup=(RC.chave&&Object.values(S.tx).find(t=>t.nfe===RC.chave))||(RC.auth&&Object.values(S.tx).find(t=>t.auth===RC.auth));
-  const vgo=(o.fu&&o.fu.cb||cat.s==='Combustível')&&Object.keys(S.ve).length;if(vgo)vRC={o,nm,addr,val,date,chave:RC.chave,auth:RC.auth};
-  const miss=[!val&&'valor',!date&&'data',!nm&&'loja',!o.pay&&'forma de pagamento'].filter(Boolean);
-  rcShow(`<b>📷 Lido do ${o.kind==='pos'?'comprovante':'cupom'}</b><span>${esc(nm||'Loja não identificada')}${val?' · '+esc(brlR(val)):''}${date?' · '+esc(fdate(date)):''}${o.time?' '+esc(o.time):''}</span>`+
-    `<span>${esc(clab(cat.c,cat.s))}${o.pay?' · '+esc(PAYN[o.pay]):''}${o.brand||o.last4?' · '+esc((o.brand||'Cartão')+(o.last4?' final '+o.last4:'')):''}</span>${addr?`<span>📍 ${esc(addr)}</span>`:''}`+
-    (!(q&&q.val)&&o.total?o.td?'<span class="warn">Confira o valor: não li com certeza o total depois do desconto.</span>':o.kind!=='pos'&&!o.cl?'<span class="warn">Confira o valor: não consegui confirmar pelos itens da nota.</span>':'':'')+(o.nq&&ITS.length?`<span class="warn">A nota diz ${o.nq} itens e eu li ${ITS.length}. Confira a lista.</span>`:'')+
-    (ITS.length?`<span>🧾 ${ITS.length} ${ITS.length>1?'itens lidos':'item lido'}: confira em Itens da compra</span>`:'')+
+  const vgo=(o.fu&&o.fu.cb||cat.s==='Combustível')&&Object.keys(S.ve).length&&of!=='q';if(vgo)vRC={o,nm,addr,val,date,chave:RC.chave,auth:RC.auth};
+  const miss=[!val&&'valor',!date&&'data',!nm&&'loja',!o.pay&&'forma de pagamento'].filter(Boolean),df=r2(ITS.reduce((a,i)=>a+i.v,0)-(o.ds||0)-(val||0));
+  rcShow(`<b>${of==='n'?o.ofc?'✓ Nota oficial da Fazenda':'📋 Nota colada':of==='q'?'✓ QR Code lido':`📷 Lido do ${o.kind==='pos'?'comprovante':'cupom'}`}</b><span>${esc(nm||(of==='q'?'Agora pegue os itens na página oficial.':'Loja não identificada'))}${val?' · '+esc(brlR(val)):''}${date?' · '+esc(fdate(date)):''}${o.time?' '+esc(o.time):''}</span>`+
+    `${of==='q'&&cat.c==='Outros'?'':`<span>${esc(clab(cat.c,cat.s))}`}${o.pay?' · '+esc(PAYN[o.pay]):''}${o.brand||o.last4?' · '+esc((o.brand||'Cartão')+(o.last4?' final '+o.last4:'')):''}${of==='q'&&cat.c==='Outros'?'':'</span>'}${addr?`<span>📍 ${esc(addr)}</span>`:''}`+
+    (!of&&!(q&&q.val)&&o.total?o.td?'<span class="warn">Confira o valor: não li com certeza o total depois do desconto.</span>':o.kind!=='pos'&&!o.cl?'<span class="warn">Confira o valor: não consegui confirmar pelos itens da nota.</span>':'':'')+(o.nq&&ITS.length&&(!of||o.nq!==ITS.length)?`<span class="warn">A nota diz ${o.nq} itens e eu li ${ITS.length}. ${of?'Veja se copiou a página inteira.':'Confira a lista.'}</span>`:'')+
+    (of==='n'&&ITS.length&&val&&Math.abs(df)>.01&&(!o.nq||o.nq===ITS.length)?`<span class="warn">A soma dos itens não bate com o total (diferença de ${esc(brlR(Math.abs(df)))}). Confira a lista.</span>`:'')+(of==='n'&&!o.ofc?'<span class="warn">Não conheço o modelo desta página. Confira os valores e os itens.</span>':'')+
+    (ITS.length?`<span>🧾 ${ITS.length} ${ITS.length>1?'itens lidos':'item lido'}${of==='n'?o.ds?`, com ${esc(brlR(o.ds))} de desconto no total`:'':': confira em Itens da compra'}</span>`:'')+(o.pn>1?'<span class="warn">Esta nota foi paga de mais de uma forma. Escolhi a de maior valor.</span>':'')+
     (o.pay==='credito'&&!Object.keys(S.cards).length?'<span class="warn">Pago no crédito, mas você não tem cartão cadastrado. Cadastre em Cartões para a compra entrar na fatura.</span>':'')+
     (o.last4&&!finMatch(o.last4)?`<span class="note">Dica: cadastre o final ${esc(o.last4)} no cartão ou na conta (Cartões ou Patrimônio) para o app escolher sozinho.</span>`:'')+
     (dup?`<span class="bad">Esse comprovante já foi lançado em ${esc(fdate(dup.date))} (${esc(dup.d)}).</span>`:'')+
-    (miss.length?`<span class="warn">Não encontrei: ${miss.join(', ')}. Preencha abaixo.</span>`:'<span class="note">Confira os campos antes de salvar.</span>')+(OCRW<12&&o.kind!=='pos'&&!o.cl?'<span class="warn">Li poucas palavras nesta foto. Tente com mais luz, o papel esticado e a câmera parada.</span>':'')+'<button type="button" class="lnk" id="rcfoto">Leu errado? Salvar a foto</button>'+(vgo?'<button type="button" class="pri" id="rcve" style="margin-top:6px">⛽ Registrar como abastecimento</button><span class="note">Salva a despesa e calcula o consumo do veículo.</span>':''))}
+    (of==='q'?'':miss.length?`<span class="warn">Não encontrei: ${miss.join(', ')}. Preencha abaixo.</span>`:'<span class="note">Confira os campos antes de salvar.</span>')+(!of&&OCRW<12&&o.kind!=='pos'&&!o.cl?'<span class="warn">Li poucas palavras nesta foto. Tente com mais luz, o papel esticado e a câmera parada.</span>':'')+(of?'':'<button type="button" class="lnk" id="rcfoto">Leu errado? Salvar a foto</button>')+(of!=='n'&&RC.url?ofSteps():'')+(vgo?'<button type="button" class="pri" id="rcve" style="margin-top:6px">⛽ Registrar como abastecimento</button><span class="note">Salva a despesa e calcula o consumo do veículo.</span>':''))}
+/* ---------- nota oficial: o QR Code abre a página da Fazenda, a pessoa copia o texto e cola aqui ---------- */
+/* só abre endereço do governo: o QR Code pode ter sido trocado */
+function ofUrl(u){try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&/\.gov\.br$/i.test(x.hostname)&&!x.username&&!x.port?x.href.replace(/\|/g,'%7C'):''}catch(e){return''}}
+const ofLink=t=>RC&&RC.url?`<a class="ofa" href="${esc(RC.url)}" target="_blank" rel="noopener noreferrer">${t}</a>`:'';
+const ofSteps=()=>`<div class="rcof"><b>🧾 Valores e itens direto da nota oficial</b><ol class="note"><li>Toque em <b>Abrir nota</b>. É a página oficial da Fazenda.</li><li>Lá, toque e segure em uma palavra, depois em <b>Selecionar tudo</b> e <b>Copiar</b>.</li><li>Volte para cá e toque em <b>Colar</b>.</li></ol><div class="btns">${ofLink('Abrir nota')}<button type="button" class="pri" id="rcofp">Colar</button></div></div>`;
+function ofBox(msg){rcShow(`<b>📋 Nota oficial da Fazenda</b><div class="rcof" style="border:0;margin:0;padding:0"><span class="${msg?'warn':'note'}" role="alert">${msg||'Toque e segure no campo abaixo e escolha Colar.'}</span><textarea id="rcoft" aria-label="Texto da nota oficial" placeholder="Cole aqui o texto da página da nota"></textarea><div class="btns">${ofLink('Abrir nota')}<button type="button" class="pri" id="rcofu">Usar este texto</button></div></div>`);$('rcbox').scrollIntoView({block:'nearest'})}
+async function ofPaste(){const tk=ofTk={};let t='';try{t=await navigator.clipboard.readText()}catch(e){}if(ofTk!==tk||!$('sheet').open)return;t.trim()?ofUse(t):ofBox('')}
+async function ofUse(t){if(edit)return;const o=parseNota(t);
+  if(!o)return ofBox(/^\s*https?:\S+\s*$/.test(t)?'Você copiou o endereço da página. Preciso do texto dela: toque e segure em uma palavra, depois em Selecionar tudo e Copiar.':'Não reconheci uma nota nesse texto. Na página da Fazenda, espere os itens aparecerem, toque em Selecionar tudo e depois em Copiar.');
+  if(RC&&RC.chave&&o.chave&&RC.chave!==o.chave)return ofBox('O texto copiado é de outra nota'+esc([o.name&&': '+titleBR(o.name),o.total&&', '+brlR(o.total),o.date&&', '+fdate(o.date)].filter(Boolean).join(''))+'. Abra a nota desta compra e copie de novo.');
+  /* da foto aproveita o que a página não mostra: final do cartão, parcelas e em qual item foi o desconto */
+  const f=RC&&RC.o;if(f){if(!o.pay)o.pay=f.pay;if(o.pay===f.pay)for(const k of ['last4','brand','auth','n'])if(f[k])o[k]=f[k];
+    const D=(f.its||[]).filter(i=>i.dv>0);if(o.ds&&D.length&&Math.abs(D.reduce((a,i)=>a+i.dv,0)-o.ds)<=.01){const u=new Set(),A=D.map(d=>{const k=o.its.findIndex((i,x)=>!u.has(x)&&Math.abs(i.v-d.v-d.dv)<=.01);u.add(k);return[k,d.v]});if(A.every(a=>a[0]>=0)){for(const[k,v]of A)o.its[k].v=v;o.ds=0}}}
+  const tk=ofTk={};rcTk={};vRC=null;rcShow('<b>Lendo a nota oficial…</b>',.6);
+  await rcFill([o],o.chave?parseQR('?p='+o.chave):null,t+' '+(RC&&RC.tx||''),null,()=>ofTk!==tk||!$('sheet').open,'n');if(ofTk===tk)$('rcbox').scrollIntoView({block:'nearest'})}
+/* lê o modelo nacional de consulta da NFC-e: "PRODUTO (Código: 123) Qtde.: 1 UN: UN Vl. Unit.: 5,00 Vl. Total 5,00" */
+function parseNota(raw){const t=String(raw||'').slice(0,200000).replace(/\r/g,'').replace(/[^\S\n]+/g,' '),f=t.replace(/\s+/g,' '),N='([\\d.]*\\d(?:,\\d+)?)',nv=x=>parseFloat(/,/.test(x)?x.replace(/\./g,'').replace(',','.'):x)||0,
+  g=(re,k)=>{const m=f.match(new RegExp(re+'\\s*(?:R\\$)?\\s*:?\\s*(?:R\\$)?\\s*'+N,'i'));return m?nv(m[1]):k||0},its=[];
+  const I=new RegExp('\\(\\s*c[oó]d(?:igo)?\\.?\\s*:?\\s*([^)\\n]{0,30}?)\\s*\\)\\s*qtde?\\.?\\s*:?\\s*'+N+'\\s*un\\.?\\s*:?\\s*([a-zà-ú0-9]{1,6}?)\\s*vl\\.?\\s*unit\\.?\\s*:?\\s*(?:R\\$)?\\s*'+N+'\\s*vl\\.?\\s*total\\s*:?\\s*(?:R\\$)?\\s*'+N,'gi');let e=0;
+  for(const m of t.matchAll(I)){let n=(t.slice(e,m.index).split('\n').map(x=>x.trim()).filter(Boolean).pop()||'').replace(/^.*cnpj.*,\s*[a-z]{2}\s+/i,'').replace(/\s+/g,' ').trim();e=m.index+m[0].length;const v=nv(m[5]);if(!(v>0))continue;const c=m[1].replace(/\D/g,''),u=m[3].toUpperCase();
+    its.push({n:n.slice(0,80)||'Item '+(its.length+1),g:eanOK(c)?c:'',q:nv(m[2])||1,u:/^UN/.test(u)?'UN':/^(L|LT|LTS|LITRO)$/.test(u)?'L':u,p:nv(m[4]),v})}
+  let chave='';for(const m of t.matchAll(/(?<!\d)\d(?:[ .\n-]{0,2}\d){43}(?!\d)/g)){const c=m[0].replace(/\D/g,'');if(chaveOK(c)){chave=c;break}}
+  const d=f.match(/emiss[aã]o\s*:?\s*(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}:\d{2}))?/i),cj=f.match(/cnpj\s*:?\s*([\d.\/-]{14,20})/i),dt=d&&`${d[3]}-${d[2]}-${d[1]}`;
+  if(!its.length){const r=/\d/.test(t)&&parseReceipt(t);return r&&r.total&&r.its&&r.its.length?{...r,chave:chave||'',date:dt||r.date}:null}
+  const ds=g('descontos?'),pg=g('valor a pagar')||r2(g('valor total')-ds)||r2(its.reduce((a,i)=>a+i.v,0)-ds),L=t.split('\n').map(x=>x.trim()).filter(Boolean),k=L.findIndex(x=>/^cnpj/i.test(x));
+  let name=k>0?L[k-1]:(f.match(/eletr[oô]nica\s+(.{3,80}?)\s+cnpj/i)||[])[1]||'',addr='';if(/documento auxiliar|nota fiscal/i.test(name))name='';
+  if(k>=0){const a=L.slice(k,k+5).find(x=>/,\s*[A-Z]{2}$/.test(x)&&x.split(',').length>=5);if(a){const p=a.split(',').map(x=>x.trim()),n=p.length;addr=`${p[0]}${p[1]?', '+p[1]:''}${p[n-3]?' · '+p[n-3]:''} · ${p[n-2]}/${p[n-1]}`}}
+  /* formas de pagamento: "Cartão de Débito 79,27", até o troco */
+  const s=(f.match(/forma de pagamento(.*?)(?:troco|informa[cç]|$)/i)||[])[1]||'',W=[];let z=0;for(const m of s.matchAll(/[\d.]*\d,\d{2}(?!\d)/g)){const l=norm(s.slice(z,m.index));z=m.index+m[0].length;W.push([/\bpix\b|instant/.test(l)?'pix':/debit/.test(l)?'debito':/cartao.*credit/.test(l)?'credito':/dinheiro/.test(l)?'dinheiro':/vale.*(alim|refei)/.test(l)?'vale':null,nv(m[0])])}
+  const w=W.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),F=its.filter(i=>FUR.test(norm(i.n))&&/^L$/.test(i.u)),fu=F[0]&&{cb:fuName(norm(F[0].n)),lt:F[0].q,pr:F[0].p,v:F[0].v,n:F.length,km:null};
+  return{ofc:1,kind:'nfce',chave,cnpj:cj?cj[1].replace(/\D/g,''):null,name,addr,date:dt||null,time:d&&d[4]||'',total:pg>0?pg:null,ds,nq:Math.round(g('qtd\\.? total de [ií]tens')),its,items:its.map(i=>i.n).join(' '),pay:w[0]?w[0][0]:null,pn:new Set(w.map(x=>x[0])).size,fu}}
 const rcV=r=>num(r.vs!=null?r.vs:r.total);
 function renderRCL(){$('f').classList.add('multi');const R=RCL,n=R.rows.filter(r=>r.on&&rcV(r)>0).length;
   $('rcbox').hidden=false;$('rcbox').innerHTML=`<b>📷 ${R.rows.length} ${R.rows.length>1?'comprovantes encontrados':'comprovante'}</b><span>${esc(R.nm||'Loja não identificada')}${R.addr?' · 📍 '+esc(R.addr):''}</span>
@@ -1506,7 +1545,7 @@ function openSheet(t){vRd=null;edit=t?t.id:null;$('fve').hidden=true;$('fmore').
     $('ftg').value=(t.tags||[]).join(', ');$('fsn').value=t.split?t.split.n||'':'';$('fsv').value=t.split?fmtIn(t.split.v):'';if(t.tags||t.split)$('fmore').open=true}
   else{for(const x of ['fd','fv','ftg','fsn','fsv','fatt','fsc'])$(x).value='';$('fn').value='1';$('fr').checked=false;$('fdt').value=cur===NOW?today():cur+'-'+pad(Math.min(new Date().getDate(),dim(cur)));fcTouched=false;setType(type)}
   $('shT').textContent=t?'Editar lançamento':'Novo lançamento';$('fs').textContent=t?'Salvar alterações':'Adicionar';$('fs2').hidden=!!t;$('frl').hidden=!!t||$('frl').hidden;$('fv').placeholder='0,00';
-  quick();catAll(false);if(t&&(t.items||[]).length)$('fmore').open=true;RC=null;RCL=null;$('f').classList.remove('multi');$('rcbox').hidden=true;$('rcl').hidden=!!t;$('frc').value='';$('floc').value=t&&t.loc||'';if(t&&t.loc)$('fmore').open=true;setItems(t&&t.items);vzClose();descList();chips();dateSync();parcOpts();if(!$('sheet').open)$('sheet').showModal();setTimeout(()=>{if($('vzbox').hidden)$('fv').focus()},60)}
+  quick();catAll(false);if(t&&(t.items||[]).length)$('fmore').open=true;RC=RCS=ofTk=null;RCL=null;$('itof').hidden=!!t;$('f').classList.remove('multi');$('rcbox').hidden=true;$('rcl').hidden=!!t;$('frc').value='';$('floc').value=t&&t.loc||'';if(t&&t.loc)$('fmore').open=true;setItems(t&&t.items);vzClose();descList();chips();dateSync();parcOpts();if(!$('sheet').open)$('sheet').showModal();setTimeout(()=>{if($('vzbox').hidden)$('fv').focus()},60)}
 function sugCat(){if(!fcTouched){if(!$('fd').value.trim()){chips();return}const r=catFor($('fd').value,type);$('fc').value=r.c;$('fsc').value=r.s;chips()}}
 function payOpts(){setOpts($('fp'),payOptions(type==='out'));const c=$('fp').value.startsWith('c:');$('fnl').hidden=!c;$('frl').hidden=!!edit||c&&+$('fn').value>1;$('fpl').textContent=type==='in'?'Recebido em':'Pago com';payChips();
   if(document.activeElement!==$('xp'))xType();setOpts($('idest'),payOptions(true));setOpts($('cacc'),payOptions(false));
@@ -1985,12 +2024,12 @@ function renderStart(){const el=$('start');const st=[
   el.innerHTML=`<div class="cch"><h2 style="margin:0">Primeiros passos · ${done} de ${st.length}</h2><div class="btns" style="margin:0">${Object.keys(S.tx).length?'':'<button type="button" class="sm" data-st="demo">Ver com exemplos</button>'}<button type="button" class="sm" data-st="hide">Ocultar</button></div></div><ol class="steps" style="list-style:none;margin:0;padding:0">${st.map((x,i)=>`<li class="${x[0]?'ok':i===st.findIndex(y=>!y[0])?'now':''}"><span class="n">${x[0]?'✓':i+1}</span><div><div class="tt"><b>${x[1]}</b></div>${x[0]?'':`<p>${x[2]}</p><div style="margin-top:6px">${x[3]}</div>`}</div></li>`).join('')}</ol>`}
 $('start').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;if(b.dataset.st==='new')openSheet();if(b.dataset.st==='demo')demo();if(b.dataset.st==='hide'){S.prof.hideStart=true;saveProf();render()}});
 /* ---------- itens da compra e histórico de preços ---------- */
-let ITS=[],ITNQ=0;
+let ITDS=0,ITS=[],ITNQ=0;
 const qf=n=>(+n).toLocaleString('pt-BR',{maximumFractionDigits:3});
-function setItems(a,nq){ITNQ=nq||0;ITS=(a||[]).map(({p,dsc,dv,fx,...i})=>({...i}));const kn={};for(const t of Object.values(S.tx))for(const i of t.items||[])if(i.g)kn[i.g]=i.n;for(const i of ITS)if(i.g&&kn[i.g])i.n=kn[i.g];if(ITNQ)for(const i of ITS)if(nomeRuim(i.n)){i.n='';i.bad=1}drawItems();$('itd').open=false}
+function setItems(a,nq,ds){ITNQ=nq||0;ITDS=ds||0;ITS=(a||[]).map(({p,dsc,dv,fx,...i})=>({...i}));const kn={};for(const t of Object.values(S.tx))for(const i of t.items||[])if(i.g)kn[i.g]=i.n;for(const i of ITS)if(i.g&&kn[i.g])i.n=kn[i.g];if(ITNQ)for(const i of ITS)if(nomeRuim(i.n)){i.n='';i.bad=1}drawItems();$('itd').open=false}
 function drawItems(){$('itl').innerHTML=ITS.map((i,k)=>`<li class="${i.bad?'bad':''}"><input class="in" data-in="${k}" value="${esc(i.n)}" placeholder="${ITNQ&&i.bad?'Nome não lido: veja na nota':'Produto'}" aria-label="Produto ${k+1}"><input data-iq="${k}" inputmode="decimal" value="${esc(qf(i.q))}" aria-label="Quantidade"><span class="u">${esc(i.u||'UN')}</span><span class="money"><input data-iv="${k}" inputmode="decimal" value="${esc(fmtIn(i.v))}" placeholder="0,00" aria-label="Total do item"></span><button type="button" class="ic" data-ix="${k}" aria-label="Remover item">×</button></li>`).join('');itCheck()}
 function itCheck(){const n=ITS.length,s=r2(ITS.reduce((a,i)=>a+(+i.v||0),0)),v=num($('fv').value),d=r2(s-v),b=ITS.some(i=>i.bad);$('itsm').textContent=n?`Itens da compra (${n}) · ${brlR(s)}`:'Itens da compra (opcional)';
-  $('itc').className='note'+(n&&v>0&&(Math.abs(d)>.01||ITNQ>0&&n!==ITNQ)?' warn':'');$('itc').textContent=!n?'Fotografe o cupom fiscal ou adicione à mão para acompanhar os preços.':!(v>0)?`Soma dos itens: ${brlR(s)}.`:Math.abs(d)<=.01?(ITNQ>0&&n!==ITNQ?`A soma bate com o valor, mas a nota diz ${ITNQ} itens e aqui há ${n}. ${n<ITNQ?'Pode haver dois produtos juntos em um item.':'Pode haver item repetido.'}`:'✓ A soma dos itens bate com o valor.')+(b?' Confira os marcados: a leitura deles ficou em dúvida.':''):d>0?`A soma passa ${brlR(d)} do valor. Pode ser desconto ou erro de leitura.`:`Faltam ${brlR(-d)} para bater com o valor. Pode haver item não lido.`}
+  $('itc').className='note'+(n&&v>0&&(Math.abs(d)>.01&&!(ITDS&&Math.abs(d-ITDS)<=.01)||ITNQ>0&&n!==ITNQ)?' warn':'');$('itc').textContent=!n?'Fotografe o cupom fiscal ou adicione à mão para acompanhar os preços.':!(v>0)?`Soma dos itens: ${brlR(s)}.`:ITDS&&Math.abs(d-ITDS)<=.01?`✓ A soma dos itens, menos o desconto de ${brlR(ITDS)}, bate com o valor.`:Math.abs(d)<=.01?(ITNQ>0&&n!==ITNQ?`A soma bate com o valor, mas a nota diz ${ITNQ} itens e aqui há ${n}. ${n<ITNQ?'Pode haver dois produtos juntos em um item.':'Pode haver item repetido.'}`:'✓ A soma dos itens bate com o valor.')+(b?' Confira os marcados: a leitura deles ficou em dúvida.':''):d>0?`A soma passa ${brlR(d)} do valor. Pode ser desconto ou erro de leitura.`:`Faltam ${brlR(-d)} para bater com o valor. Pode haver item não lido.`}
 $('itl').addEventListener('input',e=>{const d=e.target.dataset;if(d.in!=null){ITS[d.in].n=e.target.value;delete ITS[d.in].bad}if(d.iq!=null){const q=parseFloat(e.target.value.replace(',','.'));ITS[d.iq].q=q>0?q:1}if(d.iv!=null){ITS[d.iv].v=nz(e.target.value);delete ITS[d.iv].bad}itCheck()});
 $('itl').addEventListener('click',e=>{const b=e.target.closest('[data-ix]');if(b){ITS.splice(+b.dataset.ix,1);drawItems()}});
 $('itadd').onclick=()=>{ITS.push({n:'',q:1,u:'UN',v:0});drawItems();const x=$('itl').querySelectorAll('.in');x[x.length-1].focus()};
@@ -2161,6 +2200,11 @@ $('rcbox').addEventListener('change',e=>{if(!RCL)return;const d=e.target.dataset
 $('rcbox').addEventListener('input',e=>{if(!RCL)return;const i=e.target.dataset.rcv;if(i!=null){RCL.rows[i].vs=e.target.value;const n=RCL.rows.filter(r=>r.on&&rcV(r)>0).length;$('rcgo').disabled=!n;$('rcgo').textContent=`Lançar ${n} ${n===1?'comprovante':'comprovantes'}`}});
 $('rcbox').addEventListener('click',e=>{if(!RCL)return;if(e.target.id==='rcgo')rclGo();if(e.target.id==='rcadd'){RCL.rows.push({pay:'debito',on:true,mineR:true});renderRCL();const a=$('rcbox').querySelectorAll('[data-rcv]');a[a.length-1].focus()}if(e.target.closest('#rccat'))pickCat('out',(c,sb)=>{RCL.cat={c,s:sb};renderRCL()})});
 $('frc').addEventListener('change',()=>{const f=$('frc').files[0];if(f)readReceipt(f)});
+$('rcbox').addEventListener('click',e=>{if(e.target.id==='rcofp')ofPaste();if(e.target.id==='rcofu'){const t=$('rcoft').value;t.trim()?ofUse(t):$('rcoft').focus()}});
+$('rcbox').addEventListener('paste',e=>{if(e.target.id!=='rcoft')return;const t=(e.clipboardData||{getData:()=>''}).getData('text');if(t.trim()){e.preventDefault();ofUse(t)}});
+$('itof').onclick=ofPaste;
+/* QR Code lido na câmera: segue sem foto */
+$('camqr').onclick=async()=>{const u=CAM&&CAM.qr;camStop();if(!u||vRd||!$('sheet').open)return;const tk=ofTk={};rcTk={};RC=RCS=RCL=vRC=RCF=null;await rcFill([{}],parseQR(u),'',null,()=>ofTk!==tk||!$('sheet').open,'q');if(ofTk===tk)$('rcbox').scrollIntoView({block:'start'})};
 $('newrc').onclick=()=>{openSheet();camOpen()};$('rccam').onclick=camOpen;$('camx').onclick=camStop;$('camgo').onclick=camShot;
 $('camdlg').addEventListener('close',()=>{if(CAM&&CAM.on)camStop()});$('camdlg').addEventListener('cancel',e=>{e.preventDefault();camStop()});
 $('camtorch').onclick=async()=>{if(!CAM)return;CAM.torch=!CAM.torch;try{await CAM.tr.applyConstraints({advanced:[{torch:CAM.torch}]})}catch(e){}};

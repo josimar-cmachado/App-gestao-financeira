@@ -122,6 +122,15 @@ Em **Mais → Ajustes → Bloqueio do app**, crie uma senha de 4 a 8 números e,
 
 Em **Mais → Ajustes → Limpar lançamentos**, escolha o mês e toque em **Limpar este mês**, ou em **Limpar todos os meses**. Também há um botão no fim da lista de **Lançamentos**. O app mostra o que vai mudar e só apaga depois da digital ou da senha do bloqueio; sem senha criada, ele pede para criar uma antes. Contas, cartões, contas fixas, orçamento, metas, investimentos e veículos continuam cadastrados. Logo depois, dá para tocar em **Desfazer** por 12 segundos.
 
+## Nota oficial pelo QR Code
+
+A leitura por foto pode errar em papel dobrado ou apagado. Quando o app lê o QR Code da nota, pela câmera ou na foto, ele oferece **Abrir nota**: é a página da Secretaria da Fazenda. Nela, toque e segure em uma palavra, escolha **Selecionar tudo** e **Copiar**, volte ao app e toque em **Colar**. Loja, valor, desconto, data, pagamento e itens são preenchidos com os dados da nota.
+
+- O app só abre endereços que terminam em `.gov.br` e recusa o texto de outra nota.
+- O texto é lido no próprio aparelho. CPF e nome de quem comprou não são guardados.
+- Também dá para colar direto em **Mais opções → Itens da compra → Colar nota oficial**.
+- O leitor segue o modelo nacional de consulta da NFC-e. Alguns estados usam páginas diferentes, e aí o app avisa para conferir ou diz que não reconheceu.
+
 ## Publicar no GitHub Pages
 
 Em **Settings → Pages**, escolha **Deploy from a branch**, branch **main** e pasta **/ (root)**.
