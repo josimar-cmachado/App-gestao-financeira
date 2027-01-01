@@ -183,6 +183,7 @@ dialog#sheet::backdrop,dialog#catdlg::backdrop{background:rgba(0,0,0,.45)}
 .err{margin:-8px 0 0;color:var(--red);font-size:14px}
 .chips,.dchips{display:flex;flex-wrap:wrap;gap:8px}
 .rcbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1.5px dashed var(--g);border-radius:12px;color:var(--gd);font-weight:600;cursor:pointer;background:var(--mist)}
+.sgl{scroll-margin-bottom:96px;list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}.sgl li+li{border-top:1px solid var(--line)}.sgl button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:46px;padding:0 14px;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;text-align:left}.sgl button>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sgl small{color:var(--mut);max-width:38vw}.sgl button:active{background:var(--mist)}
 .rcrow{display:grid;grid-template-columns:1fr auto;gap:8px}.rcgal{padding:0 14px;font-weight:500}
 #camdlg{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;border-radius:0}
 .cam{position:relative;width:100%;height:100%;overflow:hidden}.cam video{width:100%;height:100%;object-fit:cover;display:block}
@@ -543,7 +544,7 @@ html{scroll-padding:76px 0 96px}
     <label class="l vfa">Litros<input id="vlt" inputmode="decimal"></label>
     <label class="l vfa">Combustível<select id="vcb"></select></label>
     <div class="l vfi" style="grid-column:1/-1"><label class="l"><span id="vitl">O que foi feito</span><input id="vit"></label><div class="chips csm" id="vitc" style="margin-top:8px"></div></div>
-    <label class="l" style="grid-column:1/-1"><span id="vpll">Posto</span> <input id="vpl" list="vpll2"><datalist id="vpll2"></datalist></label>
+    <div style="grid-column:1/-1"><label class="l"><span id="vpll">Posto</span> <input id="vpl" autocomplete="off"></label><ul class="sgl" id="vpll2" aria-label="Sugestões" style="margin-top:6px" hidden></ul></div>
     <label class="chk vfa" style="grid-column:1/-1"><input type="checkbox" id="vfu"> Enchi o tanque</label>
     <label class="chk vfa" style="grid-column:1/-1"><input type="checkbox" id="vsk"> Esqueci de registrar o abastecimento anterior</label>
     <label class="l" style="grid-column:1/-1">Observação (opcional)<input id="vob"></label>
@@ -609,7 +610,7 @@ html{scroll-padding:76px 0 96px}
     <label class="l" style="max-width:22em">Mês<select id="lpm"></select></label>
     <div class="btns" style="margin-top:12px"><button type="button" class="dgl" id="lpmes">Limpar este mês</button><button type="button" class="dgl" id="lpall">Limpar todos os meses</button></div>
     <p class="note hp">Apaga despesas, receitas e transferências lançadas. Suas contas, cartões, contas fixas, orçamento, metas, investimentos e veículos continuam cadastrados. O app sempre pede a digital ou a senha antes de apagar.</p></section>
-  <p class="note" id="appv" style="margin-top:24px">Versão 41</p>
+  <p class="note" id="appv" style="margin-top:24px">Versão 42</p>
 </div>
 
 </main>
@@ -630,7 +631,7 @@ html{scroll-padding:76px 0 96px}
   <div class="l" id="rpt" hidden><span id="rpl">Repetir um recente</span><div class="chips rps" id="rpc" role="group" aria-labelledby="rpl"></div></div>
   <label class="l">Valor<span class="money big2"><input id="fv" inputmode="decimal" placeholder="0,00" aria-describedby="fve" enterkeyhint="next"></span></label>
   <p class="err" id="fve" hidden>Digite o valor. Exemplo: 45,90</p>
-  <label class="l">Descrição<input id="fd" list="fdl" placeholder="Ex.: Mercado, Uber, Salário" enterkeyhint="done"></label><datalist id="fdl"></datalist>
+  <label class="l">Descrição<input id="fd" autocomplete="off" placeholder="Ex.: Mercado, Uber, Salário" enterkeyhint="done"></label><ul class="sgl" id="fdl" aria-label="Sugestões" hidden></ul>
   <div class="l"><span>Categoria</span><div class="chips" id="fck" role="radiogroup" aria-label="Categorias mais usadas"></div></div>
   <div id="fcall" hidden><div class="l"><label class="cq"><input id="fcq" type="search" placeholder="Buscar: luz, uber, farmácia, escola…" aria-label="Buscar categoria" autocomplete="off" enterkeyhint="search"></label><div class="cres" id="fcres" hidden></div><div class="chips" id="fchips" role="radiogroup" aria-label="Categoria"></div><select id="fc" hidden aria-hidden="true" tabindex="-1"></select></div>
   <div class="l" id="fsub"><span id="fsl">Subcategoria (opcional)</span><div class="chips csm" id="fschips" role="radiogroup" aria-label="Subcategoria"></div><input type="hidden" id="fsc"></div></div>
@@ -1557,7 +1558,15 @@ function chips(){quickChips();const v=$('fc').value,sv=$('fsc').value;$('fchips'
   $('fsl').textContent='Subcategoria de '+v+' (opcional)';$('fschips').innerHTML=subsOf(v,type).map(x=>`<button type="button" role="radio" aria-checked="${x===sv}" data-sub="${esc(x)}">${esc(x)}</button>`).join('')+'<button type="button" class="addsub" data-subnew="1">+ Nova</button>'}
 function parcOpts(){const v=num($('fv').value),n=$('fn').value||'1';$('fn').innerHTML=Array.from({length:48},(_,i)=>i+1).map(i=>`<option value="${i}">${i===1?'À vista (1x)':i+'x'+(v>0?' de '+brlR(v/i):'')}</option>`).join('');$('fn').value=n}
 function dateSync(){const v=$('fdt').value;for(const b of $('fdch').querySelectorAll('button')){const d=new Date();d.setDate(d.getDate()-b.dataset.dd);b.setAttribute('aria-pressed',v===d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()))}}
-function descList(){const cnt={};for(const t of Object.values(S.tx))if(t.type===type&&t.d&&!t.fx)cnt[t.d]=(cnt[t.d]||0)+1;$('fdl').innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,80).map(([d])=>`<option value="${esc(d)}">`).join('')}
+/* sugestões do app: a lista do navegador (datalist) abre transparente por cima do formulário no Android */
+const SUG={};let sugT='';
+function sugList(id,ul,L){SUG[id]={ul,L:L.map(x=>({...x,n:norm(x.d)}))};$(ul).hidden=true;$(ul).innerHTML=''}
+function sugShow(id){if(id==='fd'&&sugT!==type)descList();/* trocou entre despesa e receita */const g=SUG[id];if(!g)return;const v=norm($(id).value).trim(),u=$(g.ul),R=v?g.L.filter(x=>x.n.includes(' '+v)||v.length>2&&x.n.includes(v)).sort((a,b)=>b.n.startsWith(' '+v)-a.n.startsWith(' '+v)||b.q-a.q).slice(0,5):[];
+  u.hidden=!R.length||R.length===1&&R[0].n.trim()===v;u.innerHTML=u.hidden?'':R.map(x=>`<li><button type="button" data-sg="${esc(x.d)}"><span>${esc(x.d)}</span><small>${esc(x.s||'')}</small></button></li>`).join('');if(!u.hidden)u.scrollIntoView({block:'nearest'})}
+function sugOn(id,ul){const i=$(id),u=$(ul);i.addEventListener('input',()=>sugShow(id));i.addEventListener('blur',()=>{u.hidden=true});i.addEventListener('keydown',e=>{if(e.key==='Enter')u.hidden=true});
+  u.addEventListener('pointerdown',e=>e.preventDefault());/* o campo não perde o foco antes do toque */u.addEventListener('mousedown',e=>e.preventDefault());
+  u.addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(!b)return;i.value=b.dataset.sg;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));u.hidden=true;i.blur()})}
+function descList(){sugT=type;const m={};for(const t of Object.values(S.tx))if(t.type===type&&t.d&&!t.fx){const o=m[t.d]=m[t.d]||{d:t.d,q:0,k:''};o.q++;const k=t.date+(t.ts||0);if(k>=o.k){o.k=k;o.s=t.s||t.c}}sugList('fd','fdl',Object.values(m))}
 function lastLike(d){d=d.trim().toLowerCase();if(!d)return null;return Object.values(S.tx).filter(t=>t.type===type&&t.d&&t.d.toLowerCase()===d).sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts)[0]||null}
 function openSheet(t){vRd=null;edit=t?t.id:null;$('fve').hidden=true;$('fmore').open=false;
   if(t){setType(t.type);$('fd').value=t.d;$('fv').value=fmtIn(t.v);$('fc').value=t.c;$('fsc').value=t.s||'';fcTouched=true;$('fdt').value=t.date;$('fp').value=t.card?'c:'+t.card:'a:'+acctOf(t);parcOpts();$('fn').value=t.n||1;payOpts();
@@ -1810,7 +1819,7 @@ function renderVe(){const V=Object.values(S.ve).sort((a,b)=>(a.o||0)-(b.o||0)),v
 function vKind(k){vkD=k;for(const b of $('vk').children)b.setAttribute('aria-checked',b.dataset.k===k);document.querySelectorAll('#vf .vfa').forEach(e=>e.hidden=k!=='a');document.querySelectorAll('#vf .vfi').forEach(e=>e.hidden=k==='a');
   $('vitl').textContent=k==='s'?'O que foi feito':k==='r'?'De onde veio':'Qual despesa';$('vpll').textContent=k==='a'?'Posto':k==='s'?'Oficina ou loja (opcional)':'Local (opcional)';$('vitc').innerHTML=(VIT[k]||[]).map(n=>`<button type="button" data-i="${n}">${n}</button>`).join('');
   $('vcl').textContent=k==='r'?'Lançar nas receitas':'Lançar nas despesas';setOpts($('vpg'),payOptions(k!=='r'));
-  const pl=[...new Set(vRecs(vSel).filter(r=>(r.k==='a')===(k==='a')&&r.pl).map(r=>r.pl))];$('vpll2').innerHTML=pl.slice(0,20).map(x=>`<option value="${esc(x)}">`).join('');if(!vE&&k==='a'){const l=vRecs(vSel).find(r=>r.k==='a');$('vpl').value=l?l.pl||'':''}else if(!vE)$('vpl').value=''}
+  const pl=[...new Set(vRecs(vSel).filter(r=>(r.k==='a')===(k==='a')&&r.pl).map(r=>r.pl))];sugList('vpl','vpll2',pl.map((d,i)=>({d,q:-i,s:''})));if(!vE&&k==='a'){const l=vRecs(vSel).find(r=>r.k==='a');$('vpl').value=l?l.pl||'':''}else if(!vE)$('vpl').value=''}
 function vfReset(){vE=vRd=vXT=vLJ=null;$('vrcb').hidden=true;$('vfr').value='';vLt=vPr=false;$('vf').reset();$('vd').value=today();$('vd').max=today();$('vfu').checked=true;$('vc').checked=true;$('vcw').hidden=false;const R=vRecs(vSel),l=R.find(r=>r.k==='a'),km=R.find(r=>r.km!=null);
   $('vcb').innerHTML=[...new Set([...VCB,...R.filter(r=>r.cb).map(r=>r.cb)])].map(x=>`<option>${esc(x)}</option>`).join('');if(l&&l.cb)$('vcb').value=l.cb;$('vpr').placeholder=l&&l.pr?nf(l.pr,2):'0,00';$('vkm').placeholder=km?'Última: '+Math.round(km.km).toLocaleString('pt-BR'):'';vKind('a')}
 /* dois valores preenchem o terceiro */
@@ -2194,7 +2203,7 @@ addEventListener('beforeunload',e=>{if(LSERR)e.preventDefault()});
 $('lsbk').onclick=()=>{if(LSERR){saveFile(`financas-backup-${today()}.json`,bkJSON());bkMark()}else saveFile(`financas-dados-danificados-${today()}.json`,BADRAW)};
 
 /* ---------- eventos: lançamentos ---------- */
-$('fd').addEventListener('input',sugCat);$('fc').addEventListener('change',()=>{fcTouched=true});
+$('fd').addEventListener('input',sugCat);sugOn('fd','fdl');sugOn('vpl','vpll2');$('fc').addEventListener('change',()=>{fcTouched=true});
 $('f').addEventListener('submit',async e=>{e.preventDefault();const again=e.submitter&&e.submitter.id==='fs2';const v=num($('fv').value);if(!(v>0)){$('fve').hidden=false;$('fv').focus();return}$('fve').hidden=true;
   if(!$('fdt').value)$('fdt').value=today();
   /* nada marcado na tela: não grava uma categoria que a pessoa não viu */
